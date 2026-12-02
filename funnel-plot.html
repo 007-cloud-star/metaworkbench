@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel Plot Generator — Free Online Meta-Analysis Tool, No Sign-Up</title>
+<meta name="description" content="Free online funnel plot generator for meta-analysis. Paste study effects and standard errors, get a funnel plot with pseudo 95% confidence limits plus Egger's and Begg's tests for funnel-plot asymmetry. No sign-up, runs entirely in your browser.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/funnel-plot.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="Funnel Plot Generator — Free Online Meta-Analysis Tool, No Sign-Up">
+<meta property="og:description" content="Free online funnel plot generator for meta-analysis. Paste study effects and standard errors, get a funnel plot with pseudo 95% confidence limits plus Egger's and Begg's tests for funnel-plot asymmetry. No sign-up, runs entirely in your browser.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/funnel-plot.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Funnel Plot Generator — Free Online Meta-Analysis Tool, No Sign-Up">
+<meta name="twitter:description" content="Free online funnel plot generator for meta-analysis. Paste study effects and standard errors, get a funnel plot with pseudo 95% confidence limits plus Egger's and Begg's tests for funnel-plot asymmetry. No sign-up, runs entirely in your browser.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Funnel Plot Generator", "url": "https://007-cloud-star.github.io/metaworkbench/funnel-plot.html", "description": "Free online funnel plot generator for meta-analysis. Paste study effects and standard errors, get a funnel plot with pseudo 95% confidence limits plus Egger's and Begg's tests for funnel-plot asymmetry. No sign-up, runs entirely in your browser."}, {"@type": "SoftwareApplication", "name": "Funnel Plot Generator", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://007-cloud-star.github.io/metaworkbench/funnel-plot.html"}]}
+</script>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  p.lead { color: #444; font-size: 16px; line-height: 1.55; }
+  .grid { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px 18px; width: 452px; box-sizing: border-box; }
+  .panel h3 { margin: 14px 0 6px; font-size: 15px; color: #0b5394; }
+  .panel h3:first-child { margin-top: 0; }
+  label { display: block; font-size: 13px; margin: 8px 0 2px; color: #333; }
+  input[type="number"].solo { width: 100%; padding: 6px 8px; font-size: 14px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+  table.data { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  table.data th { font-size: 12px; color: #555; text-align: left; padding: 2px 3px; font-weight: 600; }
+  table.data td { padding: 2px 3px; }
+  table.data input { width: 100%; padding: 5px 6px; font-size: 13px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+  table.data input.num { text-align: right; }
+  .del { background: none; border: 0; color: #b03a2e; font-size: 16px; cursor: pointer; padding: 2px 4px; margin: 0; }
+  .del:hover { background: none; color: #7b241c; }
+  textarea { width: 100%; padding: 6px 8px; font-size: 13px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .preview { flex: 1; min-width: 340px; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; box-sizing: border-box; }
+  .preview svg { width: 100%; height: auto; }
+  button { background: #0b5394; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin-top: 12px; }
+  button:hover { background: #084a82; }
+  button.secondary { background: #eef4fb; color: #0b5394; border: 1px solid #0b5394; padding: 7px 12px; font-size: 13px; margin-top: 8px; }
+  button.secondary:hover { background: #dcebf8; }
+  .stats { background: #f7fafd; border: 1px solid #d7e5f2; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 14px; line-height: 1.65; color: #222; }
+  .stats strong { color: #0b5394; }
+  .faq p, .howto li { line-height: 1.6; color: #333; }
+  .note { font-size: 13px; color: #666; }
+  .warn { font-size: 13px; color: #b03a2e; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What goes into a funnel plot?", "acceptedAnswer": {"@type": "Answer", "text": "One row per study: the effect estimate on the analysis scale (for odds and risk ratios that is the log of the ratio) and its standard error on the same scale. If your software reports a 95% CI instead, recover the SE as (log upper − log lower) / (2 × 1.96) for ratio measures, or (upper − lower) / (2 × 1.96) for differences."}}, {"@type": "Question", "name": "How many studies do I need?", "acceptedAnswer": {"@type": "Answer", "text": "The plot can be drawn with 3 or more studies, but tests for funnel-plot asymmetry (Egger's, Begg's) are conventionally interpreted only with 10 or more studies — below that they are underpowered and the plot itself is hard to read. This page warns you when k < 10."}}, {"@type": "Question", "name": "What does a significant Egger test mean?", "acceptedAnswer": {"@type": "Answer", "text": "Egger's test regresses each study's standardised effect on its precision; an intercept significantly different from zero indicates funnel-plot asymmetry (small-study effects). Publication bias is one possible cause, but heterogeneity and lower methodological quality in small studies can produce the same pattern — investigate before concluding."}}, {"@type": "Question", "name": "Is this generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use and the PNG download carries no watermark and requires no account."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The plot is drawn locally in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "Can I trust the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The statistics were validated against an independent Python implementation (scipy linregress for Egger's test, hand formulas for Begg's test) before release. Even so, always verify figures against your primary analysis software before submission — this tool is a drafting and checking aid, not a replacement for your registered analysis plan."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Funnel Plot Generator</h1>
+  <p class="lead">Build a <strong>funnel plot</strong> for your meta-analysis in your browser. Enter each study's effect estimate and standard error <strong>on the analysis scale</strong> (for odds and risk ratios, the log of the ratio) — the plot, the pooled centre, Egger's regression test and Begg's rank-correlation test update live — then download a publication-ready PNG. Free, no sign-up, and everything runs locally (your numbers never leave your computer). 在浏览器本地运行，免费无水印。</p>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>Studies</h3>
+      <table class="data">
+        <thead><tr><th style="width:44%">Study</th><th>Effect</th><th>SE</th><th></th></tr></thead>
+        <tbody id="studyBody"></tbody>
+      </table>
+      <button class="secondary" id="addRowBtn" type="button">+ Add study</button>
+      <button class="secondary" id="demoBtn" type="button">Reload demo data</button>
+      <p class="warn" id="rowWarn"></p>
+
+      <h3>Paste CSV instead</h3>
+      <label>One study per line: <em>Study, Effect, SE</em> (a header line is fine)</label>
+      <textarea id="csvBox" rows="5" placeholder="Study, Effect, SE&#10;Alvarez 2019, -0.60, 0.21"></textarea>
+      <button class="secondary" id="csvBtn" type="button">Import CSV</button>
+
+      <h3>Pooled centre (optional)</h3>
+      <label>Override the fixed-effect pooled estimate the plot is centred on — e.g. paste your random-effects estimate. Leave blank to use the fixed-effect centre.</label>
+      <input type="number" class="solo" id="pooledOverride" step="any" placeholder="Auto (fixed-effect)">
+    </div>
+
+    <div class="preview">
+      <div id="plot"></div>
+      <div class="stats" id="statsBox"></div>
+      <button id="downloadBtn" type="button">Download PNG</button>
+      <p class="note">Tip: the diagonal lines are the pseudo 95% confidence limits (pooled ± 1.96 × SE). In a review with no small-study effects and no heterogeneity, about 95% of studies should fall inside them, scattered symmetrically around the pooled line. The statistics on this page were cross-checked against an independent Python (numpy/scipy) calculation before release — check the numbers against your own software before you submit.</p>
+    </div>
+  </div>
+
+  <h2>How the tests work</h2>
+  <ol class="howto">
+    <li><strong>The plot.</strong> Each study is a point: effect estimate on the x-axis, standard error on an inverted y-axis, so large, precise studies sit at the top. The vertical line is the pooled effect; the diagonal lines are the pseudo 95% confidence limits, pooled ± 1.96 × SE.</li>
+    <li><strong>Pooled centre.</strong> By default the fixed-effect inverse-variance estimate (w = 1/SE²). If your headline result is a random-effects estimate, paste it into the override box so the plot is centred on the number you actually report — the tests below do not depend on the centre.</li>
+    <li><strong>Egger's test.</strong> An ordinary-least-squares regression of the standard normal deviate (effect ÷ SE) on precision (1 ÷ SE). If small studies behave like large ones, the regression line passes through the origin; the test asks whether the intercept differs from zero (t test on k − 2 degrees of freedom).</li>
+    <li><strong>Begg's test.</strong> Kendall's rank correlation (τ) between the effect estimates and their variances. A significant correlation means effect size tracks imprecision — the rank-based counterpart of the same asymmetry signal, less powerful but free of the regression's distributional assumptions.</li>
+    <li><strong>The k ≥ 10 rule.</strong> With fewer than about 10 studies these tests cannot reliably distinguish real asymmetry from chance, and the plot has too few points to read. This page still computes everything, but flags the result as underpowered.</li>
+  </ol>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <p><strong>What goes into a funnel plot?</strong><br>One row per study: the effect estimate on the analysis scale (for odds and risk ratios that is the log of the ratio) and its standard error on the same scale. If your software reports a 95% CI instead, recover the SE as (log upper − log lower) / (2 × 1.96) for ratio measures, or (upper − lower) / (2 × 1.96) for differences.</p>
+    <p><strong>How many studies do I need?</strong><br>The plot can be drawn with 3 or more studies, but tests for funnel-plot asymmetry (Egger's, Begg's) are conventionally interpreted only with 10 or more studies — below that they are underpowered and the plot itself is hard to read. This page warns you when k &lt; 10.</p>
+    <p><strong>What does a significant Egger test mean?</strong><br>Egger's test regresses each study's standardised effect on its precision; an intercept significantly different from zero indicates funnel-plot asymmetry (small-study effects). Publication bias is one possible cause, but heterogeneity and lower methodological quality in small studies can produce the same pattern — investigate before concluding.</p>
+    <p><strong>Is this generator free?</strong><br>Yes. It is free to use and the PNG download carries no watermark and requires no account.</p>
+    <p><strong>Is my data uploaded anywhere?</strong><br>No. The plot is drawn locally in your browser; nothing is sent to a server.</p>
+    <p><strong>Can I trust the numbers?</strong><br>The statistics were validated against an independent Python implementation (scipy linregress for Egger's test, hand formulas for Begg's test) before release. Even so, always verify figures against your primary analysis software before submission — this tool is a drafting and checking aid, not a replacement for your registered analysis plan.</p>
+  </div>
+
+<div style="margin:32px 0 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:8px;font-size:14px;line-height:1.6;">
+<strong>📚 Go deeper — the full workflow, step by step.</strong> The author also writes a paid Chinese column, 《Meta 分析实操手记》, covering the whole meta-analysis pipeline: choosing a question, building a reproducible search, dual screening &amp; extraction, RoB 2 judgements, and reading forest plots — one practical instalment each week. <a href="https://wx.zsxq.com/group/15551248281522" target="_blank" rel="noopener">Join on Zhishixingqiu (Knowledge Planet)</a> — early-bird ¥99. 系统学全流程的中文专栏，每周一篇实操。
+</div>
+
+<div style="margin:28px 0 0;padding:12px 16px;border:1px solid #e2e2e2;border-radius:8px;font-size:14px;line-height:1.6;background:#fff;">
+<strong>More free tools from Meta Workbench:</strong> <a href="forest-plot-generator/">Forest Plot Generator</a> &#183; <a href="prisma-flow-diagram-generator/">PRISMA Flow Diagram Generator</a> &#183; <a href="rob-traffic-light-generator/">RoB 2 Traffic Light Plot Generator</a> &#183; <a href="sample-size-calculator/">Sample Size Calculator</a> &#183; <a href="index.html">All tools</a>
+</div>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // === STATS CORE START (pure functions, no DOM — validated against Python) ===
+  var Z975 = 1.959963984540054;
+  function gammln(xx) {
+    var cof = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+               -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+    var x = xx, y = xx, tmp = x + 5.5, ser = 1.000000000190015, j;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    for (j = 0; j < 6; j++) { ser += cof[j] / ++y; }
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  function gammaPSeries(a, x) {
+    var ap = a, sum = 1 / a, del = sum, n;
+    for (n = 0; n < 500; n++) {
+      ap += 1; del *= x / ap; sum += del;
+      if (Math.abs(del) < Math.abs(sum) * 1e-14) break;
+    }
+    return sum * Math.exp(-x + a * Math.log(x) - gammln(a));
+  }
+  function gammaQCf(a, x) {
+    var tiny = 1e-300, b = x + 1 - a, c = 1 / tiny, d = 1 / b, h = d, i;
+    for (i = 1; i < 500; i++) {
+      var an = -i * (i - a);
+      b += 2; d = an * d + b; if (Math.abs(d) < tiny) d = tiny;
+      c = b + an / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; var del = d * c; h *= del;
+      if (Math.abs(del - 1) < 1e-14) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - gammln(a)) * h;
+  }
+  function gammaQ(a, x) {
+    if (x < 0 || a <= 0) return NaN;
+    if (x === 0) return 1;
+    return x < a + 1 ? 1 - gammaPSeries(a, x) : gammaQCf(a, x);
+  }
+  function normTwoSidedP(z) { return gammaQ(0.5, z * z / 2); }
+  function betacf(a, b, x) {
+    var MAXIT = 200, EPS = 3e-14, FPMIN = 1e-300;
+    var qab = a + b, qap = a + 1, qam = a - 1;
+    var c = 1, d = 1 - qab * x / qap, h, m;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    d = 1 / d; h = d;
+    for (m = 1; m <= MAXIT; m++) {
+      var m2 = 2 * m, aa, del;
+      aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d; del = d * c; h *= del;
+      if (Math.abs(del - 1) < EPS) break;
+    }
+    return h;
+  }
+  function betai(a, b, x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var bt = Math.exp(gammln(a + b) - gammln(a) - gammln(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function tTwoSidedP(t, df) {
+    if (!isFinite(t) || !(df > 0)) return NaN;
+    return betai(df / 2, 0.5, df / (df + t * t));
+  }
+  function eggerTest(pts) {
+    var k = pts.length, i;
+    var xs = pts.map(function (p) { return 1 / p.se; });
+    var ys = pts.map(function (p) { return p.effect / p.se; });
+    var mx = 0, my = 0;
+    for (i = 0; i < k; i++) { mx += xs[i]; my += ys[i]; }
+    mx /= k; my /= k;
+    var Sxx = 0, Sxy = 0;
+    for (i = 0; i < k; i++) { Sxx += (xs[i] - mx) * (xs[i] - mx); Sxy += (xs[i] - mx) * (ys[i] - my); }
+    var out = { intercept: NaN, seIntercept: NaN, slope: NaN, seSlope: NaN, t: NaN, df: k - 2, p: NaN };
+    if (!(Sxx > 0) || k < 3) return out;
+    var slope = Sxy / Sxx, intercept = my - slope * mx;
+    var sse = 0;
+    for (i = 0; i < k; i++) { var r = ys[i] - (intercept + slope * xs[i]); sse += r * r; }
+    var s2 = sse / (k - 2);
+    out.slope = slope;
+    out.intercept = intercept;
+    out.seSlope = Math.sqrt(s2 / Sxx);
+    out.seIntercept = Math.sqrt(s2 * (1 / k + mx * mx / Sxx));
+    out.t = intercept / out.seIntercept;
+    out.p = tTwoSidedP(out.t, k - 2);
+    return out;
+  }
+  function tieGroupSizes(values) {
+    var counts = {}, out = [];
+    values.forEach(function (v) { var key = String(v); counts[key] = (counts[key] || 0) + 1; });
+    Object.keys(counts).forEach(function (key) { if (counts[key] > 1) out.push(counts[key]); });
+    return out;
+  }
+  function tieSum(groups, f) {
+    var s = 0;
+    groups.forEach(function (t) { s += f(t); });
+    return s;
+  }
+  function beggTest(pts) {
+    var n = pts.length, i, j, S = 0;
+    for (i = 0; i < n; i++) {
+      for (j = i + 1; j < n; j++) {
+        S += Math.sign((pts[i].effect - pts[j].effect) * (pts[i].v - pts[j].v));
+      }
+    }
+    var tE = tieGroupSizes(pts.map(function (p) { return p.effect; }));
+    var tV = tieGroupSizes(pts.map(function (p) { return p.v; }));
+    var n0 = n * (n - 1) / 2;
+    var tx = tieSum(tE, function (t) { return t * (t - 1) / 2; });
+    var ty = tieSum(tV, function (t) { return t * (t - 1) / 2; });
+    var den = Math.sqrt((n0 - tx) * (n0 - ty));
+    var tau = den > 0 ? S / den : NaN;
+    var varS = (n * (n - 1) * (2 * n + 5)
+      - tieSum(tE, function (t) { return t * (t - 1) * (2 * t + 5); })
+      - tieSum(tV, function (t) { return t * (t - 1) * (2 * t + 5); })) / 18
+      + (tieSum(tE, function (t) { return t * (t - 1) * (t - 2); }) * tieSum(tV, function (t) { return t * (t - 1) * (t - 2); })) / (9 * n * (n - 1) * (n - 2))
+      + (tieSum(tE, function (t) { return t * (t - 1); }) * tieSum(tV, function (t) { return t * (t - 1); })) / (2 * n * (n - 1));
+    var z = NaN;
+    if (varS > 0) z = S === 0 ? 0 : Math.sign(S) * (Math.abs(S) - 1) / Math.sqrt(varS);
+    return { tau: tau, S: S, z: z, p: normTwoSidedP(z) };
+  }
+  // studies: [{label, effect, se}] on the analysis scale.
+  function analyseFunnel(studies, pooledOverride) {
+    var pts = studies.map(function (s) {
+      return { label: s.label, effect: s.effect, se: s.se, v: s.se * s.se, w: 1 / (s.se * s.se) };
+    });
+    var k = pts.length, i, sw = 0, swt = 0;
+    for (i = 0; i < k; i++) { sw += pts[i].w; swt += pts[i].w * pts[i].effect; }
+    var estF = swt / sw, seF = Math.sqrt(1 / sw);
+    var pooled;
+    if (pooledOverride != null && isFinite(pooledOverride)) {
+      pooled = { est: pooledOverride, se: NaN, lo: NaN, hi: NaN, z: NaN, p: NaN, source: "override" };
+    } else {
+      var z = estF / seF;
+      pooled = { est: estF, se: seF, lo: estF - Z975 * seF, hi: estF + Z975 * seF,
+                 z: z, p: normTwoSidedP(z), source: "fixed" };
+    }
+    return { studies: pts, k: k, pooled: pooled, egger: eggerTest(pts), begg: beggTest(pts) };
+  }
+  // === STATS CORE END ===
+
+  var DEMO = [
+    ["Alvarez 2019", -0.24, 0.10],
+    ["Chen 2020", -0.36, 0.14],
+    ["Okafor 2021", -0.27, 0.18],
+    ["Novak 2018", -0.33, 0.22],
+    ["Singh 2022", -0.29, 0.26],
+    ["Meyer 2023", -0.31, 0.30],
+    ["Rossi 2020", -0.26, 0.34],
+    ["Kim 2021", -0.35, 0.38],
+    ["Haddad 2022", -0.28, 0.42],
+    ["Novak 2024", -0.32, 0.46]
+  ];
+
+  var body = document.getElementById("studyBody");
+
+  function addRow(name, eff, se) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><input type="text" class="f-name"></td>' +
+      '<td><input type="number" class="f-eff num" step="any"></td>' +
+      '<td><input type="number" class="f-se num" step="any"></td>' +
+      '<td><button type="button" class="del" title="Remove row">&times;</button></td>';
+    tr.querySelector(".f-name").value = name;
+    tr.querySelector(".f-eff").value = eff;
+    tr.querySelector(".f-se").value = se;
+    tr.querySelector(".del").addEventListener("click", function () { tr.remove(); render(); });
+    tr.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("input", render); });
+    body.appendChild(tr);
+  }
+  function loadDemo() {
+    body.innerHTML = "";
+    DEMO.forEach(function (r) { addRow(r[0], r[1], r[2]); });
+    render();
+  }
+
+  function readStudies() {
+    var out = [], bad = 0;
+    body.querySelectorAll("tr").forEach(function (tr) {
+      var name = tr.querySelector(".f-name").value.trim();
+      var eff = parseFloat(tr.querySelector(".f-eff").value);
+      var se = parseFloat(tr.querySelector(".f-se").value);
+      if (name === "" && isNaN(eff) && isNaN(se)) return; // untouched blank row
+      if (isNaN(eff) || isNaN(se) || !(se > 0)) { bad++; return; }
+      out.push({ label: name || "Study", effect: eff, se: se });
+    });
+    return { studies: out, bad: bad };
+  }
+
+  function fmt(x, d) {
+    if (!isFinite(x)) return "—";
+    return x.toFixed(d == null ? 2 : d);
+  }
+  function fmtP(p) {
+    if (!isFinite(p)) return "—";
+    if (p < 0.001) return "&lt;0.001";
+    return p.toFixed(3);
+  }
+  function fmtPText(p) {
+    if (!isFinite(p)) return "—";
+    if (p < 0.001) return "<0.001";
+    return p.toFixed(3);
+  }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function niceTicks(lo, hi) {
+    var range = hi - lo, rough = range / 5, mag = Math.pow(10, Math.floor(Math.log10(rough)));
+    var norm = rough / mag, step;
+    if (norm < 1.5) step = mag; else if (norm < 3.5) step = 2 * mag; else if (norm < 7.5) step = 5 * mag; else step = 10 * mag;
+    var ticks = [], t = Math.ceil(lo / step) * step;
+    for (; t <= hi + 1e-12; t += step) ticks.push(parseFloat(t.toPrecision(10)));
+    return ticks;
+  }
+  function tickLabel(v) { return String(parseFloat(v.toPrecision(6))); }
+
+  function render() {
+    var data = readStudies();
+    document.getElementById("rowWarn").textContent = data.bad ?
+      data.bad + " row(s) ignored: need a numeric Effect and an SE greater than 0." : "";
+    var plotEl = document.getElementById("plot"), statsEl = document.getElementById("statsBox");
+    if (data.studies.length < 3) {
+      plotEl.innerHTML = '<p class="note">Add at least 3 studies to draw the funnel plot.</p>';
+      statsEl.innerHTML = ""; return;
+    }
+    var ovRaw = document.getElementById("pooledOverride").value;
+    var ov = ovRaw === "" ? null : parseFloat(ovRaw);
+    if (ov !== null && isNaN(ov)) ov = null;
+    var R = analyseFunnel(data.studies, ov);
+    var centre = R.pooled.est;
+
+    // ---- domain ----
+    var seMax = 0, devMax = 0;
+    R.studies.forEach(function (s) {
+      seMax = Math.max(seMax, s.se);
+      devMax = Math.max(devMax, Math.abs(s.effect - centre));
+    });
+    seMax *= 1.08;
+    var half = Math.max(Z975 * seMax, devMax) * 1.12 || 0.5;
+    var aLo = centre - half, aHi = centre + half;
+
+    // ---- geometry ----
+    var W = 760, plotX0 = 64, plotX1 = 736, plotY0 = 44, plotY1 = 444;
+    var H = plotY1 + 50;
+    function X(e) { return plotX0 + (e - aLo) / (aHi - aLo) * (plotX1 - plotX0); }
+    function Y(se) { return plotY0 + se / seMax * (plotY1 - plotY0); }
+    var xCentre = X(centre);
+    var xTicks = niceTicks(aLo, aHi);
+    var yTicks = niceTicks(0, seMax);
+
+    var s = '<svg id="funnelSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
+    s += '<text x="0" y="26" font-size="14" font-weight="bold" fill="#111">Funnel plot</text>';
+    s += '<text x="' + W + '" y="26" text-anchor="end" font-size="12.5" fill="#555">k = ' + R.k + " studies</text>";
+    s += '<line x1="0" y1="36" x2="' + W + '" y2="36" stroke="#333" stroke-width="1.2"/>';
+    yTicks.forEach(function (t) {
+      var y = Y(t);
+      s += '<line x1="' + plotX0 + '" y1="' + y + '" x2="' + plotX1 + '" y2="' + y + '" stroke="#eee" stroke-width="1"/>';
+      s += '<text x="' + (plotX0 - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12.5" fill="#333">' + tickLabel(t) + "</text>";
+    });
+    xTicks.forEach(function (t) {
+      var x = X(t);
+      s += '<line x1="' + x + '" y1="' + plotY0 + '" x2="' + x + '" y2="' + plotY1 + '" stroke="#eee" stroke-width="1"/>';
+    });
+    if (aLo < 0 && aHi > 0) {
+      s += '<line x1="' + X(0) + '" y1="' + plotY0 + '" x2="' + X(0) + '" y2="' + plotY1 + '" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>';
+    }
+    s += '<line x1="' + xCentre + '" y1="' + plotY0 + '" x2="' + X(centre - Z975 * seMax) + '" y2="' + plotY1 + '" stroke="#999" stroke-width="1.2"/>';
+    s += '<line x1="' + xCentre + '" y1="' + plotY0 + '" x2="' + X(centre + Z975 * seMax) + '" y2="' + plotY1 + '" stroke="#999" stroke-width="1.2"/>';
+    s += '<line x1="' + xCentre + '" y1="' + plotY0 + '" x2="' + xCentre + '" y2="' + plotY1 + '" stroke="#0b5394" stroke-width="1.4"/>';
+    s += '<text x="' + (xCentre + 6) + '" y="' + (plotY0 + 14) + '" font-size="11.5" fill="#0b5394">pooled = ' + fmt(centre, 2) + "</text>";
+    R.studies.forEach(function (st) {
+      var cx = Math.min(Math.max(X(st.effect), plotX0), plotX1), cy = Y(st.se);
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#0b5394"><title>' + esc(st.label) + ": " + fmt(st.effect, 3) + " (SE " + fmt(st.se, 3) + ")</title></circle>";
+    });
+    s += '<line x1="' + plotX0 + '" y1="' + plotY0 + '" x2="' + plotX0 + '" y2="' + plotY1 + '" stroke="#333" stroke-width="1.2"/>';
+    s += '<line x1="' + plotX0 + '" y1="' + plotY1 + '" x2="' + plotX1 + '" y2="' + plotY1 + '" stroke="#333" stroke-width="1.2"/>';
+    xTicks.forEach(function (t) {
+      var x = X(t);
+      s += '<line x1="' + x + '" y1="' + plotY1 + '" x2="' + x + '" y2="' + (plotY1 + 6) + '" stroke="#333" stroke-width="1.2"/>';
+      s += '<text x="' + x + '" y="' + (plotY1 + 22) + '" text-anchor="middle" font-size="12.5" fill="#333">' + tickLabel(t) + "</text>";
+    });
+    s += '<text x="' + ((plotX0 + plotX1) / 2) + '" y="' + (plotY1 + 42) + '" text-anchor="middle" font-size="12.5" fill="#555">Effect estimate (analysis scale)</text>';
+    s += '<text transform="rotate(-90 18 ' + ((plotY0 + plotY1) / 2) + ')" x="18" y="' + ((plotY0 + plotY1) / 2) + '" text-anchor="middle" font-size="12.5" fill="#555">Standard error</text>';
+    s += "</svg>";
+    plotEl.innerHTML = s;
+    plotEl.dataset.height = H;
+
+    // ---- stats box ----
+    var html = "<strong>Small-study effects</strong> (k = " + R.k + ")<br>";
+    if (R.pooled.source === "override") {
+      html += "Pooled effect (your override): " + fmt(R.pooled.est, 3) + " — the plot and its pseudo 95% confidence limits are centred on this value.<br>";
+    } else {
+      html += "Pooled effect (fixed-effect, inverse variance): " + fmt(R.pooled.est, 3) + " [95% CI " + fmt(R.pooled.lo, 3) + " to " + fmt(R.pooled.hi, 3) + "], z = " + fmt(R.pooled.z, 2) + ", p = " + fmtP(R.pooled.p) + "<br>";
+    }
+    html += "<strong>Egger's test:</strong> intercept = " + fmt(R.egger.intercept, 3) + " (SE " + fmt(R.egger.seIntercept, 3) + "), t = " + fmt(R.egger.t, 2) + " (df = " + R.egger.df + "), p = " + fmtP(R.egger.p) + "<br>";
+    html += "<strong>Begg's test:</strong> Kendall's &tau; = " + fmt(R.begg.tau, 3) + ", z = " + fmt(R.begg.z, 2) + ", p = " + fmtP(R.begg.p) + "<br>";
+    if (!isFinite(R.egger.p)) {
+      html += "<strong>Reading:</strong> Egger's test could not be estimated (all studies share the same standard error).";
+    } else if (R.egger.p < 0.05) {
+      html += "<strong>Reading:</strong> Egger's test indicates funnel-plot asymmetry (intercept = " + fmt(R.egger.intercept, 2) + ", p = " + fmtP(R.egger.p) + "): small-study effects are present. Publication bias is one possible cause — heterogeneity and lower methodological quality in small studies are others — so investigate before concluding.";
+    } else {
+      html += "<strong>Reading:</strong> Egger's test shows no statistically significant funnel-plot asymmetry (intercept = " + fmt(R.egger.intercept, 2) + ", p = " + fmtP(R.egger.p) + ").";
+    }
+    if (R.k < 10) {
+      html += '<br><span class="warn">Caution: k = ' + R.k + " is below 10 studies — asymmetry tests are underpowered and the plot is hard to read with so few studies; treat this as weak evidence either way.</span>";
+    }
+    statsEl.innerHTML = html;
+  }
+
+  document.getElementById("addRowBtn").addEventListener("click", function () { addRow("", "", ""); });
+  document.getElementById("demoBtn").addEventListener("click", loadDemo);
+  document.getElementById("pooledOverride").addEventListener("input", render);
+  document.getElementById("csvBtn").addEventListener("click", function () {
+    var lines = document.getElementById("csvBox").value.split(/\r?\n/), rows = [];
+    lines.forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      var parts = line.indexOf("\t") >= 0 ? line.split("\t") : (line.indexOf(";") >= 0 ? line.split(";") : line.split(","));
+      parts = parts.map(function (p) { return p.trim().replace(/^"|"$/g, ""); });
+      if (parts.length < 3) return;
+      var eff = parseFloat(parts[1]), se = parseFloat(parts[2]);
+      if (isNaN(eff) || isNaN(se)) return; // header or junk line
+      rows.push([parts[0], eff, se]);
+    });
+    if (rows.length) { body.innerHTML = ""; rows.forEach(function (r) { addRow(r[0], r[1], r[2]); }); render(); }
+  });
+
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    var svgEl = document.getElementById("funnelSvg");
+    if (!svgEl) return;
+    var H = parseInt(document.getElementById("plot").dataset.height, 10) || 494;
+    var xml = new XMLSerializer().serializeToString(svgEl);
+    var img = new Image();
+    img.onload = function () {
+      var scale = 3;
+      var canvas = document.createElement("canvas");
+      canvas.width = 760 * scale; canvas.height = H * scale;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      var a = document.createElement("a");
+      a.download = "funnel-plot.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  });
+
+  loadDemo();
+})();
+</script>
+</body>
+</html>
