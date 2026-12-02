@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta-Analysis Submission Checklist — Meta Workbench</title>
+<meta name="description" content="A free pre-submission checklist for systematic reviews and meta-analyses: protocol, search, screening, risk of bias, synthesis and journal-submission traps, in one page.">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; color: #1a1a1a; line-height: 1.55; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.2em; }
+  h2 { font-size: 1.15rem; margin-top: 1.6em; border-bottom: 2px solid #e5e7eb; padding-bottom: 4px; }
+  .sub { color: #555; margin-top: 0; }
+  ul.check { list-style: none; padding-left: 0; }
+  ul.check li { margin: 0.45em 0; padding-left: 1.6em; position: relative; }
+  ul.check li::before { content: "☐"; position: absolute; left: 0; }
+  .trap { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 8px 12px; margin: 0.6em 0; }
+  .cta { background: #f0f7ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 14px 16px; margin-top: 2em; }
+  .cta a { font-weight: 600; }
+  footer { margin-top: 3em; font-size: 0.85rem; color: #666; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+  a { color: #2563eb; }
+</style>
+</head>
+<body>
+
+<h1>Meta-Analysis Submission Checklist</h1>
+<p class="sub">The checks I run before any systematic review leaves my desk — free, one page, no sign-up. Built from PRISMA 2020, the Cochrane Handbook, and hard lessons from editorial rejections.</p>
+
+<h2>1. Protocol &amp; registration</h2>
+<ul class="check">
+  <li>Protocol registered (PROSPERO or equivalent) <em>before</em> data extraction started — or the manuscript states honestly that it was not prospectively registered, with the protocol supplied as a supplementary file.</li>
+  <li>Registration record matches the manuscript: same outcomes, same primary outcome, same analysis plan. Every deviation is listed and explained.</li>
+  <li>PICO is identical in the abstract, methods, and registration — word for word on the primary outcome.</li>
+</ul>
+
+<h2>2. Search</h2>
+<ul class="check">
+  <li>Full search string for at least one database is reproducible from the supplement (PRISMA-S), with dates and limits.</li>
+  <li>Search was updated or justified if more than 12 months old at submission.</li>
+  <li>Grey literature / trial registries searched, or their omission justified in the limitations.</li>
+  <li>PRISMA flow numbers reconcile: identified − duplicates − screened-out = included, at every stage. (Generate the diagram with the <a href="https://007-cloud-star.github.io/metaworkbench/">PRISMA tool</a> so the arithmetic is forced to add up.)</li>
+</ul>
+
+<h2>3. Screening &amp; extraction</h2>
+<ul class="check">
+  <li>Two independent reviewers for screening and extraction — or the single-reviewer workflow is stated plainly, not implied away.</li>
+  <li>Inter-rater agreement (kappa) reported, or the consensus process described.</li>
+  <li>Every number in the abstract can be traced to a table, figure, or the extraction sheet. Check the denominators: percentages that imply a different N than the text are the most common silent error.</li>
+</ul>
+
+<h2>4. Risk of bias</h2>
+<ul class="check">
+  <li>RoB 2 (RCTs) / ROBINS-I (non-randomised) applied per outcome, not just per study, where the tool requires it.</li>
+  <li>Traffic-light and summary plots agree with the domain-level judgments in the supplement — cell by cell. (The <a href="https://007-cloud-star.github.io/metaworkbench/">RoB traffic-light tool</a> renders both from the same data so they cannot drift apart.)</li>
+  <li>Sensitivity analysis excluding high-risk-of-bias studies is pre-specified, not added after seeing the results.</li>
+</ul>
+
+<h2>5. Synthesis</h2>
+<ul class="check">
+  <li>Pooling model named (fixed/random, estimator — e.g. REML, DerSimonian–Laird), with tau² and a prediction interval for random-effects, not I² alone.</li>
+  <li>Forest plot weights, totals, and the pooled estimate in the text all come from the same run. Re-run once from the frozen dataset before submission. (Check your plot with the <a href="https://007-cloud-star.github.io/metaworkbench/">forest plot tool</a>.)</li>
+  <li>Subgroup analyses are few, pre-specified, and interpreted with an interaction test — not by comparing significance within subgroups.</li>
+  <li>Publication bias: funnel plot / Egger only when k ≥ 10, and small-study effects discussed as such, not as proof of bias.</li>
+  <li>Sample-size claims in the introduction (if any) survive a real calculation — the <a href="https://007-cloud-star.github.io/metaworkbench/">sample-size tool</a> takes 30 seconds.</li>
+</ul>
+
+<h2>6. Reporting &amp; submission traps</h2>
+<div class="trap"><strong>Trap 1 — Abstract vs. text drift.</strong> Confidence intervals, k, and N in the abstract are the numbers reviewers check first against the results section. Diff them character by character.</div>
+<div class="trap"><strong>Trap 2 — AI-use disclosure.</strong> Know your target journal's current policy before you submit, and disclose exactly what it asks — no more, no less. Policies differ by publisher and change often.</div>
+<div class="trap"><strong>Trap 3 — Data availability.</strong> "Available on request" is increasingly rejected. Deposit the extraction sheet and analysis code (OSF / Zenodo) and cite the DOI in the manuscript.</div>
+<ul class="check">
+  <li>PRISMA 2020 checklist completed with page/line references, uploaded as a supplement.</li>
+  <li>Funding statement names the grant and number exactly as the funder requires; acknowledgements match.</li>
+  <li>Suggested reviewers are real, active in the field, and free of conflicts (no recent co-authors, no same-institution).</li>
+  <li>Cover letter states what is new in one paragraph and confirms the work is not under consideration elsewhere.</li>
+</ul>
+
+<div class="cta">
+  <p><strong>Want the full toolkit?</strong> The free tools above live at the <a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a>. For the complete workflow — templates for protocols, extraction sheets, RoB forms and reporting — see the <a href="https://store.dodopayments.com/rdong-research-tools">Meta-Analysis Template Pack</a>, and the free newsletter <a href="https://metainpractice.substack.com/">Meta, in Practice</a> for one methods check like this every few weeks.</p>
+</div>
+
+<footer>
+  <p>By R. Dong, a physician who runs these checks on his own manuscripts. This checklist is guidance, not a substitute for your target journal's instructions.</p>
+  <p>As an Amazon Associate I earn from qualifying purchases.</p>
+</footer>
+
+</body>
+</html>
