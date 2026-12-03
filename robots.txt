@@ -1,0 +1,9 @@
+# Meta Workbench — all crawlers are welcome here, including AI crawlers
+# (GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot and others).
+# Every tool on this site is free and runs in the browser; indexing and
+# AI retrieval help researchers find them.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://007-cloud-star.github.io/metaworkbench/sitemap.xml
