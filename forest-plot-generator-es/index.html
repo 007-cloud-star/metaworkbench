@@ -7,6 +7,8 @@
 <meta name="description" content="Generador de forest plot gratuito en línea para metaanálisis. Pegue los tamaños del efecto de cada estudio, obtenga la combinación de efectos fijos y de efectos aleatorios de DerSimonian–Laird con I² y τ², y descargue un PNG listo para publicar. Sin registro, funciona por completo en su navegador.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/forest-plot-generator-es/">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0b5394">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meta Workbench">
 <meta property="og:title" content="Generador de forest plot — Herramienta gratuita de metaanálisis en línea, sin registro">
@@ -486,6 +488,13 @@
 
   loadDemo();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
