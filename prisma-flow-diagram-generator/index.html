@@ -7,6 +7,8 @@
 <meta name="description" content="Free online PRISMA 2020 flow diagram generator. Enter your identification, screening and inclusion counts and download a publication-ready flow diagram as PNG. No sign-up, runs entirely in your browser.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/prisma-flow-diagram-generator/">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0b5394">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meta Workbench">
 <meta property="og:title" content="PRISMA Flow Diagram Generator — Free Online, No Sign-Up">
@@ -244,6 +246,13 @@
 
   render();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
