@@ -52,6 +52,9 @@
   .note { font-size: 13px; color: #666; }
   .warn { font-size: 13px; color: #b03a2e; }
   footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which effect measures are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Odds ratios and risk ratios (pooled on the log scale, null line at 1) and mean differences / standardised mean differences (pooled on the raw scale, null line at 0). Enter the effect and its 95% CI exactly as reported by your study or your extraction sheet."}}, {"@type": "Question", "name": "Fixed-effect or random-effects — which should I report?", "acceptedAnswer": {"@type": "Answer", "text": "That is a design decision, not a software default: fixed-effect assumes one true effect; random-effects allows the true effect to vary between studies and is the usual choice when populations or protocols differ. This tool shows both, plus I² and τ², so you can justify your choice. Pre-specify the primary model in your protocol."}}, {"@type": "Question", "name": "Is this generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use and the PNG download carries no watermark and requires no account."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The plot is drawn locally in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "Can I trust the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The statistics were validated against an independent Python implementation (numpy/scipy hand formulas) on the preloaded demo dataset, matching to at least three significant figures. Even so, always verify pooled figures against your primary analysis software before submission — this tool is a drafting and checking aid, not a replacement for your registered analysis plan."}}, {"@type": "Question", "name": "How do I make a forest plot without R, Stata or RevMan?", "acceptedAnswer": {"@type": "Answer", "text": "Enter each study’s effect estimate and 95% CI in the table above — or paste a CSV — choose the effect measure, and the plot is drawn instantly in your browser. Download it as a PNG when you are done. No installation, no code and no account are needed."}}, {"@type": "Question", "name": "Can I use the downloaded plot in a journal submission?", "acceptedAnswer": {"@type": "Answer", "text": "The plot downloads as a PNG image with no watermark. Most journals accept a PNG for initial submission; if the production office later asks for a vector file or a specific resolution, check the journal’s author guidelines — and keep your study table, so the figure can be regenerated in seconds."}}]}
@@ -59,6 +62,12 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
   <h1>Forest Plot Generator</h1>
   <p class="lead">Build a <strong>forest plot</strong> for your meta-analysis in your browser. Enter each study's effect size and 95% confidence interval — the plot and the pooled results update live — then download a publication-ready PNG. Pooling is by inverse variance: fixed-effect, plus DerSimonian–Laird random-effects with Cochran's Q, I² and τ². Free, no sign-up, and everything runs locally (your numbers never leave your computer). 在浏览器本地运行，免费无水印。</p>
 
@@ -95,11 +104,17 @@
     </div>
 
     <div class="preview">
+      <p class="note" style="margin:0 0 8px;"><strong>Results for demo data — updated automatically as you edit.</strong></p>
       <div id="plot"></div>
       <div class="stats" id="statsBox"></div>
       <button id="downloadBtn" type="button">Download PNG</button>
+      <button class="secondary" id="recalcBtn" type="button">Recalculate</button>
       <p class="note">Tip: square sizes and the Weight column follow the model selected on the left (random-effects weights when "Both" is chosen). The pooling code on this page was cross-checked against an independent Python (numpy/scipy) calculation before release — see the numbers in the box above against your own software before you submit.</p>
     </div>
+  </div>
+
+  <div style="margin:24px 0 0;padding:14px 16px;border:1px solid #d7e5f2;border-radius:8px;font-size:14px;line-height:1.6;background:#f7fafd;">
+  <strong>Meta-Analysis Template Pack — Basic $29 / Pro $49.</strong> Doing the whole review, not just this plot? The pack holds the complete working files: protocol &amp; PROSPERO template, search and screening logs, data-extraction form, RoB 2 workbook, GRADE sheets and a submission checklist. <a href="../template-pack.html">See the Template Pack — contents &amp; pricing</a>
   </div>
 
   <h2>How the pooling works</h2>
@@ -230,10 +245,10 @@
 
   function addRow(name, eff, lo, hi) {
     var tr = document.createElement("tr");
-    tr.innerHTML = '<td><input type="text" class="f-name"></td>' +
-      '<td><input type="number" class="f-eff num" step="any"></td>' +
-      '<td><input type="number" class="f-lo num" step="any"></td>' +
-      '<td><input type="number" class="f-hi num" step="any"></td>' +
+    tr.innerHTML = '<td><input type="text" class="f-name" aria-label="Study name"></td>' +
+      '<td><input type="number" class="f-eff num" step="any" aria-label="Study effect estimate"></td>' +
+      '<td><input type="number" class="f-lo num" step="any" aria-label="Study lower 95% CI"></td>' +
+      '<td><input type="number" class="f-hi num" step="any" aria-label="Study upper 95% CI"></td>' +
       '<td><button type="button" class="del" title="Remove row">&times;</button></td>';
     tr.querySelector(".f-name").value = name;
     tr.querySelector(".f-eff").value = eff;
@@ -430,6 +445,11 @@
       rows.push([parts[0], eff, lo, hi]);
     });
     if (rows.length) { body.innerHTML = ""; rows.forEach(function (r) { addRow(r[0], r[1], r[2], r[3]); }); render(); }
+  });
+
+  document.getElementById("recalcBtn").addEventListener("click", function () {
+    render();
+    document.getElementById("statsBox").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
   document.getElementById("downloadBtn").addEventListener("click", function () {
