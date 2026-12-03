@@ -56,6 +56,9 @@
   .note { font-size: 13px; color: #666; }
   .warn { font-size: 13px; color: #b03a2e; }
   footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official RoB 2 tool?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page only draws the plots (in the style of the robvis visualisations, McGuinness & Higgins 2020) from judgements you enter. The judgements themselves come from answering the RoB 2 signalling questions for each trial (Sterne et al., BMJ 2019) — this tool does not assess your trials for you, and it is not affiliated with the RoB 2 developers."}}, {"@type": "Question", "name": "Which RoB 2 version does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "The standard version for individually randomised, parallel-group trials, with its five domains. The cluster-randomised and crossover variants add domains (e.g. timing of identification/recruitment) and are not covered yet."}}, {"@type": "Question", "name": "Why is there an Overall row in the summary plot?", "acceptedAnswer": {"@type": "Answer", "text": "Journals commonly show the distribution of overall judgements alongside the domains. It pools each study's overall judgement — after any overrides you set — exactly like a domain row."}}, {"@type": "Question", "name": "Is this generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use and the PNG downloads carry no watermark and require no account."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both plots are drawn locally in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "How do I make a RoB 2 traffic light plot without R and robvis?", "acceptedAnswer": {"@type": "Answer", "text": "Type or paste your per-domain judgements for each study into the table above. The traffic light plot and the weighted summary plot are drawn in your browser and download as PNG files — no R installation or coding needed."}}, {"@type": "Question", "name": "What do Low, Some concerns and High mean?", "acceptedAnswer": {"@type": "Answer", "text": "They are the three RoB 2 judgement categories, applied per domain and then combined into an overall judgement for each study: Low risk of bias, Some concerns, or High risk of bias. This tool only draws the plots — the judgements themselves come from your own RoB 2 assessments."}}]}
@@ -63,6 +66,12 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
   <h1>RoB 2 Traffic Light Plot Generator</h1>
   <p class="lead">Turn your <strong>RoB 2</strong> judgements into the two figures journals expect: a <strong>traffic-light plot</strong> and a <strong>summary plot</strong>, in the robvis style. Enter each trial's five domain judgements — the overall judgement follows the RoB 2 rule automatically, and you can override it per study — then download publication-ready PNGs. Free, no sign-up, and everything runs locally (your data never leave your computer). 在浏览器本地运行，免费无水印。</p>
 
@@ -110,7 +119,9 @@
         <h3>Summary plot</h3>
         <div id="summaryWrap"><div id="summaryPlot"></div></div>
         <button id="downloadSummaryBtn" type="button">Download PNG</button>
+        <p class="note" style="margin:10px 0 0;"><strong>Results for demo data — updated automatically as you edit.</strong></p>
         <div class="stats" id="infoBox"></div>
+        <button class="secondary" id="recalcBtn" type="button">Recalculate</button>
       </div>
     </div>
   </div>
@@ -248,12 +259,13 @@
   function addRow(name, n, doms, ov) {
     doms = doms || ["L", "L", "L", "L", "L"];
     var tr = document.createElement("tr");
-    var cells = '<td><input type="text" class="f-name"></td>' +
-      '<td><input type="number" class="f-n num" min="0" step="any"></td>';
+    var DOMNAMES = ["Randomization process", "Deviations from intended interventions", "Missing outcome data", "Measurement of the outcome", "Selection of the reported result"];
+    var cells = '<td><input type="text" class="f-name" aria-label="Study name"></td>' +
+      '<td><input type="number" class="f-n num" min="0" step="any" aria-label="Study sample size (N)"></td>';
     for (var d = 0; d < 5; d++) {
-      cells += '<td><select class="f-d' + (d + 1) + '">' + judgeOptions(doms[d]) + "</select></td>";
+      cells += '<td><select class="f-d' + (d + 1) + '" aria-label="Study D' + (d + 1) + ' judgement: ' + DOMNAMES[d] + '">' + judgeOptions(doms[d]) + "</select></td>";
     }
-    cells += '<td><select class="f-ov"><option value="">Auto</option>' + judgeOptions(ov || "") + '</select><div class="autoNote"></div></td>' +
+    cells += '<td><select class="f-ov" aria-label="Study overall judgement override"><option value="">Auto</option>' + judgeOptions(ov || "") + '</select><div class="autoNote"></div></td>' +
       '<td><button type="button" class="del" title="Remove row">&times;</button></td>';
     tr.innerHTML = cells;
     tr.querySelector(".f-name").value = name == null ? "" : name;
@@ -464,6 +476,11 @@
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
   }
+
+  document.getElementById("recalcBtn").addEventListener("click", function () {
+    render();
+    document.getElementById("infoBox").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 
   document.getElementById("addRowBtn").addEventListener("click", function () { addRow("", "", null, ""); });
   document.getElementById("demoBtn").addEventListener("click", loadDemo);
