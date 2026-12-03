@@ -7,6 +7,8 @@
 <meta name="description" content="Generador de diagramas de flujo PRISMA 2020 gratuito en línea. Introduzca sus conteos de identificación, cribado e inclusión y descargue un diagrama de flujo listo para publicar en PNG. Sin registro, funciona por completo en su navegador.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/prisma-flow-diagram-generator-es/">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0b5394">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meta Workbench">
 <meta property="og:title" content="Generador de diagrama de flujo PRISMA — Gratis en línea, sin registro">
@@ -244,6 +246,13 @@
 
   render();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
