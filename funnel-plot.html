@@ -52,6 +52,9 @@
   .note { font-size: 13px; color: #666; }
   .warn { font-size: 13px; color: #b03a2e; }
   footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What goes into a funnel plot?", "acceptedAnswer": {"@type": "Answer", "text": "One row per study: the effect estimate on the analysis scale (for odds and risk ratios that is the log of the ratio) and its standard error on the same scale. If your software reports a 95% CI instead, recover the SE as (log upper − log lower) / (2 × 1.96) for ratio measures, or (upper − lower) / (2 × 1.96) for differences."}}, {"@type": "Question", "name": "How many studies do I need?", "acceptedAnswer": {"@type": "Answer", "text": "The plot can be drawn with 3 or more studies, but tests for funnel-plot asymmetry (Egger's, Begg's) are conventionally interpreted only with 10 or more studies — below that they are underpowered and the plot itself is hard to read. This page warns you when k < 10."}}, {"@type": "Question", "name": "What does a significant Egger test mean?", "acceptedAnswer": {"@type": "Answer", "text": "Egger's test regresses each study's standardised effect on its precision; an intercept significantly different from zero indicates funnel-plot asymmetry (small-study effects). Publication bias is one possible cause, but heterogeneity and lower methodological quality in small studies can produce the same pattern — investigate before concluding."}}, {"@type": "Question", "name": "Is this generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use and the PNG download carries no watermark and requires no account."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The plot is drawn locally in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "Can I trust the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The statistics were validated against an independent Python implementation (scipy linregress for Egger's test, hand formulas for Begg's test) before release. Even so, always verify figures against your primary analysis software before submission — this tool is a drafting and checking aid, not a replacement for your registered analysis plan."}}]}
@@ -59,6 +62,12 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="./index.html">Tools</a>
+    <a href="./template-pack.html">Template Pack</a>
+    <a href="./meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
   <h1>Funnel Plot Generator</h1>
   <p class="lead">Build a <strong>funnel plot</strong> for your meta-analysis in your browser. Enter each study's effect estimate and standard error <strong>on the analysis scale</strong> (for odds and risk ratios, the log of the ratio) — the plot, the pooled centre, Egger's regression test and Begg's rank-correlation test update live — then download a publication-ready PNG. Free, no sign-up, and everything runs locally (your numbers never leave your computer). 在浏览器本地运行，免费无水印。</p>
 
@@ -80,13 +89,15 @@
 
       <h3>Pooled centre (optional)</h3>
       <label>Override the fixed-effect pooled estimate the plot is centred on — e.g. paste your random-effects estimate. Leave blank to use the fixed-effect centre.</label>
-      <input type="number" class="solo" id="pooledOverride" step="any" placeholder="Auto (fixed-effect)">
+      <input type="number" class="solo" id="pooledOverride" step="any" placeholder="Auto (fixed-effect)" aria-label="Pooled effect override">
     </div>
 
     <div class="preview">
+      <p class="note" style="margin:0 0 8px;"><strong>Results for demo data — updated automatically as you edit.</strong></p>
       <div id="plot"></div>
       <div class="stats" id="statsBox"></div>
       <button id="downloadBtn" type="button">Download PNG</button>
+      <button class="secondary" id="recalcBtn" type="button">Recalculate</button>
       <p class="note">Tip: the diagonal lines are the pseudo 95% confidence limits (pooled ± 1.96 × SE). In a review with no small-study effects and no heterogeneity, about 95% of studies should fall inside them, scattered symmetrically around the pooled line. The statistics on this page were cross-checked against an independent Python (numpy/scipy) calculation before release — check the numbers against your own software before you submit.</p>
     </div>
   </div>
@@ -284,9 +295,9 @@
 
   function addRow(name, eff, se) {
     var tr = document.createElement("tr");
-    tr.innerHTML = '<td><input type="text" class="f-name"></td>' +
-      '<td><input type="number" class="f-eff num" step="any"></td>' +
-      '<td><input type="number" class="f-se num" step="any"></td>' +
+    tr.innerHTML = '<td><input type="text" class="f-name" aria-label="Study name"></td>' +
+      '<td><input type="number" class="f-eff num" step="any" aria-label="Study effect estimate"></td>' +
+      '<td><input type="number" class="f-se num" step="any" aria-label="Study standard error (SE)"></td>' +
       '<td><button type="button" class="del" title="Remove row">&times;</button></td>';
     tr.querySelector(".f-name").value = name;
     tr.querySelector(".f-eff").value = eff;
@@ -449,6 +460,11 @@
       rows.push([parts[0], eff, se]);
     });
     if (rows.length) { body.innerHTML = ""; rows.forEach(function (r) { addRow(r[0], r[1], r[2]); }); render(); }
+  });
+
+  document.getElementById("recalcBtn").addEventListener("click", function () {
+    render();
+    document.getElementById("statsBox").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
   document.getElementById("downloadBtn").addEventListener("click", function () {

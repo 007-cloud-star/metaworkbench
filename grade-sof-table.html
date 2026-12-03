@@ -48,6 +48,9 @@
   .note { font-size: 13px; color: #666; }
   .warn { font-size: 13px; color: #b03a2e; }
   footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a GRADE Summary of Findings table?", "acceptedAnswer": {"@type": "Answer", "text": "It is the standard GRADE table that presents, for each important outcome, the pooled relative effect, the anticipated absolute effect (what the relative effect means in numbers of people), and the certainty of the evidence. Cochrane reviews are expected to include one, and most journals now ask for it."}}, {"@type": "Question", "name": "How are the absolute effects calculated?", "acceptedAnswer": {"@type": "Answer", "text": "From the assumed risk in the comparison group (the baseline risk you enter, per 1,000) and the relative effect. For a risk ratio, risk with the intervention = baseline × RR. For an odds ratio, the conversion goes through the baseline risk: p1 = OR × p0 / (1 − p0 + OR × p0). For a hazard ratio, this tool approximates it as a risk ratio and says so in a footnote — reasonable when the outcome is uncommon or follow-up is short. Mean differences are shown as differences, with no per-1,000 conversion."}}, {"@type": "Question", "name": "What do the ⊕ symbols mean?", "acceptedAnswer": {"@type": "Answer", "text": "They are the GRADE certainty ratings: ⊕⊕⊕⊕ high, ⊕⊕⊕◯ moderate, ⊕⊕◯◯ low, ⊕◯◯◯ very low. High means further research is very unlikely to change confidence in the estimate; very low means the estimate is very uncertain."}}, {"@type": "Question", "name": "Where should the baseline risk come from?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the typical risk in the control groups of the included studies (e.g. the median or pooled control-group risk), or the risk in a representative cohort your readers will recognise. State the source in your methods — the choice changes the absolute effects, never the relative effect."}}, {"@type": "Question", "name": "Is this generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use, the exported HTML carries no watermark, and no account is required."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The table is built locally in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "Can I trust the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The calculations were validated against an independent Python implementation of the GRADE Handbook formulas before release. Even so, always verify figures against your primary analysis software before submission — this tool is a drafting and checking aid, not a replacement for your registered analysis plan."}}]}
@@ -55,15 +58,21 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="./index.html">Tools</a>
+    <a href="./template-pack.html">Template Pack</a>
+    <a href="./meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
   <h1>GRADE Summary of Findings Table Generator</h1>
   <p class="lead">Build a <strong>GRADE Summary of Findings (SoF) table</strong> in your browser. Enter each outcome's pooled relative effect and the assumed baseline risk — the tool derives the <strong>anticipated absolute effects per 1,000</strong>, renders the <strong>certainty symbols (⊕)</strong>, letters the downgrade footnotes automatically and writes the plain-language "what happens" line for every row — then copy or download the finished HTML table for your manuscript. Free, no sign-up, and everything runs locally (your numbers never leave your computer). 在浏览器本地运行，免费无水印。</p>
 
   <div class="panel">
     <h3>Table heading (optional)</h3>
     <label>Title</label>
-    <input type="text" class="solo" id="titleIn" placeholder="e.g. Early statin compared with usual care for acute ischaemic stroke">
+    <input type="text" class="solo" id="titleIn" placeholder="e.g. Early statin compared with usual care for acute ischaemic stroke" aria-label="Table title">
     <label>Comparison line</label>
-    <input type="text" class="solo" id="comparisonIn" placeholder="e.g. Intervention: early statin — Comparison: usual care">
+    <input type="text" class="solo" id="comparisonIn" placeholder="e.g. Intervention: early statin — Comparison: usual care" aria-label="Comparison line">
 
     <h3>Outcomes</h3>
     <div id="rows"></div>
@@ -73,10 +82,12 @@
   </div>
 
   <div class="preview">
+    <p class="note" style="margin:0 0 8px;"><strong>Results for demo data — updated automatically as you edit.</strong></p>
     <div id="tableOut"></div>
     <div class="stats" id="statsBox"></div>
     <button id="copyBtn" type="button">Copy HTML</button>
     <button id="downloadBtn" type="button">Download HTML</button>
+    <button class="secondary" id="recalcBtn" type="button">Recalculate</button>
     <p class="note">Tip: paste the copied HTML into a web-based manuscript system, a blog, or an OSF page — the table is fully self-contained (inline styles, no external assets). For a Word manuscript, download the HTML, open it in your browser and copy the rendered table into the document. The calculations on this page were cross-checked against an independent Python implementation of the GRADE Handbook formulas before release — check the numbers against your own software before you submit.</p>
   </div>
 
@@ -415,6 +426,11 @@
       ta.remove();
     }
   });
+  document.getElementById("recalcBtn").addEventListener("click", function () {
+    render();
+    document.getElementById("statsBox").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
   document.getElementById("downloadBtn").addEventListener("click", function () {
     if (!lastHtml) return;
     var doc = "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><title>GRADE Summary of Findings</title></head><body>\n" + lastHtml + "\n</body></html>";

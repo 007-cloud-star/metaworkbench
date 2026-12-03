@@ -37,13 +37,23 @@
   .band { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 18px 20px; margin-top: 14px; }
   .band p { line-height: 1.6; color: #333; margin: 6px 0; }
   footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="./index.html">Tools</a>
+    <a href="./template-pack.html">Template Pack</a>
+    <a href="./meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
   <div class="brand">Meta Workbench</div>
   <h1>Tools & field notes for people who run meta-analyses</h1>
   <p class="lead">Meta Workbench is a small, free toolkit built by a clinician-researcher who does systematic reviews after night shifts. Every tool runs entirely in your browser — no sign-up, no uploads, no watermarks. 工具全部免费、在浏览器本地运行，不用注册。</p>
+  <p style="margin:16px 0 0;"><a class="btn" href="./template-pack.html">Template Pack — from $29</a> <span style="font-size:14px;color:#444;">The complete working files behind the free tools — protocol &amp; PROSPERO template, search and screening logs, data-extraction form, RoB 2 workbook, GRADE sheets and a submission checklist.</span></p>
 
   <h2>Free tools</h2>
   <div class="cards">
@@ -67,22 +77,10 @@
       <p>The common comparative designs — two means, two proportions, non-inferiority — with the formula and an attrition adjustment shown, not hidden.</p>
       <span class="badge">Live</span>&nbsp;<a class="btn" href="./sample-size-calculator/index.html">Open tool</a>
     </div>
-    <div class="card">
-      <h3>Funnel Plot &amp; Egger's Test</h3>
-                                          <p>Draw a funnel plot from study-level results and check for publication bias with Egger regression and Begg rank correlation tests.</</p>
-      <span class="badge">Live</span>&nbsp;<a class="btn" href="./funnel-plot.html">Open tool</a>
-    </div>
-    <div class="card">
-      <h3>GRADE Summary of Findings Table</h3>
-      <p>Generate a GRADE summary-of-findings table with absolute effects per 1,000 and certainty ratings.</p>
-      <span class="badge">Live</span>&nbsp;<a class="btn" href="./grade-sof-table.html">Open tool</a>
-    </div>
   </div>
 
   <div class="band">
-    <p><strong>Coming from education or psychology?</strong> Meta-analysis is not just for medicine — the same  six tools, explained for social-science reviews with 50+ studies, PRISMA 2020 expectations and non-medical risk-of-bias frameworks. <a class="btn" href="./for-education-psychology.html">Tools for education &amp; psychology researchers</a></p>
-     
-    
+    <p><strong>Coming from education or psychology?</strong> Meta-analysis is not just for medicine — the same four tools, explained for social-science reviews with 50+ studies, PRISMA 2020 expectations and non-medical risk-of-bias frameworks. <a class="btn" href="./for-education-psychology.html">Tools for education &amp; psychology researchers</a></p>
   </div>
 
   <h2>Learn the craft</h2>
