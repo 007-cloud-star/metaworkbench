@@ -7,6 +7,8 @@
 <meta name="description" content="Free sample size calculator for comparative clinical studies: two independent means, two independent proportions and non-inferiority designs. Shows the formula, per-group and total sample sizes, and an attrition adjustment. No sign-up; runs entirely in your browser.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/sample-size-calculator/">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0b5394">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meta Workbench">
 <meta property="og:title" content="Sample Size Calculator — Two Means, Two Proportions & Non-Inferiority">
@@ -415,6 +417,13 @@
   syncNiFields();
   render();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
