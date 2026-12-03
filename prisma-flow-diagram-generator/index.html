@@ -40,6 +40,11 @@
   .faq p, .howto li { line-height: 1.6; color: #333; }
   .note { font-size: 13px; color: #666; }
   footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+  button.secondary { background: #eef4fb; color: #0b5394; border: 1px solid #0b5394; padding: 7px 12px; font-size: 13px; margin-top: 8px; }
+  button.secondary:hover { background: #dcebf8; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a PRISMA flow diagram?", "acceptedAnswer": {"@type": "Answer", "text": "It is the flowchart required by the PRISMA 2020 reporting guideline that shows how studies were identified, screened and included in a systematic review. Almost every journal that publishes systematic reviews expects one."}}, {"@type": "Question", "name": "Is this generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use and the PNG download carries no watermark and requires no account."}}, {"@type": "Question", "name": "Which PRISMA version does it follow?", "acceptedAnswer": {"@type": "Answer", "text": "The layout follows the PRISMA 2020 flow diagram for new systematic reviews that included searches of databases and registers."}}, {"@type": "Question", "name": "Can one included study have several reports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A single study may be described by a protocol paper, a main results paper and a follow-up paper. PRISMA 2020 therefore asks for both numbers: studies included, and reports of included studies."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The diagram is drawn locally in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "What is the difference between records, reports and studies?", "acceptedAnswer": {"@type": "Answer", "text": "Records are the titles and abstracts your search identified. Reports are the full-text documents you retrieved and assessed. Studies are the distinct investigations themselves — one study can have several reports, such as a protocol, a main results paper and a follow-up paper, which is why PRISMA 2020 asks for both counts."}}, {"@type": "Question", "name": "Can I put the diagram into Word or PowerPoint?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download the PNG and insert it as a picture into your manuscript or slides. If your numbers change during peer review, update the counts here and download a fresh diagram — it takes under a minute."}}]}
@@ -47,6 +52,12 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
   <h1>PRISMA Flow Diagram Generator</h1>
   <p class="lead">Build a <strong>PRISMA 2020 flow diagram</strong> for your systematic review in under a minute. Type in your counts — the diagram updates live — then download a publication-ready PNG. Free, no sign-up, and everything runs in your browser (your numbers never leave your computer).</p>
 
@@ -54,42 +65,44 @@
     <form id="inputs" onsubmit="return false;">
       <h3>Identification</h3>
       <label>Records identified from databases (n)</label>
-      <input type="number" id="dbRecords" value="1250" min="0">
+      <input type="number" id="dbRecords" value="1250" min="0" aria-label="Records identified from databases (n)">
       <label>Records identified from registers (n)</label>
-      <input type="number" id="regRecords" value="25" min="0">
+      <input type="number" id="regRecords" value="25" min="0" aria-label="Records identified from registers (n)">
       <label>Duplicate records removed (n)</label>
-      <input type="number" id="dupRemoved" value="310" min="0">
+      <input type="number" id="dupRemoved" value="310" min="0" aria-label="Duplicate records removed (n)">
       <label>Records marked ineligible by automation tools (n)</label>
-      <input type="number" id="autoRemoved" value="0" min="0">
+      <input type="number" id="autoRemoved" value="0" min="0" aria-label="Records marked ineligible by automation tools (n)">
       <label>Records removed for other reasons (n)</label>
-      <input type="number" id="otherRemoved" value="5" min="0">
+      <input type="number" id="otherRemoved" value="5" min="0" aria-label="Records removed for other reasons (n)">
 
       <h3>Screening</h3>
       <label>Records screened (n) — calculated</label>
-      <input type="number" id="screened" readonly>
+      <input type="number" id="screened" readonly aria-label="Records screened (n), calculated">
       <label>Records excluded at title/abstract screening (n)</label>
-      <input type="number" id="screenExcluded" value="880" min="0">
+      <input type="number" id="screenExcluded" value="880" min="0" aria-label="Records excluded at title/abstract screening (n)">
       <label>Reports sought for retrieval (n) — calculated</label>
-      <input type="number" id="sought" readonly>
+      <input type="number" id="sought" readonly aria-label="Reports sought for retrieval (n), calculated">
       <label>Reports not retrieved (n)</label>
-      <input type="number" id="notRetrieved" value="6" min="0">
+      <input type="number" id="notRetrieved" value="6" min="0" aria-label="Reports not retrieved (n)">
       <label>Reports assessed for eligibility (n) — calculated</label>
-      <input type="number" id="assessed" readonly>
+      <input type="number" id="assessed" readonly aria-label="Reports assessed for eligibility (n), calculated">
       <label>Reports excluded at full-text stage (n)</label>
-      <input type="number" id="ftExcluded" value="61" min="0">
+      <input type="number" id="ftExcluded" value="61" min="0" aria-label="Reports excluded at full-text stage (n)">
       <label>Exclusion reasons (optional, one per line)</label>
-      <input type="text" id="ftReasons" value="Wrong population (n = 24), Wrong intervention (n = 21), Wrong study design (n = 16)">
+      <input type="text" id="ftReasons" value="Wrong population (n = 24), Wrong intervention (n = 21), Wrong study design (n = 16)" aria-label="Exclusion reasons">
 
       <h3>Included</h3>
       <label>Studies included in review (n)</label>
-      <input type="number" id="studiesIncluded" value="13" min="0">
+      <input type="number" id="studiesIncluded" value="13" min="0" aria-label="Studies included in review (n)">
       <label>Reports of included studies (n)</label>
-      <input type="number" id="reportsIncluded" value="13" min="0">
+      <input type="number" id="reportsIncluded" value="13" min="0" aria-label="Reports of included studies (n)">
     </form>
 
     <div class="preview">
+      <p class="note" style="margin:0 0 8px;"><strong>Results for demo data — updated automatically as you edit.</strong></p>
       <div id="diagram"></div>
       <button id="downloadBtn" type="button">Download PNG</button>
+      <button class="secondary" id="recalcBtn" type="button">Recalculate</button>
       <p class="note">Tip: for journal submission, download the PNG and check that every count adds up — records screened = identified − removed before screening; reports assessed = sought − not retrieved; studies included should match the reports that survive full-text exclusion.</p>
     </div>
   </div>
@@ -193,6 +206,11 @@
 
   ids.forEach(function (id) { document.getElementById(id).addEventListener("input", render); });
   document.getElementById("ftReasons").addEventListener("input", render);
+
+  document.getElementById("recalcBtn").addEventListener("click", function () {
+    render();
+    document.getElementById("diagram").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 
   document.getElementById("downloadBtn").addEventListener("click", function () {
     var svgEl = document.getElementById("prismaSvg");
