@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRADE Summary of Findings Table Generator — Free Online Tool, No Sign-Up</title>
+<meta name="description" content="Free online GRADE Summary of Findings (SoF) table generator. Enter pooled relative effects and baseline risks; get anticipated absolute effects per 1,000, GRADE certainty symbols (⊕), lettered footnotes and plain-language summaries. No sign-up, runs entirely in your browser.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/grade-sof-table.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="GRADE Summary of Findings Table Generator — Free Online Tool, No Sign-Up">
+<meta property="og:description" content="Free online GRADE Summary of Findings (SoF) table generator. Enter pooled relative effects and baseline risks; get anticipated absolute effects per 1,000, GRADE certainty symbols (⊕), lettered footnotes and plain-language summaries. No sign-up, runs entirely in your browser.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/grade-sof-table.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GRADE Summary of Findings Table Generator — Free Online Tool, No Sign-Up">
+<meta name="twitter:description" content="Free online GRADE Summary of Findings (SoF) table generator. Enter pooled relative effects and baseline risks; get anticipated absolute effects per 1,000, GRADE certainty symbols (⊕), lettered footnotes and plain-language summaries. No sign-up, runs entirely in your browser.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "GRADE Summary of Findings Table Generator", "url": "https://007-cloud-star.github.io/metaworkbench/grade-sof-table.html", "description": "Free online GRADE Summary of Findings (SoF) table generator. Enter pooled relative effects and baseline risks; get anticipated absolute effects per 1,000, GRADE certainty symbols (⊕), lettered footnotes and plain-language summaries. No sign-up, runs entirely in your browser."}, {"@type": "SoftwareApplication", "name": "GRADE Summary of Findings Table Generator", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://007-cloud-star.github.io/metaworkbench/grade-sof-table.html"}]}
+</script>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  p.lead { color: #444; font-size: 16px; line-height: 1.55; }
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px 18px; box-sizing: border-box; margin-bottom: 20px; }
+  .panel h3 { margin: 14px 0 6px; font-size: 15px; color: #0b5394; }
+  .panel h3:first-child { margin-top: 0; }
+  label { display: block; font-size: 13px; margin: 8px 0 2px; color: #333; }
+  input[type="text"].solo, input[type="number"].solo { width: 100%; padding: 6px 8px; font-size: 14px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+  .orow { border: 1px solid #d7e5f2; border-radius: 8px; padding: 10px 12px 12px; margin-top: 12px; background: #f7fafd; }
+  .orow-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #0b5394; }
+  .orow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 4px 12px; }
+  .orow-grid .wide { grid-column: span 2; }
+  .orow input, .orow select { width: 100%; padding: 5px 6px; font-size: 13px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+  .del { background: none; border: 0; color: #b03a2e; font-size: 16px; cursor: pointer; padding: 2px 4px; margin: 0; }
+  .del:hover { background: none; color: #7b241c; }
+  .preview { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; box-sizing: border-box; overflow-x: auto; }
+  button { background: #0b5394; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin-top: 12px; }
+  button:hover { background: #084a82; }
+  button.secondary { background: #eef4fb; color: #0b5394; border: 1px solid #0b5394; padding: 7px 12px; font-size: 13px; margin-top: 8px; }
+  button.secondary:hover { background: #dcebf8; }
+  .stats { background: #f7fafd; border: 1px solid #d7e5f2; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 14px; line-height: 1.65; color: #222; white-space: pre-wrap; }
+  .faq p, .howto li { line-height: 1.6; color: #333; }
+  .note { font-size: 13px; color: #666; }
+  .warn { font-size: 13px; color: #b03a2e; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a GRADE Summary of Findings table?", "acceptedAnswer": {"@type": "Answer", "text": "It is the standard GRADE table that presents, for each important outcome, the pooled relative effect, the anticipated absolute effect (what the relative effect means in numbers of people), and the certainty of the evidence. Cochrane reviews are expected to include one, and most journals now ask for it."}}, {"@type": "Question", "name": "How are the absolute effects calculated?", "acceptedAnswer": {"@type": "Answer", "text": "From the assumed risk in the comparison group (the baseline risk you enter, per 1,000) and the relative effect. For a risk ratio, risk with the intervention = baseline × RR. For an odds ratio, the conversion goes through the baseline risk: p1 = OR × p0 / (1 − p0 + OR × p0). For a hazard ratio, this tool approximates it as a risk ratio and says so in a footnote — reasonable when the outcome is uncommon or follow-up is short. Mean differences are shown as differences, with no per-1,000 conversion."}}, {"@type": "Question", "name": "What do the ⊕ symbols mean?", "acceptedAnswer": {"@type": "Answer", "text": "They are the GRADE certainty ratings: ⊕⊕⊕⊕ high, ⊕⊕⊕◯ moderate, ⊕⊕◯◯ low, ⊕◯◯◯ very low. High means further research is very unlikely to change confidence in the estimate; very low means the estimate is very uncertain."}}, {"@type": "Question", "name": "Where should the baseline risk come from?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the typical risk in the control groups of the included studies (e.g. the median or pooled control-group risk), or the risk in a representative cohort your readers will recognise. State the source in your methods — the choice changes the absolute effects, never the relative effect."}}, {"@type": "Question", "name": "Is this generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use, the exported HTML carries no watermark, and no account is required."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The table is built locally in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "Can I trust the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The calculations were validated against an independent Python implementation of the GRADE Handbook formulas before release. Even so, always verify figures against your primary analysis software before submission — this tool is a drafting and checking aid, not a replacement for your registered analysis plan."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>GRADE Summary of Findings Table Generator</h1>
+  <p class="lead">Build a <strong>GRADE Summary of Findings (SoF) table</strong> in your browser. Enter each outcome's pooled relative effect and the assumed baseline risk — the tool derives the <strong>anticipated absolute effects per 1,000</strong>, renders the <strong>certainty symbols (⊕)</strong>, letters the downgrade footnotes automatically and writes the plain-language "what happens" line for every row — then copy or download the finished HTML table for your manuscript. Free, no sign-up, and everything runs locally (your numbers never leave your computer). 在浏览器本地运行，免费无水印。</p>
+
+  <div class="panel">
+    <h3>Table heading (optional)</h3>
+    <label>Title</label>
+    <input type="text" class="solo" id="titleIn" placeholder="e.g. Early statin compared with usual care for acute ischaemic stroke">
+    <label>Comparison line</label>
+    <input type="text" class="solo" id="comparisonIn" placeholder="e.g. Intervention: early statin — Comparison: usual care">
+
+    <h3>Outcomes</h3>
+    <div id="rows"></div>
+    <button class="secondary" id="addRowBtn" type="button">+ Add outcome</button>
+    <button class="secondary" id="demoBtn" type="button">Reload demo data</button>
+    <p class="warn" id="rowWarn"></p>
+  </div>
+
+  <div class="preview">
+    <div id="tableOut"></div>
+    <div class="stats" id="statsBox"></div>
+    <button id="copyBtn" type="button">Copy HTML</button>
+    <button id="downloadBtn" type="button">Download HTML</button>
+    <p class="note">Tip: paste the copied HTML into a web-based manuscript system, a blog, or an OSF page — the table is fully self-contained (inline styles, no external assets). For a Word manuscript, download the HTML, open it in your browser and copy the rendered table into the document. The calculations on this page were cross-checked against an independent Python implementation of the GRADE Handbook formulas before release — check the numbers against your own software before you submit.</p>
+  </div>
+
+  <h2>How the table is built</h2>
+  <ol class="howto">
+    <li><strong>Relative effects in.</strong> One row per outcome: the pooled effect from your meta-analysis (OR, RR, HR, MD or SMD) with its 95% CI, the total participants and studies, your GRADE certainty rating, and the reasons you downgraded.</li>
+    <li><strong>Absolute effects out.</strong> For ratio measures, the tool applies the relative effect to the assumed baseline risk: risk with intervention = baseline × RR; for an OR it converts through the baseline risk, p<sub>1</sub> = OR·p<sub>0</sub> / (1 − p<sub>0</sub> + OR·p<sub>0</sub>); an HR is approximated as an RR and footnoted as such. MD/SMD rows skip the per-1,000 conversion and show the difference itself.</li>
+    <li><strong>Certainty symbols.</strong> High ⊕⊕⊕⊕, moderate ⊕⊕⊕◯, low ⊕⊕◯◯, very low ⊕◯◯◯ — the symbols GRADEpro and Cochrane tables use, always paired with the word so the table survives plain-text copying.</li>
+    <li><strong>Footnotes, lettered once.</strong> Each distinct downgrade reason ("risk of bias", "imprecision", …) gets one letter, shared by every row that cites it; the HR approximation and the assumed-risk basis are footnoted automatically when they apply.</li>
+    <li><strong>"What happens" lines.</strong> Every row gets a one-line plain-language summary computed from the numbers — "25 fewer per 1,000 (from 40 fewer to 10 fewer)" — the sentence your readers (and guideline panellists) actually act on.</li>
+  </ol>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <p><strong>What is a GRADE Summary of Findings table?</strong><br>It is the standard GRADE table that presents, for each important outcome, the pooled relative effect, the anticipated absolute effect (what the relative effect means in numbers of people), and the certainty of the evidence. Cochrane reviews are expected to include one, and most journals now ask for it.</p>
+    <p><strong>How are the absolute effects calculated?</strong><br>From the assumed risk in the comparison group (the baseline risk you enter, per 1,000) and the relative effect. For a risk ratio, risk with the intervention = baseline × RR. For an odds ratio, the conversion goes through the baseline risk: p1 = OR × p0 / (1 − p0 + OR × p0). For a hazard ratio, this tool approximates it as a risk ratio and says so in a footnote — reasonable when the outcome is uncommon or follow-up is short. Mean differences are shown as differences, with no per-1,000 conversion.</p>
+    <p><strong>What do the ⊕ symbols mean?</strong><br>They are the GRADE certainty ratings: ⊕⊕⊕⊕ high, ⊕⊕⊕◯ moderate, ⊕⊕◯◯ low, ⊕◯◯◯ very low. High means further research is very unlikely to change confidence in the estimate; very low means the estimate is very uncertain.</p>
+    <p><strong>Where should the baseline risk come from?</strong><br>Usually the typical risk in the control groups of the included studies (e.g. the median or pooled control-group risk), or the risk in a representative cohort your readers will recognise. State the source in your methods — the choice changes the absolute effects, never the relative effect.</p>
+    <p><strong>Is this generator free?</strong><br>Yes. It is free to use, the exported HTML carries no watermark, and no account is required.</p>
+    <p><strong>Is my data uploaded anywhere?</strong><br>No. The table is built locally in your browser; nothing is sent to a server.</p>
+    <p><strong>Can I trust the numbers?</strong><br>The calculations were validated against an independent Python implementation of the GRADE Handbook formulas before release. Even so, always verify figures against your primary analysis software before submission — this tool is a drafting and checking aid, not a replacement for your registered analysis plan.</p>
+  </div>
+
+<div style="margin:32px 0 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:8px;font-size:14px;line-height:1.6;">
+<strong>📚 Go deeper — the full workflow, step by step.</strong> The author also writes a paid Chinese column, 《Meta 分析实操手记》, covering the whole meta-analysis pipeline: choosing a question, building a reproducible search, dual screening &amp; extraction, RoB 2 judgements, and reading forest plots — one practical instalment each week. <a href="https://wx.zsxq.com/group/15551248281522" target="_blank" rel="noopener">Join on Zhishixingqiu (Knowledge Planet)</a> — early-bird ¥99. 系统学全流程的中文专栏，每周一篇实操。
+</div>
+
+<div style="margin:28px 0 0;padding:12px 16px;border:1px solid #e2e2e2;border-radius:8px;font-size:14px;line-height:1.6;background:#fff;">
+<strong>More free tools from Meta Workbench:</strong> <a href="forest-plot-generator/">Forest Plot Generator</a> &#183; <a href="funnel-plot.html">Funnel Plot Generator</a> &#183; <a href="prisma-flow-diagram-generator/">PRISMA Flow Diagram Generator</a> &#183; <a href="rob-traffic-light-generator/">RoB 2 Traffic Light Plot Generator</a> &#183; <a href="sample-size-calculator/">Sample Size Calculator</a> &#183; <a href="index.html">All tools</a>
+</div>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // === GRADE CORE START (pure functions, no DOM — validated against Python) ===
+  var CERTAINTY_LEVELS = {
+    "high":     { symbols: "⊕⊕⊕⊕", word: "High" },
+    "moderate": { symbols: "⊕⊕⊕◯", word: "Moderate" },
+    "low":      { symbols: "⊕⊕◯◯", word: "Low" },
+    "very low": { symbols: "⊕◯◯◯", word: "Very low" }
+  };
+  var RATIO_TYPES = ["OR", "RR", "HR"];
+  function isRatio(type) { return RATIO_TYPES.indexOf(type) >= 0; }
+  function fmt(x, d) {
+    if (!isFinite(x)) return "—";
+    return x.toFixed(d == null ? 2 : d);
+  }
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function descDiff(v) {
+    if (v < 0) return fmt(-v, 2) + " lower";
+    if (v > 0) return fmt(v, 2) + " higher";
+    return "no difference";
+  }
+  function fewerMore(v) {
+    if (v < 0) return (-v) + " fewer";
+    if (v > 0) return v + " more";
+    return "no difference";
+  }
+  function absoluteEffects(row) {
+    var re = row.relativeEffect, b = row.baselineRiskPer1000;
+    if (!isRatio(re.type)) return null;
+    var conv;
+    if (re.type === "OR") {
+      var p0 = b / 1000;
+      conv = function (x) { return (x * p0 / (1 - p0 + x * p0)) * 1000; };
+    } else {
+      conv = function (x) { return b * x; };
+    }
+    var risk = conv(re.value), riskLo = conv(re.ciLow), riskHi = conv(re.ciHigh);
+    return { risk: risk, riskLo: riskLo, riskHi: riskHi,
+             diff: risk - b, diffLo: riskLo - b, diffHi: riskHi - b };
+  }
+  function relativeText(row) {
+    var re = row.relativeEffect;
+    return re.type + " " + fmt(re.value, 2) + " (" + fmt(re.ciLow, 2) + " to " + fmt(re.ciHigh, 2) + ")";
+  }
+  function whatHappens(row, abs) {
+    var re = row.relativeEffect;
+    if (!isRatio(re.type)) {
+      return "The outcome averaged " + descDiff(re.value) +
+        " (" + descDiff(re.ciLow) + " to " + descDiff(re.ciHigh) + ").";
+    }
+    var d = Math.round(abs.diff), lo = Math.round(abs.diffLo), hi = Math.round(abs.diffHi);
+    var main = d === 0 ? "No difference" : fewerMore(d) + " per 1,000";
+    return main + " (from " + fewerMore(lo) + " to " + fewerMore(hi) + ")";
+  }
+  function buildGradeTable(outcomes, options) {
+    options = options || {};
+    var letters = "abcdefghijklmnopqrstuvwxyz";
+    var reasonLetter = {};
+    var footnotes = [];
+    function letterFor(reason) {
+      if (!Object.prototype.hasOwnProperty.call(reasonLetter, reason)) {
+        var letter = letters[footnotes.length];
+        reasonLetter[reason] = letter;
+        footnotes.push({ letter: letter, text: "Downgraded for " + reason + "." });
+      }
+      return reasonLetter[reason];
+    }
+    var usesHR = false, hasRatio = false;
+    var rows = outcomes.map(function (row) {
+      var re = row.relativeEffect;
+      if (re.type === "HR") usesHR = true;
+      if (isRatio(re.type)) hasRatio = true;
+      var abs = absoluteEffects(row);
+      var reasons = row.downgradeReasons || [];
+      var rowLetters = reasons.map(letterFor);
+      return {
+        outcome: row.outcome || "Outcome",
+        timeFrame: row.timeFrame || "",
+        participants: row.participants,
+        studies: row.studies,
+        relativeEffect: { type: re.type, value: re.value, ciLow: re.ciLow, ciHigh: re.ciHigh },
+        relativeText: relativeText(row),
+        baselineRiskPer1000: isRatio(re.type) ? row.baselineRiskPer1000 : null,
+        absolute: abs,
+        certainty: row.certainty,
+        certaintySymbols: CERTAINTY_LEVELS[row.certainty].symbols,
+        certaintyWord: CERTAINTY_LEVELS[row.certainty].word,
+        downgradeReasons: reasons.slice(),
+        footnoteLetters: rowLetters,
+        whatHappens: whatHappens(row, abs)
+      };
+    });
+    if (usesHR) {
+      footnotes.push({ letter: letters[footnotes.length],
+        text: "Hazard ratio treated as a risk ratio to estimate the absolute effect (approximation; reasonable when the outcome is uncommon or follow-up is short)." });
+    }
+    if (hasRatio) {
+      footnotes.push({ letter: letters[footnotes.length],
+        text: "The corresponding risk (and its 95% CI) is based on the assumed risk in the comparison group and the relative effect of the intervention." });
+    }
+    var distribution = { high: 0, moderate: 0, low: 0, "very low": 0 };
+    rows.forEach(function (r) { distribution[r.certainty]++; });
+    return {
+      title: options.title || "",
+      comparison: options.comparison || "",
+      rows: rows,
+      footnotes: footnotes,
+      distribution: distribution,
+      usesHRApproximation: usesHR
+    };
+  }
+  var TH = 'style="background:#0b5394;color:#fff;padding:8px 10px;text-align:left;font-weight:600;border:1px solid #0b5394"';
+  var TD = 'style="padding:8px 10px;border-bottom:1px solid #ddd;vertical-align:top"';
+  function absoluteCell(row) {
+    var re = row.relativeEffect;
+    if (!row.absolute) {
+      return re.type + " " + descDiff(re.value) + " (" + descDiff(re.ciLow) + " to " + descDiff(re.ciHigh) + ")";
+    }
+    var a = row.absolute;
+    return "<strong>" + Math.round(a.risk) + " per 1,000</strong> (" + Math.round(a.riskLo) + " to " + Math.round(a.riskHi) + ")" +
+      '<br><span style="color:#666;font-size:12px">with comparator: ' + Math.round(row.baselineRiskPer1000) + " per 1,000</span>";
+  }
+  function renderGradeHtml(outcomes, options) {
+    var R = buildGradeTable(outcomes, options);
+    var h = '<div style="font-family:-apple-system,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px 18px;color:#1a1a1a">';
+    if (R.title) h += '<div style="font-size:17px;font-weight:bold;color:#111;margin:0 0 2px">' + esc(R.title) + "</div>";
+    if (R.comparison) h += '<div style="font-size:13px;color:#555;margin:0 0 10px">' + esc(R.comparison) + "</div>";
+    if (!R.title && !R.comparison) h += '<div style="font-size:17px;font-weight:bold;color:#111;margin:0 0 10px">Summary of findings</div>';
+    h += '<table style="border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5">';
+    h += "<thead><tr>" +
+      "<th " + TH + ">Outcome</th>" +
+      "<th " + TH + ">Participants (studies)</th>" +
+      "<th " + TH + ">Relative effect (95% CI)</th>" +
+      "<th " + TH + ">Anticipated absolute effects</th>" +
+      "<th " + TH + ">Certainty</th>" +
+      "<th " + TH + ">What happens</th>" +
+      "</tr></thead><tbody>";
+    R.rows.forEach(function (row) {
+      h += "<tr>";
+      h += "<td " + TD + "><strong>" + esc(row.outcome) + "</strong>" +
+        (row.timeFrame ? '<br><span style="color:#666;font-size:12px">' + esc(row.timeFrame) + "</span>" : "") + "</td>";
+      h += "<td " + TD + ">" + fmtInt(row.participants) + " (" + fmtInt(row.studies) + ")</td>";
+      h += "<td " + TD + ">" + esc(row.relativeText) + "</td>";
+      h += "<td " + TD + ">" + absoluteCell(row) + "</td>";
+      h += "<td " + TD + ">" + row.certaintySymbols + "<br>" + row.certaintyWord +
+        (row.footnoteLetters.length ? " <sup>" + row.footnoteLetters.join(", ") + "</sup>" : "") + "</td>";
+      h += "<td " + TD + ">" + esc(row.whatHappens) + "</td>";
+      h += "</tr>";
+    });
+    h += "</tbody></table>";
+    if (R.footnotes.length) {
+      h += '<div style="margin-top:10px;font-size:12.5px;color:#444;line-height:1.6">';
+      R.footnotes.forEach(function (f) { h += esc(f.letter) + ". " + esc(f.text) + "<br>"; });
+      h += "</div>";
+    }
+    h += "</div>";
+    return { html: h, result: R };
+  }
+  function gradeSummaryText(R) {
+    var d = R.distribution;
+    var lines = [];
+    lines.push("GRADE Summary of Findings (" + R.rows.length + (R.rows.length === 1 ? " outcome" : " outcomes") + ")");
+    lines.push("Certainty: " + d.high + " high, " + d.moderate + " moderate, " + d.low + " low, " + d["very low"] + " very low.");
+    R.rows.forEach(function (row) {
+      lines.push("• " + row.outcome + ": " + row.relativeText + "; " + row.whatHappens + " Certainty: " + row.certaintyWord + ".");
+    });
+    if (R.usesHRApproximation) lines.push("Note: hazard ratios were treated as risk ratios for the absolute effects (approximation).");
+    return lines.join("\n");
+  }
+  // === GRADE CORE END ===
+
+  var DEMO = [
+    { outcome: "Death (all cause)", timeFrame: "12 months", participants: 2450, studies: 6,
+      type: "RR", value: 0.75, ciLow: 0.60, ciHigh: 0.90, baseline: 100, certainty: "moderate", reasons: "risk of bias" },
+    { outcome: "Symptomatic intracranial haemorrhage", timeFrame: "", participants: 1830, studies: 5,
+      type: "OR", value: 0.50, ciLow: 0.35, ciHigh: 0.72, baseline: 200, certainty: "high", reasons: "" },
+    { outcome: "Recurrent stroke", timeFrame: "24 months", participants: 3120, studies: 4,
+      type: "HR", value: 1.40, ciLow: 1.10, ciHigh: 1.78, baseline: 150, certainty: "low", reasons: "risk of bias, imprecision" },
+    { outcome: "NIHSS score at 90 days", timeFrame: "", participants: 960, studies: 8,
+      type: "MD", value: -2.98, ciLow: -3.55, ciHigh: -2.41, baseline: "", certainty: "very low", reasons: "inconsistency, imprecision, publication bias" }
+  ];
+
+  var rowsEl = document.getElementById("rows");
+  var lastHtml = "";
+
+  function addRow(d) {
+    d = d || {};
+    var div = document.createElement("div");
+    div.className = "orow";
+    div.innerHTML =
+      '<div class="orow-head"><strong class="o-title">Outcome</strong><button type="button" class="del" title="Remove row">&times;</button></div>' +
+      '<div class="orow-grid">' +
+      '<label class="wide">Outcome<input type="text" class="f-outcome"></label>' +
+      '<label>Time frame<input type="text" class="f-tf"></label>' +
+      '<label>Participants<input type="number" class="f-n" step="any"></label>' +
+      '<label>Studies<input type="number" class="f-k" step="any"></label>' +
+      '<label>Measure<select class="f-type"><option>OR</option><option>RR</option><option>HR</option><option>MD</option><option>SMD</option></select></label>' +
+      '<label>Estimate<input type="number" class="f-val" step="any"></label>' +
+      '<label>CI low<input type="number" class="f-lo" step="any"></label>' +
+      '<label>CI high<input type="number" class="f-hi" step="any"></label>' +
+      '<label>Baseline risk /1,000<input type="number" class="f-base" step="any"></label>' +
+      '<label>Certainty<select class="f-cert"><option value="high">High</option><option value="moderate">Moderate</option><option value="low">Low</option><option value="very low">Very low</option></select></label>' +
+      '<label class="wide">Downgrade reasons (comma-separated)<input type="text" class="f-reasons" placeholder="risk of bias, imprecision"></label>' +
+      "</div>";
+    div.querySelector(".f-outcome").value = d.outcome || "";
+    div.querySelector(".f-tf").value = d.timeFrame || "";
+    div.querySelector(".f-n").value = d.participants != null ? d.participants : "";
+    div.querySelector(".f-k").value = d.studies != null ? d.studies : "";
+    div.querySelector(".f-type").value = d.type || "RR";
+    div.querySelector(".f-val").value = d.value != null ? d.value : "";
+    div.querySelector(".f-lo").value = d.ciLow != null ? d.ciLow : "";
+    div.querySelector(".f-hi").value = d.ciHigh != null ? d.ciHigh : "";
+    div.querySelector(".f-base").value = d.baseline != null ? d.baseline : "";
+    div.querySelector(".f-cert").value = d.certainty || "high";
+    div.querySelector(".f-reasons").value = d.reasons || "";
+    div.querySelector(".del").addEventListener("click", function () { div.remove(); renumber(); render(); });
+    div.querySelectorAll("input, select").forEach(function (inp) { inp.addEventListener("input", render); });
+    rowsEl.appendChild(div);
+    renumber();
+  }
+  function renumber() {
+    rowsEl.querySelectorAll(".orow").forEach(function (div, i) {
+      div.querySelector(".o-title").textContent = "Outcome " + (i + 1);
+    });
+  }
+  function loadDemo() {
+    rowsEl.innerHTML = "";
+    DEMO.forEach(function (r) { addRow(r); });
+    document.getElementById("titleIn").value = "Early statin compared with usual care for acute ischaemic stroke";
+    document.getElementById("comparisonIn").value = "Intervention: early statin — Comparison: usual care";
+    render();
+  }
+
+  function readOutcomes() {
+    var out = [], bad = 0;
+    rowsEl.querySelectorAll(".orow").forEach(function (div) {
+      var name = div.querySelector(".f-outcome").value.trim();
+      var n = parseFloat(div.querySelector(".f-n").value);
+      var k = parseFloat(div.querySelector(".f-k").value);
+      var type = div.querySelector(".f-type").value;
+      var val = parseFloat(div.querySelector(".f-val").value);
+      var lo = parseFloat(div.querySelector(".f-lo").value);
+      var hi = parseFloat(div.querySelector(".f-hi").value);
+      var baseRaw = div.querySelector(".f-base").value;
+      var base = baseRaw === "" ? null : parseFloat(baseRaw);
+      var reasons = div.querySelector(".f-reasons").value.split(",")
+        .map(function (s) { return s.trim().toLowerCase(); }).filter(function (s) { return s !== ""; });
+      var untouched = name === "" && isNaN(n) && isNaN(val) && isNaN(lo) && isNaN(hi);
+      if (untouched) return;
+      var badRow = isNaN(n) || n < 0 || isNaN(k) || k < 0 || isNaN(val) || isNaN(lo) || isNaN(hi) || lo > hi ||
+        (isRatio(type) && (base === null || isNaN(base) || base < 0 || base > 1000 || !(val > 0) || !(lo > 0) || !(hi > 0)));
+      if (badRow) { bad++; return; }
+      out.push({
+        outcome: name || "Outcome", timeFrame: div.querySelector(".f-tf").value.trim(),
+        participants: n, studies: k,
+        relativeEffect: { type: type, value: val, ciLow: lo, ciHigh: hi },
+        baselineRiskPer1000: base, certainty: div.querySelector(".f-cert").value,
+        downgradeReasons: reasons
+      });
+    });
+    return { outcomes: out, bad: bad };
+  }
+
+  function render() {
+    var data = readOutcomes();
+    document.getElementById("rowWarn").textContent = data.bad ?
+      data.bad + " row(s) ignored: check the numbers (baseline risk 0–1,000 is required for OR/RR/HR rows, CI low must not exceed CI high)." : "";
+    var outEl = document.getElementById("tableOut"), statsEl = document.getElementById("statsBox");
+    if (!data.outcomes.length) {
+      outEl.innerHTML = '<p class="note">Add at least one complete outcome row to build the table.</p>';
+      statsEl.textContent = ""; lastHtml = ""; return;
+    }
+    var built = renderGradeHtml(data.outcomes, {
+      title: document.getElementById("titleIn").value.trim(),
+      comparison: document.getElementById("comparisonIn").value.trim()
+    });
+    lastHtml = built.html;
+    outEl.innerHTML = built.html;
+    statsEl.textContent = gradeSummaryText(built.result);
+  }
+
+  document.getElementById("addRowBtn").addEventListener("click", function () { addRow(); });
+  document.getElementById("demoBtn").addEventListener("click", loadDemo);
+  document.getElementById("titleIn").addEventListener("input", render);
+  document.getElementById("comparisonIn").addEventListener("input", render);
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    if (!lastHtml) return;
+    var btn = this;
+    function done() { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy HTML"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastHtml).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = lastHtml; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* clipboard unavailable */ }
+      ta.remove();
+    }
+  });
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    if (!lastHtml) return;
+    var doc = "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><title>GRADE Summary of Findings</title></head><body>\n" + lastHtml + "\n</body></html>";
+    var blob = new Blob([doc], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "grade-summary-of-findings.html";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  loadDemo();
+})();
+</script>
+</body>
+</html>
