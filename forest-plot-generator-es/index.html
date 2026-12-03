@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de forest plot — Herramienta gratuita de metaanálisis en línea, sin registro</title>
+<meta name="description" content="Generador de forest plot gratuito en línea para metaanálisis. Pegue los tamaños del efecto de cada estudio, obtenga la combinación de efectos fijos y de efectos aleatorios de DerSimonian–Laird con I² y τ², y descargue un PNG listo para publicar. Sin registro, funciona por completo en su navegador.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/forest-plot-generator-es/">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="Generador de forest plot — Herramienta gratuita de metaanálisis en línea, sin registro">
+<meta property="og:description" content="Generador de forest plot gratuito en línea para metaanálisis. Pegue los tamaños del efecto de cada estudio, obtenga la combinación de efectos fijos y de efectos aleatorios de DerSimonian–Laird con I² y τ², y descargue un PNG listo para publicar. Sin registro, funciona por completo en su navegador.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/forest-plot-generator-es/">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Generador de forest plot — Herramienta gratuita de metaanálisis en línea, sin registro">
+<meta name="twitter:description" content="Generador de forest plot gratuito en línea para metaanálisis. Pegue los tamaños del efecto de cada estudio, obtenga la combinación de efectos fijos y de efectos aleatorios de DerSimonian–Laird con I² y τ², y descargue un PNG listo para publicar. Sin registro, funciona por completo en su navegador.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Generador de forest plot", "url": "https://007-cloud-star.github.io/metaworkbench/forest-plot-generator-es/", "description": "Generador de forest plot gratuito en línea para metaanálisis. Pegue los tamaños del efecto de cada estudio, obtenga la combinación de efectos fijos y de efectos aleatorios de DerSimonian–Laird con I² y τ², y descargue un PNG listo para publicar. Sin registro, funciona por completo en su navegador."}, {"@type": "SoftwareApplication", "name": "Generador de forest plot", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://007-cloud-star.github.io/metaworkbench/forest-plot-generator-es/"}]}
+</script>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  p.lead { color: #444; font-size: 16px; line-height: 1.55; }
+  .grid { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px 18px; width: 452px; box-sizing: border-box; }
+  .panel h3 { margin: 14px 0 6px; font-size: 15px; color: #0b5394; }
+  .panel h3:first-child { margin-top: 0; }
+  label { display: block; font-size: 13px; margin: 8px 0 2px; color: #333; }
+  select { width: 100%; padding: 6px 8px; font-size: 14px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; background: #fff; }
+  table.data { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  table.data th { font-size: 12px; color: #555; text-align: left; padding: 2px 3px; font-weight: 600; }
+  table.data td { padding: 2px 3px; }
+  table.data input { width: 100%; padding: 5px 6px; font-size: 13px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+  table.data input.num { text-align: right; }
+  .del { background: none; border: 0; color: #b03a2e; font-size: 16px; cursor: pointer; padding: 2px 4px; margin: 0; }
+  .del:hover { background: none; color: #7b241c; }
+  textarea { width: 100%; padding: 6px 8px; font-size: 13px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .preview { flex: 1; min-width: 340px; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; box-sizing: border-box; }
+  .preview svg { width: 100%; height: auto; }
+  button { background: #0b5394; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 15px; cursor: pointer; margin-top: 12px; }
+  button:hover { background: #084a82; }
+  button.secondary { background: #eef4fb; color: #0b5394; border: 1px solid #0b5394; padding: 7px 12px; font-size: 13px; margin-top: 8px; }
+  button.secondary:hover { background: #dcebf8; }
+  .stats { background: #f7fafd; border: 1px solid #d7e5f2; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 14px; line-height: 1.65; color: #222; }
+  .stats strong { color: #0b5394; }
+  .faq p, .howto li { line-height: 1.6; color: #333; }
+  .note { font-size: 13px; color: #666; }
+  .warn { font-size: 13px; color: #b03a2e; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué medidas del efecto son compatibles?", "acceptedAnswer": {"@type": "Answer", "text": "Razones de momios y riesgos relativos (combinados en la escala logarítmica, línea nula en 1) y diferencias de medias / diferencias de medias estandarizadas (combinadas en la escala original, línea nula en 0). Introduzca el efecto y su IC del 95 % exactamente como los reporta su estudio o su hoja de extracción."}}, {"@type": "Question", "name": "Efectos fijos o efectos aleatorios: ¿cuál debo reportar?", "acceptedAnswer": {"@type": "Answer", "text": "Es una decisión de diseño, no un ajuste por defecto del software: el modelo de efectos fijos supone un único efecto verdadero; el de efectos aleatorios permite que el efecto verdadero varíe entre estudios y es la opción habitual cuando las poblaciones o los protocolos difieren. Esta herramienta muestra ambos, además de I² y τ², para que pueda justificar su elección. Especifique de antemano el modelo principal en su protocolo."}}, {"@type": "Question", "name": "¿Este generador es gratuito?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Su uso es gratuito y la descarga en PNG no lleva marca de agua ni requiere una cuenta."}}, {"@type": "Question", "name": "¿Mis datos se suben a algún servidor?", "acceptedAnswer": {"@type": "Answer", "text": "No. El gráfico se dibuja localmente en su navegador; no se envía nada a ningún servidor."}}, {"@type": "Question", "name": "¿Puedo confiar en los números?", "acceptedAnswer": {"@type": "Answer", "text": "Las estadísticas se validaron frente a una implementación independiente en Python (fórmulas manuales con numpy/scipy) con el conjunto de datos de demostración precargado, con coincidencia de al menos tres cifras significativas. Aun así, verifique siempre las cifras combinadas con su software de análisis principal antes del envío: esta herramienta es una ayuda para redactar y comprobar, no un sustituto de su plan de análisis registrado."}}, {"@type": "Question", "name": "¿Cómo hago un forest plot sin R, Stata ni RevMan?", "acceptedAnswer": {"@type": "Answer", "text": "Introduzca la estimación del efecto y el IC del 95 % de cada estudio en la tabla anterior — o pegue un CSV —, elija la medida del efecto y el gráfico se dibujará al instante en su navegador. Descárguelo como PNG cuando termine. No se necesita instalación, ni código, ni cuenta."}}, {"@type": "Question", "name": "¿Puedo usar el gráfico descargado en un envío a una revista?", "acceptedAnswer": {"@type": "Answer", "text": "El gráfico se descarga como una imagen PNG sin marca de agua. La mayoría de las revistas aceptan un PNG para el envío inicial; si la editorial pide después un archivo vectorial o una resolución específica, consulte las normas para autores de la revista, y conserve su tabla de estudios para poder regenerar la figura en segundos."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Herramientas</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Lista de verificación</a>
+    <a href="../verification-service.html">Verification</a>
+    <a href="https://metainpractice.substack.com/">Boletín</a>
+  </nav>
+  <h1>Generador de forest plot</h1>
+  <p class="lead">Cree un <strong>forest plot</strong> (gráfico de bosque) para su metaanálisis en el navegador. Introduzca el tamaño del efecto y el intervalo de confianza del 95 % de cada estudio: el gráfico y los resultados combinados se actualizan en tiempo real. Después, descargue un PNG listo para publicar. La combinación se realiza por el método de varianza inversa: efectos fijos, más efectos aleatorios de DerSimonian–Laird con la Q de Cochran, I² y τ². Gratis, sin registro, y todo se ejecuta localmente (sus números nunca salen de su computadora).</p>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>Medida del efecto</h3>
+      <label>Medida (las medidas de razón se combinan en la escala logarítmica)</label>
+      <select id="measure">
+        <option value="OR" selected>Razón de momios (OR)</option>
+        <option value="RR">Riesgo relativo (RR)</option>
+        <option value="MD">Diferencia de medias (MD)</option>
+        <option value="SMD">Diferencia de medias estandarizada (SMD)</option>
+      </select>
+      <label>Modelo mostrado en el gráfico</label>
+      <select id="model">
+        <option value="both" selected>Ambos: efectos fijos y aleatorios</option>
+        <option value="fixed">Solo efectos fijos</option>
+        <option value="random">Solo efectos aleatorios</option>
+      </select>
+
+      <h3>Estudios</h3>
+      <table class="data">
+        <thead><tr><th style="width:34%">Estudio</th><th>Efecto</th><th>IC 95 % inferior</th><th>IC 95 % superior</th><th></th></tr></thead>
+        <tbody id="studyBody"></tbody>
+      </table>
+      <button class="secondary" id="addRowBtn" type="button">+ Añadir estudio</button>
+      <button class="secondary" id="demoBtn" type="button">Recargar datos de demostración</button>
+      <p class="warn" id="rowWarn"></p>
+
+      <h3>O pegue un CSV</h3>
+      <label>Un estudio por línea: <em>Estudio, Efecto, Inferior, Superior</em> (se acepta una línea de encabezado)</label>
+      <textarea id="csvBox" rows="5" placeholder="Estudio, Efecto, Inferior, Superior&#10;Alvarez 2019, 0.55, 0.38, 0.80"></textarea>
+      <button class="secondary" id="csvBtn" type="button">Importar CSV</button>
+    </div>
+
+    <div class="preview">
+      <p class="note" style="margin:0 0 8px;"><strong>Resultados con los datos de demostración: se actualizan automáticamente al editar.</strong></p>
+      <div id="plot"></div>
+      <div class="stats" id="statsBox"></div>
+      <button id="downloadBtn" type="button">Descargar PNG</button>
+      <button class="secondary" id="recalcBtn" type="button">Recalcular</button>
+      <p class="note">Consejo: el tamaño de los cuadrados y la columna Peso siguen el modelo seleccionado a la izquierda (pesos de efectos aleatorios cuando se elige «Ambos»). El código de combinación de esta página se contrastó con un cálculo independiente en Python (numpy/scipy) antes de su publicación: compare los números del cuadro superior con los de su propio software antes de enviar su manuscrito.</p>
+    </div>
+  </div>
+
+  <div style="margin:24px 0 0;padding:14px 16px;border:1px solid #d7e5f2;border-radius:8px;font-size:14px;line-height:1.6;background:#f7fafd;">
+  <strong>Meta-Analysis Template Pack — Basic $29 / Pro $49.</strong> ¿Está haciendo la revisión completa, no solo este gráfico? El paquete contiene los archivos de trabajo completos: protocolo y plantilla de PROSPERO, registros de búsqueda y cribado, formulario de extracción de datos, libro de trabajo de RoB 2, hojas de GRADE y una lista de verificación para el envío. <a href="../template-pack.html">Ver el Template Pack: contenido y precios</a>
+  </div>
+
+  <h2>Cómo funciona la combinación</h2>
+  <ol class="howto">
+    <li><strong>Errores estándar a partir de sus IC.</strong> El error estándar de cada estudio se recupera de su IC del 95 %: EE = (superior − inferior) / (2 × 1.96), calculado en la escala logarítmica para las razones de momios y los riesgos relativos, y en la escala original para las diferencias de medias.</li>
+    <li><strong>Efectos fijos.</strong> Los estudios se ponderan por el inverso de su varianza (w = 1/EE²). La estimación combinada es la media ponderada, con EE = √(1/Σw).</li>
+    <li><strong>Heterogeneidad.</strong> La Q de Cochran es la suma ponderada de las desviaciones al cuadrado respecto a la estimación de efectos fijos. I² expresa la proporción de la variación debida a la heterogeneidad y no al azar, y el estimador de DerSimonian–Laird convierte el exceso de Q sobre sus grados de libertad en τ², la varianza entre estudios.</li>
+    <li><strong>Efectos aleatorios.</strong> La varianza de cada estudio se incrementa con τ² (w* = 1/(EE² + τ²)) y la media ponderada se vuelve a calcular. Cuando τ² = 0, ambos modelos coinciden.</li>
+  </ol>
+
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <p><strong>¿Qué medidas del efecto son compatibles?</strong><br>Razones de momios y riesgos relativos (combinados en la escala logarítmica, línea nula en 1) y diferencias de medias / diferencias de medias estandarizadas (combinadas en la escala original, línea nula en 0). Introduzca el efecto y su IC del 95 % exactamente como los reporta su estudio o su hoja de extracción.</p>
+    <p><strong>Efectos fijos o efectos aleatorios: ¿cuál debo reportar?</strong><br>Es una decisión de diseño, no un ajuste por defecto del software: el modelo de efectos fijos supone un único efecto verdadero; el de efectos aleatorios permite que el efecto verdadero varíe entre estudios y es la opción habitual cuando las poblaciones o los protocolos difieren. Esta herramienta muestra ambos, además de I² y τ², para que pueda justificar su elección. Especifique de antemano el modelo principal en su protocolo.</p>
+    <p><strong>¿Este generador es gratuito?</strong><br>Sí. Su uso es gratuito y la descarga en PNG no lleva marca de agua ni requiere una cuenta.</p>
+    <p><strong>¿Mis datos se suben a algún servidor?</strong><br>No. El gráfico se dibuja localmente en su navegador; no se envía nada a ningún servidor.</p>
+    <p><strong>¿Puedo confiar en los números?</strong><br>Las estadísticas se validaron frente a una implementación independiente en Python (fórmulas manuales con numpy/scipy) con el conjunto de datos de demostración precargado, con coincidencia de al menos tres cifras significativas. Aun así, verifique siempre las cifras combinadas con su software de análisis principal antes del envío: esta herramienta es una ayuda para redactar y comprobar, no un sustituto de su plan de análisis registrado.</p>
+    <p><strong>¿Cómo hago un forest plot sin R, Stata ni RevMan?</strong><br>Introduzca la estimación del efecto y el IC del 95 % de cada estudio en la tabla anterior — o pegue un CSV —, elija la medida del efecto y el gráfico se dibujará al instante en su navegador. Descárguelo como PNG cuando termine. No se necesita instalación, ni código, ni cuenta.</p>
+    <p><strong>¿Puedo usar el gráfico descargado en un envío a una revista?</strong><br>El gráfico se descarga como una imagen PNG sin marca de agua. La mayoría de las revistas aceptan un PNG para el envío inicial; si la editorial pide después un archivo vectorial o una resolución específica, consulte las normas para autores de la revista, y conserve su tabla de estudios para poder regenerar la figura en segundos.</p>
+  </div>
+
+<div style="margin:32px 0 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:8px;font-size:14px;line-height:1.6;">
+<strong>📚 Profundice: el flujo de trabajo completo, paso a paso.</strong> El autor también escribe una columna paga en chino, 《Meta 分析实操手记》, que cubre todo el proceso del metaanálisis: elegir una pregunta, construir una búsqueda reproducible, cribado y extracción por duplicado, juicios de RoB 2 y lectura de forest plots, con una entrega práctica cada semana. <a href="https://wx.zsxq.com/group/15551248281522" target="_blank" rel="noopener">Unirse en Zhishixingqiu (Knowledge Planet)</a> — precio anticipado de ¥99. 系统学全流程的中文专栏，每周一篇实操。
+</div>
+
+<div style="margin:28px 0 0;padding:12px 16px;border:1px solid #e2e2e2;border-radius:8px;font-size:14px;line-height:1.6;background:#fff;">
+<strong>Más herramientas gratuitas de Meta Workbench:</strong> <a href="../prisma-flow-diagram-generator/">Generador de diagrama de flujo PRISMA</a> &#183; <a href="../rob-traffic-light-generator/">Generador de gráfico de semáforo RoB 2</a> &#183; <a href="../sample-size-calculator/">Calculadora de tamaño muestral</a> &#183; <a href="../index.html">Todas las herramientas</a>
+</div>
+
+  <footer>Meta Workbench — creado por R. Dong, médico y revisor sistemático. <a href="../index.html">Volver a todas las herramientas</a>. Las herramientas se ofrecen para uso en investigación; verifique siempre las cifras con su propio análisis antes del envío. · Como Afiliado de Amazon, gano comisiones por las compras que cumplan los requisitos.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // === STATS CORE START (pure functions, no DOM — validated against Python) ===
+  var Z975 = 1.959963984540054;
+  function gammln(xx) {
+    var cof = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+               -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+    var x = xx, y = xx, tmp = x + 5.5, ser = 1.000000000190015, j;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    for (j = 0; j < 6; j++) { ser += cof[j] / ++y; }
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  function gammaPSeries(a, x) { // regularised lower incomplete gamma, series
+    var ap = a, sum = 1 / a, del = sum, n;
+    for (n = 0; n < 500; n++) {
+      ap += 1; del *= x / ap; sum += del;
+      if (Math.abs(del) < Math.abs(sum) * 1e-14) break;
+    }
+    return sum * Math.exp(-x + a * Math.log(x) - gammln(a));
+  }
+  function gammaQCf(a, x) { // regularised upper incomplete gamma, continued fraction
+    var tiny = 1e-300, b = x + 1 - a, c = 1 / tiny, d = 1 / b, h = d, i;
+    for (i = 1; i < 500; i++) {
+      var an = -i * (i - a);
+      b += 2; d = an * d + b; if (Math.abs(d) < tiny) d = tiny;
+      c = b + an / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; var del = d * c; h *= del;
+      if (Math.abs(del - 1) < 1e-14) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - gammln(a)) * h;
+  }
+  function gammaQ(a, x) {
+    if (x < 0 || a <= 0) return NaN;
+    if (x === 0) return 1;
+    return x < a + 1 ? 1 - gammaPSeries(a, x) : gammaQCf(a, x);
+  }
+  function chiSquareSf(q, df) { return gammaQ(df / 2, q / 2); }
+  function normTwoSidedP(z) { // two-sided normal tail = chi-square(1) survival at z^2
+    return gammaQ(0.5, z * z / 2);
+  }
+
+  // studies: [{name, eff, lo, hi}] on the reported scale.
+  // logScale: pool log(effect). Returns analysis-scale + reported-scale results.
+  function analyse(studies, logScale) {
+    var pts = studies.map(function (s) {
+      var th = logScale ? Math.log(s.eff) : s.eff;
+      var l = logScale ? Math.log(s.lo) : s.lo;
+      var u = logScale ? Math.log(s.hi) : s.hi;
+      var se = (u - l) / (2 * Z975);
+      return { name: s.name, eff: s.eff, lo: s.lo, hi: s.hi, theta: th, se: se, v: se * se };
+    });
+    var k = pts.length, i;
+    var sw = 0, swt = 0;
+    for (i = 0; i < k; i++) { var w = 1 / pts[i].v; pts[i].wF = w; sw += w; swt += w * pts[i].theta; }
+    var estF = swt / sw, seF = Math.sqrt(1 / sw);
+    var Q = 0, sw2 = 0;
+    for (i = 0; i < k; i++) { Q += pts[i].wF * Math.pow(pts[i].theta - estF, 2); sw2 += pts[i].wF * pts[i].wF; }
+    var df = k - 1;
+    var pQ = df > 0 ? chiSquareSf(Q, df) : NaN;
+    var I2 = (df > 0 && Q > 0) ? Math.max(0, (Q - df) / Q) * 100 : 0;
+    var C = sw - sw2 / sw;
+    var tau2 = (df > 0 && C > 0) ? Math.max(0, (Q - df) / C) : 0;
+    var swr = 0, swrt = 0;
+    for (i = 0; i < k; i++) { pts[i].wR = 1 / (pts[i].v + tau2); swr += pts[i].wR; swrt += pts[i].wR * pts[i].theta; }
+    var estR = swrt / swr, seR = Math.sqrt(1 / swr);
+    for (i = 0; i < k; i++) { pts[i].wPctF = 100 * pts[i].wF / sw; pts[i].wPctR = 100 * pts[i].wR / swr; }
+    function pack(est, se) {
+      var z = est / se;
+      var back = function (x) { return logScale ? Math.exp(x) : x; };
+      return { est: back(est), lo: back(est - Z975 * se), hi: back(est + Z975 * se),
+               estA: est, seA: se, z: z, p: normTwoSidedP(z) };
+    }
+    return { studies: pts, k: k, fixed: pack(estF, seF), random: pack(estR, seR),
+             Q: Q, df: df, pQ: pQ, I2: I2, tau2: tau2 };
+  }
+  // === STATS CORE END ===
+
+  var DEMO = [
+    ["Alvarez 2019", 0.55, 0.38, 0.80],
+    ["Chen 2020", 0.92, 0.68, 1.24],
+    ["Okafor 2021", 0.64, 0.41, 0.99],
+    ["Novak 2018", 1.08, 0.79, 1.48],
+    ["Singh 2022", 0.78, 0.60, 1.01],
+    ["Meyer 2023", 0.83, 0.66, 1.04]
+  ];
+  var MEASURES = {
+    OR:  { log: true,  long: "Razón de momios",               short: "OR" },
+    RR:  { log: true,  long: "Riesgo relativo",               short: "RR" },
+    MD:  { log: false, long: "Diferencia de medias",          short: "MD" },
+    SMD: { log: false, long: "Diferencia de medias estandarizada",     short: "SMD" }
+  };
+
+  var body = document.getElementById("studyBody");
+
+  function addRow(name, eff, lo, hi) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><input type="text" class="f-name" aria-label="Nombre del estudio"></td>' +
+      '<td><input type="number" class="f-eff num" step="any" aria-label="Estimación del efecto del estudio"></td>' +
+      '<td><input type="number" class="f-lo num" step="any" aria-label="IC 95 % inferior del estudio"></td>' +
+      '<td><input type="number" class="f-hi num" step="any" aria-label="IC 95 % superior del estudio"></td>' +
+      '<td><button type="button" class="del" title="Eliminar fila">&times;</button></td>';
+    tr.querySelector(".f-name").value = name;
+    tr.querySelector(".f-eff").value = eff;
+    tr.querySelector(".f-lo").value = lo;
+    tr.querySelector(".f-hi").value = hi;
+    tr.querySelector(".del").addEventListener("click", function () { tr.remove(); render(); });
+    tr.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("input", render); });
+    body.appendChild(tr);
+  }
+  function loadDemo() {
+    body.innerHTML = "";
+    DEMO.forEach(function (r) { addRow(r[0], r[1], r[2], r[3]); });
+    render();
+  }
+
+  function readStudies(logScale) {
+    var out = [], bad = 0;
+    body.querySelectorAll("tr").forEach(function (tr) {
+      var name = tr.querySelector(".f-name").value.trim();
+      var eff = parseFloat(tr.querySelector(".f-eff").value);
+      var lo = parseFloat(tr.querySelector(".f-lo").value);
+      var hi = parseFloat(tr.querySelector(".f-hi").value);
+      if (name === "" && isNaN(eff) && isNaN(lo) && isNaN(hi)) return; // untouched blank row
+      if (isNaN(eff) || isNaN(lo) || isNaN(hi) || !(lo < hi) || (logScale && (eff <= 0 || lo <= 0 || hi <= 0))) { bad++; return; }
+      out.push({ name: name || "Estudio", eff: eff, lo: lo, hi: hi });
+    });
+    return { studies: out, bad: bad };
+  }
+
+  function fmt(x, d) {
+    if (!isFinite(x)) return "—";
+    var s = x.toFixed(d == null ? 2 : d);
+    return s;
+  }
+  function fmtP(p) {
+    if (!isFinite(p)) return "—";
+    if (p < 0.001) return "&lt;0.001";
+    return p.toFixed(3);
+  }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function niceTicksLinear(lo, hi) {
+    var range = hi - lo, rough = range / 5, mag = Math.pow(10, Math.floor(Math.log10(rough)));
+    var norm = rough / mag, step;
+    if (norm < 1.5) step = mag; else if (norm < 3.5) step = 2 * mag; else if (norm < 7.5) step = 5 * mag; else step = 10 * mag;
+    var ticks = [], t = Math.ceil(lo / step) * step;
+    for (; t <= hi + 1e-12; t += step) ticks.push(parseFloat(t.toPrecision(10)));
+    return ticks;
+  }
+  function ticksLog(lo, hi) { // lo, hi are display-scale values
+    var ticks = [], e, cand = Math.log10(hi / lo) > 2 ? [1, 2, 5] : [1, 1.5, 2, 3, 5, 7.5];
+    for (e = -4; e <= 4; e++) {
+      for (var j = 0; j < cand.length; j++) {
+        var v = cand[j] * Math.pow(10, e);
+        if (v >= lo && v <= hi) ticks.push(parseFloat(v.toPrecision(3)));
+      }
+    }
+    if (ticks.indexOf(1) === -1 && lo < 1 && hi > 1) ticks.push(1);
+    return ticks.sort(function (a, b) { return a - b; });
+  }
+  function tickLabel(v, logScale) {
+    if (logScale) return String(parseFloat(v.toPrecision(2)));
+    return String(parseFloat(v.toPrecision(6)));
+  }
+
+  function render() {
+    var mKey = document.getElementById("measure").value;
+    var M = MEASURES[mKey];
+    var model = document.getElementById("model").value;
+    var data = readStudies(M.log);
+    document.getElementById("rowWarn").textContent = data.bad ?
+      data.bad + " fila(s) ignorada(s): se necesita un Efecto numérico con Inferior < Superior" + (M.log ? ", todos > 0 para las medidas de razón." : ".") : "";
+    var plotEl = document.getElementById("plot"), statsEl = document.getElementById("statsBox");
+    if (data.studies.length === 0) {
+      plotEl.innerHTML = '<p class="note">Añada al menos un estudio para dibujar el gráfico.</p>';
+      statsEl.innerHTML = ""; return;
+    }
+    var R = analyse(data.studies, M.log);
+    var showF = model === "both" || model === "fixed";
+    var showR = model === "both" || model === "random";
+    var useRandomWeights = model !== "fixed";
+
+    // ---- domain (analysis scale) ----
+    var nullA = 0; // log(1) = 0 and raw null = 0
+    var aLo = nullA, aHi = nullA, i;
+    R.studies.forEach(function (s) {
+      var l = M.log ? Math.log(s.lo) : s.lo, u = M.log ? Math.log(s.hi) : s.hi;
+      aLo = Math.min(aLo, l); aHi = Math.max(aHi, u);
+    });
+    [R.fixed, R.random].forEach(function (p) {
+      aLo = Math.min(aLo, M.log ? Math.log(p.lo) : p.lo);
+      aHi = Math.max(aHi, M.log ? Math.log(p.hi) : p.hi);
+    });
+    var pad = (aHi - aLo) * 0.06 || 0.1;
+    aLo -= pad; aHi += pad;
+
+    // ---- geometry ----
+    var W = 1000, labelX = 218, plotX0 = 345, plotX1 = 730, ciX = 748, wX = 988;
+    var rowH = 27, headH = 44, firstY = headH + rowH / 2;
+    var studiesH = R.k * rowH;
+    var poolRows = (showF ? 1 : 0) + (showR ? 1 : 0);
+    var poolY0 = headH + studiesH + 14;
+    var axisY = poolY0 + poolRows * 30 + 16;
+    var H = axisY + 46;
+    function X(a) { return plotX0 + (a - aLo) / (aHi - aLo) * (plotX1 - plotX0); }
+    function Xdisp(v) { return X(M.log ? Math.log(v) : v); }
+    var xNull = X(nullA);
+
+    var dispLo = M.log ? Math.exp(aLo) : aLo, dispHi = M.log ? Math.exp(aHi) : aHi;
+    var ticks = M.log ? ticksLog(dispLo, dispHi) : niceTicksLinear(dispLo, dispHi);
+
+    var s = '<svg id="forestSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
+    // header
+    s += '<text x="0" y="26" font-size="14" font-weight="bold" fill="#111">Estudio</text>';
+    s += '<text x="' + ((plotX0 + plotX1) / 2) + '" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">' + M.long + "</text>";
+    s += '<text x="' + ciX + '" y="26" font-size="14" font-weight="bold" fill="#111">' + M.short + " [IC 95 %]</text>";
+    s += '<text x="' + wX + '" y="26" text-anchor="end" font-size="14" font-weight="bold" fill="#111">Peso</text>';
+    s += '<line x1="0" y1="36" x2="' + W + '" y2="36" stroke="#333" stroke-width="1.2"/>';
+    // null line
+    s += '<line x1="' + xNull + '" y1="38" x2="' + xNull + '" y2="' + axisY + '" stroke="#999" stroke-width="1" stroke-dasharray="5 4"/>';
+    // ticks gridlines (light)
+    ticks.forEach(function (t) {
+      var x = Xdisp(t);
+      s += '<line x1="' + x + '" y1="38" x2="' + x + '" y2="' + axisY + '" stroke="#eee" stroke-width="1"/>';
+    });
+
+    var maxW = 0;
+    R.studies.forEach(function (st) { maxW = Math.max(maxW, useRandomWeights ? st.wPctR : st.wPctF); });
+
+    R.studies.forEach(function (st, idx) {
+      var cy = firstY + idx * rowH;
+      var wpct = useRandomWeights ? st.wPctR : st.wPctF;
+      s += '<text x="' + labelX + '" y="' + (cy + 5) + '" text-anchor="end" font-size="13.5" fill="#111">' + esc(st.name) + "</text>";
+      var lx = Xdisp(st.lo), rx = Xdisp(st.hi), cx = Xdisp(st.eff);
+      var lClamp = Math.max(lx, plotX0), rClamp = Math.min(rx, plotX1);
+      s += '<line x1="' + lClamp + '" y1="' + cy + '" x2="' + rClamp + '" y2="' + cy + '" stroke="#333" stroke-width="1.6"/>';
+      if (lx < plotX0) s += '<polygon points="' + plotX0 + "," + cy + " " + (plotX0 + 7) + "," + (cy - 4) + " " + (plotX0 + 7) + "," + (cy + 4) + '" fill="#333"/>';
+      else s += '<line x1="' + lx + '" y1="' + (cy - 5) + '" x2="' + lx + '" y2="' + (cy + 5) + '" stroke="#333" stroke-width="1.6"/>';
+      if (rx > plotX1) s += '<polygon points="' + plotX1 + "," + cy + " " + (plotX1 - 7) + "," + (cy - 4) + " " + (plotX1 - 7) + "," + (cy + 4) + '" fill="#333"/>';
+      else s += '<line x1="' + rx + '" y1="' + (cy - 5) + '" x2="' + rx + '" y2="' + (cy + 5) + '" stroke="#333" stroke-width="1.6"/>';
+      var side = Math.max(5, 17 * Math.sqrt((useRandomWeights ? st.wPctR : st.wPctF) / (maxW || 1)));
+      s += '<rect x="' + (cx - side / 2) + '" y="' + (cy - side / 2) + '" width="' + side + '" height="' + side + '" fill="#0b5394"/>';
+      s += '<text x="' + ciX + '" y="' + (cy + 5) + '" font-size="13.5" fill="#111">' + fmt(st.eff) + " [" + fmt(st.lo) + ", " + fmt(st.hi) + "]</text>";
+      s += '<text x="' + wX + '" y="' + (cy + 5) + '" text-anchor="end" font-size="13.5" fill="#111">' + fmt(wpct, 1) + "%</text>";
+    });
+
+    // pooled rows
+    s += '<line x1="0" y1="' + (poolY0 - 8) + '" x2="' + W + '" y2="' + (poolY0 - 8) + '" stroke="#333" stroke-width="1.2"/>';
+    var prow = 0;
+    function diamond(pack, label, cy) {
+      var cx = Xdisp(pack.est), lx = Math.max(Xdisp(pack.lo), plotX0), rx = Math.min(Xdisp(pack.hi), plotX1);
+      var h = 10;
+      s += '<text x="' + labelX + '" y="' + (cy + 5) + '" text-anchor="end" font-size="13.5" font-weight="bold" fill="#111">' + label + "</text>";
+      s += '<polygon points="' + lx + "," + cy + " " + cx + "," + (cy - h) + " " + rx + "," + cy + " " + cx + "," + (cy + h) + '" fill="#0b5394"/>';
+      s += '<text x="' + ciX + '" y="' + (cy + 5) + '" font-size="13.5" font-weight="bold" fill="#111">' + fmt(pack.est) + " [" + fmt(pack.lo) + ", " + fmt(pack.hi) + "]</text>";
+    }
+    if (showF) { diamond(R.fixed, "Total (efectos fijos)", poolY0 + prow * 30 + 11); prow++; }
+    if (showR) { diamond(R.random, "Total (efectos aleatorios)", poolY0 + prow * 30 + 11); prow++; }
+
+    // axis
+    s += '<line x1="' + plotX0 + '" y1="' + axisY + '" x2="' + plotX1 + '" y2="' + axisY + '" stroke="#333" stroke-width="1.2"/>';
+    ticks.forEach(function (t) {
+      var x = Xdisp(t);
+      s += '<line x1="' + x + '" y1="' + axisY + '" x2="' + x + '" y2="' + (axisY + 6) + '" stroke="#333" stroke-width="1.2"/>';
+      s += '<text x="' + x + '" y="' + (axisY + 22) + '" text-anchor="middle" font-size="12.5" fill="#333">' + tickLabel(t, M.log) + "</text>";
+    });
+    s += '<text x="' + ((plotX0 + plotX1) / 2) + '" y="' + (axisY + 42) + '" text-anchor="middle" font-size="12.5" fill="#555">' + M.long + (M.log ? " (escala logarítmica)" : "") + "</text>";
+    s += "</svg>";
+    plotEl.innerHTML = s;
+    plotEl.dataset.height = H;
+
+    // ---- stats box ----
+    var html = "<strong>Resultados combinados</strong> (k = " + R.k + ")<br>";
+    html += "Efectos fijos: " + M.short + " = " + fmt(R.fixed.est, 3) + " [IC 95 % " + fmt(R.fixed.lo, 3) + " a " + fmt(R.fixed.hi, 3) + "], z = " + fmt(R.fixed.z, 2) + ", p = " + fmtP(R.fixed.p) + "<br>";
+    html += "Efectos aleatorios (DerSimonian–Laird): " + M.short + " = " + fmt(R.random.est, 3) + " [IC 95 % " + fmt(R.random.lo, 3) + " a " + fmt(R.random.hi, 3) + "], z = " + fmt(R.random.z, 2) + ", p = " + fmtP(R.random.p) + "<br>";
+    html += "<strong>Heterogeneidad:</strong> Q = " + fmt(R.Q, 2) + " (df = " + R.df + ", p = " + fmtP(R.pQ) + "), I&sup2; = " + fmt(R.I2, 1) + "%, &tau;&sup2; = " + fmt(R.tau2, 3);
+    statsEl.innerHTML = html;
+  }
+
+  document.getElementById("addRowBtn").addEventListener("click", function () { addRow("", "", "", ""); });
+  document.getElementById("demoBtn").addEventListener("click", loadDemo);
+  document.getElementById("measure").addEventListener("change", render);
+  document.getElementById("model").addEventListener("change", render);
+  document.getElementById("csvBtn").addEventListener("click", function () {
+    var lines = document.getElementById("csvBox").value.split(/\r?\n/), rows = [];
+    lines.forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      var parts = line.indexOf("\t") >= 0 ? line.split("\t") : (line.indexOf(";") >= 0 ? line.split(";") : line.split(","));
+      parts = parts.map(function (p) { return p.trim().replace(/^"|"$/g, ""); });
+      if (parts.length < 4) return;
+      var eff = parseFloat(parts[1]), lo = parseFloat(parts[2]), hi = parseFloat(parts[3]);
+      if (isNaN(eff) || isNaN(lo) || isNaN(hi)) return; // header or junk line
+      rows.push([parts[0], eff, lo, hi]);
+    });
+    if (rows.length) { body.innerHTML = ""; rows.forEach(function (r) { addRow(r[0], r[1], r[2], r[3]); }); render(); }
+  });
+
+  document.getElementById("recalcBtn").addEventListener("click", function () {
+    var btn = this, origLabel = btn.textContent;
+    render();
+    var target = document.getElementById("statsBox");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    btn.textContent = "Recalculated \u2713";
+    target.style.outline = "3px solid #0b5394";
+    target.style.outlineOffset = "4px";
+    setTimeout(function () {
+      btn.textContent = origLabel;
+      target.style.outline = "";
+      target.style.outlineOffset = "";
+    }, 1500);
+  });
+
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    var svgEl = document.getElementById("forestSvg");
+    if (!svgEl) return;
+    var H = parseInt(document.getElementById("plot").dataset.height, 10) || 400;
+    var xml = new XMLSerializer().serializeToString(svgEl);
+    var img = new Image();
+    img.onload = function () {
+      var scale = 3;
+      var canvas = document.createElement("canvas");
+      canvas.width = 1000 * scale; canvas.height = H * scale;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      var a = document.createElement("a");
+      a.download = "forest-plot.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  });
+
+  loadDemo();
+})();
+</script>
+</body>
+</html>
