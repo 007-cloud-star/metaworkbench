@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0b5394">
 <title>Meta-Analysis Submission Checklist — Meta Workbench</title>
 <meta name="description" content="A free pre-submission checklist for systematic reviews and meta-analyses: protocol, search, screening, risk of bias, synthesis and journal-submission traps, in one page.">
 <style>
@@ -94,5 +97,12 @@
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
 </footer>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

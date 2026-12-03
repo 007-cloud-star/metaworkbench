@@ -7,6 +7,9 @@
 <meta name="description" content="The complete working files for a systematic review of randomised trials: protocol & PROSPERO template, search log, dual-reviewer screening log, data-extraction form, RoB 2 workbook, PRISMA flow generator, Python analysis starter, GRADE sheets and a submission checklist. Basic $29, Pro $49. Sold by R. Dong Research Tools via Dodo Payments.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/template-pack.html">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0b5394">
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
@@ -87,5 +90,12 @@
 
   <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. Tools are provided for research use; always verify figures against your own analysis before submission. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Contact: drb123@163.com · As an Amazon Associate I earn from qualifying purchases.</footer>
 </div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -7,6 +7,9 @@
 <meta name="description" content="Free browser-based tools for education and psychology meta-analyses: a PRISMA 2020 flow diagram generator, a forest plot generator, a funnel plot generator, a risk-of-bias traffic-light plot generator, a GRADE summary-of-findings table generator and a sample size calculator. No sign-up, no uploads — everything runs locally in your browser.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/for-education-psychology.html">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0b5394">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meta Workbench">
 <meta property="og:title" content="Meta-Analysis Tools for Education & Psychology Researchers | Meta Workbench">
@@ -133,5 +136,12 @@
 
   <footer>Meta Workbench — built by R. Dong, a physician & systematic reviewer. Tools are provided for research use; always verify figures against your own analysis before submission. · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="https://store.dodopayments.com/rdong-research-tools">Store</a> · Contact: drb123@163.com · As an Amazon Associate I earn from qualifying purchases.</footer>
 </div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

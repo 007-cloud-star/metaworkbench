@@ -7,6 +7,9 @@
 <meta name="description" content="Independent reproduction and statistical verification of published meta-analyses and credentialed-database analyses (MIMIC-IV, MIMIC-IV-ED, eICU): verified numbers table, graded discrepancy log and a methods note, delivered as a re-runnable evidence pack. Three fixed tiers, from $450. By R. Dong, a physician & systematic reviewer with PhysioNet credentialed access.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/verification-service.html">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0b5394">
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
@@ -134,5 +137,12 @@
 
   <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. Tools are provided for research use; always verify figures against your own analysis before submission. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Contact: drb123@163.com · As an Amazon Associate I earn from qualifying purchases.</footer>
 </div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

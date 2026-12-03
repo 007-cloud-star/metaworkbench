@@ -7,6 +7,9 @@
 <meta name="description" content="Free online funnel plot generator for meta-analysis. Paste study effects and standard errors, get a funnel plot with pseudo 95% confidence limits plus Egger's and Begg's tests for funnel-plot asymmetry. No sign-up, runs entirely in your browser.">
 <link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/funnel-plot.html">
 <link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0b5394">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meta Workbench">
 <meta property="og:title" content="Funnel Plot Generator — Free Online Meta-Analysis Tool, No Sign-Up">
@@ -501,6 +504,13 @@
 
   loadDemo();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
