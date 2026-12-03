@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reproduction &amp; Statistical Verification Service | Meta Workbench</title>
+<meta name="description" content="Independent reproduction and statistical verification of published meta-analyses and credentialed-database analyses (MIMIC-IV, MIMIC-IV-ED, eICU): verified numbers table, graded discrepancy log and a methods note, delivered as a re-runnable evidence pack. Three fixed tiers, from $450. By R. Dong, a physician & systematic reviewer with PhysioNet credentialed access.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/verification-service.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+  .brand { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #0b5394; font-weight: 700; }
+  h1 { font-size: 30px; margin: 10px 0 8px; }
+  h2 { font-size: 21px; margin: 32px 0 12px; }
+  p, li { line-height: 1.6; color: #333; }
+  p.lead { font-size: 17px; color: #444; max-width: 760px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f2f6fb; }
+  td.c, th.c { text-align: center; }
+  .band { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 18px 20px; margin-top: 14px; }
+  .band p { margin: 6px 0; }
+  a.btn { display: inline-block; background: #0b5394; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; }
+  .price { font-size: 20px; font-weight: 700; color: #0b5394; }
+  ol.steps li { margin-bottom: 8px; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  footer a { color: #0b5394; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="./index.html">Tools</a>
+    <a href="./template-pack.html">Template Pack</a>
+    <a href="./meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
+  <div class="brand"><a href="index.html" style="color:#0b5394;text-decoration:none;">Meta Workbench</a></div>
+  <h1>Reproduction &amp; Statistical Verification</h1>
+  <p class="lead">Your analysis is published. Its numbers are now part of the record — cited, pooled into guidelines, and read as settled. This service checks whether those numbers actually reproduce. I independently recompute published meta-analyses and credentialed-database analyses, compare every headline number against what was reported, and grade each discrepancy by whether it changes the conclusions — documented in an evidence pack your team can re-run.</p>
+  <p>The service is provided by <strong>R. Dong</strong>, a physician and systematic reviewer. Database work is done under <strong>PhysioNet credentialed access</strong> (CITI human-subjects training completed; data use agreements signed for MIMIC-IV and MIMIC-IV-ED), so verification of analyses built on credentialed data happens inside the same access regime the original work required — not around it.</p>
+  <p><a class="btn" href="https://contra.com/s/ggXBeQUF-reproduction-and-statistical-verification-of-meta-analyses">Book on Contra — from $450</a></p>
+
+  <h2>Two kinds of work, one audit protocol</h2>
+  <div class="band">
+    <p><strong>A. Published meta-analyses.</strong> I go back to the original trial reports, re-extract the per-study data myself, recompute the pooled results under the model, estimator and effect measure the paper says it used, and check every reported pooled value, CI, p-value, heterogeneity statistic and subgroup claim — plus internal consistency across abstract, text, tables and figures.</p>
+    <p><strong>B. Credentialed-database analyses.</strong> For published analyses built on MIMIC-IV, MIMIC-IV-ED or eICU, I re-derive the cohort from the published definitions, re-run the analysis pipeline, and verify the reported numbers against a clean-room recomputation. Where you supply your own code, I review it line by line against the paper&#8217;s methods section; where you don&#8217;t, I rebuild the pipeline from the published specification and log every place the specification is ambiguous.</p>
+  </div>
+
+  <h2>Who orders this</h2>
+  <ul>
+    <li>Authors who want their own published analysis verified before someone else checks it in public</li>
+    <li>Research groups building a new review, guideline or follow-on study on top of a published analysis they need to trust</li>
+    <li>Teams preparing an update of a published review who need a verified baseline first</li>
+    <li>Groups whose MIMIC / eICU analysis is heading for submission and who want the cohort logic and numbers stress-tested by a second credentialed analyst</li>
+  </ul>
+
+  <h2>What you send</h2>
+  <ul>
+    <li><strong>For a meta-analysis:</strong> the published paper (PDF or DOI) and, if you are the author, any supplements or extraction files you want checked against the source trials</li>
+    <li><strong>For a database analysis:</strong> the paper or manuscript, the cohort definition and analysis code if you have them, and the dataset name and version (e.g. MIMIC-IV v3.1, MIMIC-IV-ED v2.2, eICU-CRD v2.0)</li>
+    <li>Nothing else. Raw credentialed data never needs to change hands — see <em>Confidentiality &amp; data handling</em> below</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Scope &amp; tier confirmation.</strong> You message me on Contra with the paper or analysis to be checked. I confirm the tier and scope in writing before any order is placed — no work starts on an ambiguous brief.</li>
+    <li><strong>Intake &amp; freeze.</strong> The target numbers are frozen up front: every headline value to be verified is listed before recomputation begins, so nothing is quietly dropped later.</li>
+    <li><strong>Independent recomputation.</strong> I re-extract or re-derive the data and recompute from scratch, working blind to the original analysis code where the tier includes it. Every mismatch is logged with its location (page, table, figure) as it is found.</li>
+    <li><strong>Evidence pack delivery.</strong> You receive the written report and the full working (below). Findings are factual, with corrected values where a discrepancy is confirmed — graded, never dramatised.</li>
+  </ol>
+
+  <h2>Tiers</h2>
+  <table>
+    <tr><th>Tier</th><th>Scope</th><th class="c">Turnaround</th><th class="c">Price</th></tr>
+    <tr>
+      <td><strong>Tier 1 — Pooled-Effect Verification</strong></td>
+      <td>Recomputation from the data as published (forest plot, tables, supplements): pooled effects, CIs, p-values, heterogeneity statistics, and an internal-consistency check across abstract, text, tables and figures. No independent re-extraction from source trials. One published meta-analysis: primary outcome plus reported subgroups.</td>
+      <td class="c">5 days</td>
+      <td class="c"><span class="price">$450</span></td>
+    </tr>
+    <tr>
+      <td><strong>Tier 2 — Full Independent Reproduction</strong></td>
+      <td>Everything in Tier 1, plus independent re-extraction of per-study data from the original trial reports (or clean-room re-derivation of a database cohort), full recomputation, and three-level discrepancy grading. Full evidence pack: re-extracted dataset, re-runnable code, discrepancy table with locations and corrected values. Up to 15 included studies, primary outcome; larger reviews quoted before ordering.</td>
+      <td class="c">10–14 days</td>
+      <td class="c"><span class="price">$850</span></td>
+    </tr>
+    <tr>
+      <td><strong>Tier 3 — Full Reproduction + Editorial Evidence Pack</strong></td>
+      <td>Everything in Tier 2, plus an editorial-grade pack: a factual discrepancy memorandum written for a journal editor&#8217;s file (findings, locations, corrected values, methods note), the complete audit trail formatted for submission as supporting material, and a 60-minute call to walk your team through the findings and your options. Up to 25 included studies; larger reviews quoted before ordering.</td>
+      <td class="c">14–21 days</td>
+      <td class="c"><span class="price">$1,400</span></td>
+    </tr>
+  </table>
+  <p>Credentialed-database verification engagements are scoped on the same tier structure and quoted in writing before ordering. Booking and payment run through Contra; please message me there to confirm the tier before ordering.</p>
+  <p><a class="btn" href="https://contra.com/s/ggXBeQUF-reproduction-and-statistical-verification-of-meta-analyses">Book on Contra</a></p>
+
+  <h2>What you receive</h2>
+  <ul>
+    <li><strong>Verified numbers table</strong> — every frozen headline value, side by side: as published vs as recomputed, with the corrected value where they differ</li>
+    <li><strong>Discrepancy log</strong> — each finding located (page, table or figure) and graded on three levels: <em>reporting slip</em> (number wrong, conclusion untouched), <em>interpretation-changing</em> (a result reads differently once corrected), <em>conclusion-changing</em> (the paper&#8217;s headline claim does not survive recomputation)</li>
+    <li><strong>Methods note</strong> — the model, estimator, effect measure and software used for the recomputation, and every point where the published methods were ambiguous and a judgement call had to be made</li>
+    <li><strong>Re-runnable code and data</strong> (Tier 2 and up) — the re-extracted dataset and the R / Python code that produces every recomputed number, so your team can re-run the audit yourselves</li>
+    <li><strong>Editorial memorandum</strong> (Tier 3) — the findings formatted for a journal editor&#8217;s file, ready to submit as supporting material</li>
+  </ul>
+
+  <h2>Confidentiality &amp; data handling</h2>
+  <div class="band">
+    <p><strong>Published-work verification uses published materials.</strong> Trial reports, papers and supplements — nothing privileged is required.</p>
+    <p><strong>Credentialed data stays on official channels.</strong> MIMIC and eICU data are accessed only through PhysioNet under my own credentialed account and signed data use agreements, and processed on local machines or the official cloud workspaces those agreements provide for. Credentialed data is never sent to third-party LLM APIs, aggregation endpoints or anyone else, and is never shared with the client or any third party — what you receive is the audit output (aggregate verified numbers, code, logs), not the underlying patient-level data.</p>
+    <p><strong>Your materials are confidential.</strong> Manuscripts, code and files you send are never shared, reused or shown to anyone else, and are not used to train anything.</p>
+    <p><strong>One engagement at a time.</strong> The work is done by me personally — the same audit protocol I apply to reproductions of published work in my own field.</p>
+  </div>
+
+  <h2>Boundaries — please read before ordering</h2>
+  <div class="band">
+    <p><strong>Factual reporting only.</strong> Findings are reported with corrected values and full working. A discrepancy report is not a misconduct allegation, and I do not attribute intent.</p>
+    <p><strong>No ghostwriting.</strong> I do not draft letters, responses or corrections in your name. The evidence pack is yours to use as you judge.</p>
+    <p><strong>No outcome is guaranteed.</strong> I cannot promise that a journal will correct, retract or act on any finding, and I do not lobby editors.</p>
+    <p><strong>Independence.</strong> No audits of my own publications or close collaborators&#8217; work; conflicts are declined before ordering, not after.</p>
+    <p><strong>Scope.</strong> This service verifies published work. Pre-submission statistical review of an unpublished manuscript is a separate engagement — ask on Contra.</p>
+  </div>
+
+  <h2>Ordering</h2>
+  <p>All bookings run through Contra, which handles the contract and payment. Message me there with the paper or analysis you want checked, and I will confirm the tier and scope in writing before you order.</p>
+  <p><a class="btn" href="https://contra.com/s/ggXBeQUF-reproduction-and-statistical-verification-of-meta-analyses">Book the verification service on Contra</a></p>
+  <p>Questions first: <strong>drb123@163.com</strong>. See also the free <a href="index.html">Meta Workbench tools</a> and the <a href="template-pack.html">Template Pack</a>.</p>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. Tools are provided for research use; always verify figures against your own analysis before submission. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Contact: drb123@163.com · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+</body>
+</html>
