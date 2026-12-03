@@ -59,6 +59,9 @@
   .hidden { display: none !important; }
   footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
   @media (max-width: 560px) { .fields, .result-grid { grid-template-columns: 1fr; } .panel, .preview { width: 100%; min-width: 0; } }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does another calculator give a slightly different answer?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because it uses an exact test, a t-based iteration, a continuity correction or a different variance formula. Small differences of one or two participants per group are common. For a two-sample t-test, an exact noncentral-t calculation can require slightly more participants than the normal approximation when the sample is small."}}, {"@type": "Question", "name": "Should I use 80% or 90% power?", "acceptedAnswer": {"@type": "Answer", "text": "Eighty percent is the common convention; ninety percent is safer when recruitment is feasible, the outcome is noisy, or a negative trial would be especially costly. Power is a design choice to justify in the protocol, not a number to copy by habit."}}, {"@type": "Question", "name": "Can I use this for a paired design, survival outcome or cluster trial?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Paired designs need the SD of within-person differences; survival outcomes are usually powered on the number of events; cluster trials need an intracluster correlation and a design effect. Those require different formulas."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. All arithmetic happens locally in your browser."}}, {"@type": "Question", "name": "Can I trust the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The formulas were cross-checked against independent calculations before release. Even so, treat this as a transparent planning and checking aid — the protocol's final sample size should be reproduced in your primary statistical software."}}, {"@type": "Question", "name": "Does the calculator adjust for dropout or loss to follow-up?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter the expected attrition percentage and the recruitment target is inflated automatically as n / (1 − attrition), so the analysable sample still reaches the required size if losses match your estimate."}}, {"@type": "Question", "name": "How do I calculate a sample size without G*Power, SPSS or PASS?", "acceptedAnswer": {"@type": "Answer", "text": "Choose your design above — two independent means, two independent proportions, or a non-inferiority comparison — enter alpha, power and the effect you need to detect, and the per-group sample size, the total and the attrition-adjusted recruitment target are shown together with the formula used. Everything runs in your browser; nothing is installed."}}]}
@@ -66,6 +69,12 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
   <h1>Sample Size Calculator</h1>
   <p class="lead">Plan a comparative clinical study with the arithmetic in the open. Choose a design, enter the effect you need to detect, and get the <strong>per-group sample size</strong>, the total, and an attrition-adjusted recruitment target. The calculator uses standard normal approximations and shows its formula — no black box, no sign-up, and your inputs never leave your browser. 浏览器本地计算，免费使用。</p>
 
@@ -134,8 +143,10 @@
     </div>
 
     <div class="preview" aria-live="polite">
+      <p class="note" style="margin:0 0 6px;"><strong>Results for demo data — updated automatically as you edit.</strong></p>
       <h3 id="resultTitle">Required sample size</h3>
       <div id="resultBody"></div>
+      <button class="secondary" id="recalcBtn" type="button">Recalculate</button>
       <button class="secondary" id="copyBtn" type="button">Copy result summary</button>
       <p class="note" id="copyNote"></p>
       <p class="note">These are planning calculations, not a substitute for the statistical section of a protocol. Confirm the final number with your trial statistician, especially for small samples, clustered designs, survival outcomes, repeated measures or analyses adjusted for covariates.</p>
@@ -375,6 +386,11 @@
     el.addEventListener("input", function () { if (el.id === "n-endpoint") syncNiFields(); render(); });
     el.addEventListener("change", function () { if (el.id === "n-endpoint") syncNiFields(); render(); });
   });
+  document.getElementById("recalcBtn").addEventListener("click", function () {
+    render();
+    document.getElementById("resultTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
   document.getElementById("copyBtn").addEventListener("click", function () {
     if (!lastSummary) return;
     var note = document.getElementById("copyNote");
