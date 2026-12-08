@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validation — Meta Workbench</title>
+<meta name="description" content="How Meta Workbench checks its own numbers: independent Python cross-checks of the forest plot, sample size, RoB 2, funnel plot and GRADE tools, and the 93-check self-test of the MCP server — with the limits stated plainly.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/validation.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b5394">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="Validation — Meta Workbench">
+<meta property="og:description" content="How Meta Workbench checks its own numbers: independent Python cross-checks of the forest plot, sample size, RoB 2, funnel plot and GRADE tools, and the 93-check self-test of the MCP server — with the limits stated plainly.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/validation.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Validation — Meta Workbench", "url": "https://007-cloud-star.github.io/metaworkbench/validation.html", "description": "How Meta Workbench checks its own numbers: independent Python cross-checks and the MCP server self-test, with the limits stated plainly."}
+</script>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+  .brand { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #0b5394; font-weight: 700; }
+  h1 { font-size: 30px; margin: 10px 0 8px; }
+  h2 { font-size: 21px; margin: 36px 0 12px; }
+  p.lead { font-size: 17px; color: #444; line-height: 1.6; max-width: 760px; }
+  p, li { line-height: 1.65; color: #333; }
+  .band { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 18px 20px; margin-top: 14px; }
+  .band p { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #f7fafd; color: #0b5394; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; background: #f2f2f2; padding: 1px 5px; border-radius: 4px; }
+  .ok { color: #1e6b1e; font-weight: 700; }
+  .partial { color: #7a5b12; font-weight: 700; }
+  .warn { color: #b03a2e; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="./index.html">Tools</a>
+    <a href="./template-pack.html">Template Pack</a>
+    <a href="./meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="./verification-service.html">Verification</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
+  <div class="brand">Meta Workbench</div>
+  <h1>Validation</h1>
+  <p class="lead">A free tool that hides its arithmetic is a black box. This page shows, for each tool, what was actually checked, against what, and what was <em>not</em> checked. Last verified: <strong>2026-12-08</strong>.</p>
+
+  <h2>How the checks are done</h2>
+  <div class="band">
+    <p>The method is the same everywhere it applies: the page's calculation core is extracted verbatim and run in Node, and the reference values are computed independently in Python with numpy/scipy using hand-written formulas — <strong>not</strong> a port of the JavaScript. Agreement is required to at least three significant figures; the checks below report what was actually achieved. Where a check is a render smoke test, it runs the full page headlessly in jsdom and asserts on the rendered output.</p>
+    <p>Every number on this page comes from one of those runs or from the build notes kept with each tool. Nothing here is a claim about a test that was never run.</p>
+  </div>
+
+  <h2>MCP server self-test — <span class="ok">93/93 checks passed</span></h2>
+  <div class="band">
+    <p>The Meta Workbench MCP server (<code>metaworkbench-mcp</code>, v1.0.0) is driven over real JSON-RPC stdio — initialise, list tools, call all six tools, list and read the MCP Apps UI resource — and its numbers are cross-checked against an independent numpy/scipy implementation (<code>test/py_check.py</code>). SVG outputs are validated as well-formed XML rooted at <code>&lt;svg&gt;</code> (<code>test/validate_svg.py</code>).</p>
+    <p>Run: <code>node test/selftest.mjs</code> — re-run 2026-12-08, exit code 0, output ends <code>93/93 checks passed</code>. The 93 checks cover the forest plot (toy and demo datasets), funnel plot (symmetric and asymmetric), RoB 2 traffic-light and summary plots, PRISMA diagram, sample-size calculations, GRADE summary-of-findings rows (including error cases such as empty outcomes and invalid certainty values), and 7 SVG outputs.</p>
+    <p>Source: <a href="https://github.com/007-cloud-star/metaworkbench-mcp">github.com/007-cloud-star/metaworkbench-mcp</a> (<code>test/selftest.mjs</code>).</p>
+  </div>
+
+  <h2>Forest Plot Generator — validated against independent Python</h2>
+  <div class="band">
+    <p>The preloaded demo dataset (6 fictional odds-ratio trials) was computed twice: once by the page's JavaScript, once by independent Python (numpy/scipy hand formulas). <strong>All quantities agree to at least 6 significant figures</strong> (the tool page itself promises at least 3). Re-run 2026-12-08: the current page code reproduced the documented reference values exactly.</p>
+    <table>
+      <tr><th>Quantity</th><th>Python reference</th><th>Page JavaScript</th></tr>
+      <tr><td>Fixed-effect pooled OR [95% CI]</td><td>0.812875 [0.719842, 0.917931]</td><td>identical</td></tr>
+      <tr><td>Fixed z / p</td><td>−3.3408 / 0.000835285</td><td>−3.3408 / 0.00083529</td></tr>
+      <tr><td>Random-effects pooled OR [95% CI]</td><td>0.802045 [0.676153, 0.951376]</td><td>identical</td></tr>
+      <tr><td>Random z / p</td><td>−2.5321 / 0.0113369</td><td>−2.5321 / 0.011337</td></tr>
+      <tr><td>Cochran's Q (df = 5) / p(Q)</td><td>9.291181 / 0.0979985</td><td>9.291181 / 0.097999</td></tr>
+      <tr><td>I² / τ² (DerSimonian–Laird)</td><td>46.1855% / 0.020515</td><td>identical</td></tr>
+      <tr><td>Per-study weights, fixed / random</td><td>10.66–28.58% / 13.41–22.34%</td><td>identical</td></tr>
+    </table>
+    <p>A second dataset (4 mean-difference studies, raw scale) was checked the same way: fixed MD −1.296466 [−1.808976, −0.783956], random MD −1.322723 [−1.993637, −0.651810], Q = 4.879839 (df = 3), I² = 38.5226%, τ² = 0.180238 — all identical to the Python reference. A 17-check jsdom render smoke test (rows, diamonds, log ticks, CSV import, model selector) also passes.</p>
+    <p><strong>Not verified:</strong> actual PNG pixel output — jsdom has no canvas rasteriser, so the download path is verified only up to SVG serialisation; the rasterisation itself is the browser's own code, following the PRISMA tool's proven pattern.</p>
+    <p>Full tables: <code>forest-plot-generator/BUILD-NOTES.md</code> in the site repository. Try it: <a href="./forest-plot-generator/">Forest Plot Generator</a> — the demo data is preloaded, and the page now offers a <em>Copy methods paragraph</em> button and a <em>Download analysis log</em> button that record the exact inputs, model and outputs of your analysis.</p>
+  </div>
+
+  <h2>Other tools</h2>
+  <table>
+    <tr><th>Tool</th><th>Status</th><th>What was checked</th></tr>
+    <tr>
+      <td><a href="./sample-size-calculator/">Sample Size Calculator</a></td>
+      <td class="ok">Validated</td>
+      <td>Reference values from scipy <code>norm.ppf</code> plus hand-written formulas; raw (unrounded) values agree to at least 8 significant figures across 7 cases (two means, two proportions, non-inferiority). 20-check jsdom render smoke test passes. Source: <code>sample-size-calculator/BUILD-NOTES.md</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="./rob-traffic-light-generator/">RoB 2 Traffic-Light Plot</a></td>
+      <td class="ok">Validated</td>
+      <td><strong>67 checks, all passing</strong> (Node + jsdom): overall-judgement algorithm unit-tested against the RoB 2 rule; summary-bar proportions hand-checked on the demo dataset (total N = 2,632), exact agreement on counts, sums and percentages; render smoke test on both plots. PNG pixel output not verified (same jsdom canvas limitation as above). Source: <code>rob-traffic-light-generator/BUILD-NOTES.md</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="./funnel-plot.html">Funnel Plot &amp; Publication-Bias Tests</a></td>
+      <td class="partial">Stated on the tool page</td>
+      <td>The tool page states the statistics were validated against an independent Python implementation (scipy <code>linregress</code> for Egger's test, hand formulas for Begg's test). No separate build-notes file was found in this repository copy, so the detailed tables are not reproduced here.</td>
+    </tr>
+    <tr>
+      <td><a href="./grade-sof-table.html">GRADE Summary-of-Findings Table</a></td>
+      <td class="partial">Stated on the tool page</td>
+      <td>The tool page states the table was validated against an independent Python implementation of the GRADE Handbook formulas. No separate build-notes file was found in this repository copy, so the detailed tables are not reproduced here.</td>
+    </tr>
+    <tr>
+      <td><a href="./prisma-flow-diagram-generator/">PRISMA Flow Diagram Generator</a></td>
+      <td class="partial">No independent numeric cross-check recorded</td>
+      <td>This tool does arithmetic on counts you enter (it cross-checks the counts against each other on the page), but no independent Python cross-check of its numbers is recorded in this repository copy. Listed here rather than omitted, so the gap is visible.</td>
+    </tr>
+  </table>
+
+  <h2>What validation does not cover</h2>
+  <div class="band">
+    <p class="warn"><strong>These tools are drafting and checking aids, not a replacement for your registered analysis plan.</strong> Always verify pooled figures against your primary analysis software before submission. A cross-check proves the arithmetic matches an independent implementation on the tested datasets; it does not prove your extraction is correct, your model choice is right, or your review question is well posed.</p>
+    <p>Specifically not covered: PNG pixel output (jsdom has no canvas rasteriser); behaviour in every browser version; and any analysis run with data other than the tested datasets — the forest plot page's own analysis log exists so that any single analysis can be re-run and checked elsewhere.</p>
+  </div>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="./index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
