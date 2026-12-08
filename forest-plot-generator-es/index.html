@@ -112,7 +112,10 @@
       <div class="stats" id="statsBox"></div>
       <button id="downloadBtn" type="button">Descargar PNG</button>
       <button class="secondary" id="recalcBtn" type="button">Recalcular</button>
-      <p class="note">Consejo: el tamaño de los cuadrados y la columna Peso siguen el modelo seleccionado a la izquierda (pesos de efectos aleatorios cuando se elige «Ambos»). El código de combinación de esta página se contrastó con un cálculo independiente en Python (numpy/scipy) antes de su publicación: compare los números del cuadro superior con los de su propio software antes de enviar su manuscrito.</p>
+      <button class="secondary" id="methodsBtn" type="button">Copiar párrafo de métodos</button>
+      <button class="secondary" id="logBtn" type="button">Descargar registro de análisis</button>
+      <p class="note" id="exportNote" role="status"></p>
+      <p class="note">Consejo: el tamaño de los cuadrados y la columna Peso siguen el modelo seleccionado a la izquierda (pesos de efectos aleatorios cuando se elige «Ambos»). El código de combinación de esta página se contrastó con un cálculo independiente en Python (numpy/scipy) antes de su publicación: compare los números del cuadro superior con los de su propio software antes de enviar su manuscrito. «Copiar párrafo de métodos» crea una frase de métodos lista para pegar a partir del análisis actual; «Descargar registro de análisis» guarda todas las entradas y salidas como JSON para sus archivos.</p></p>
     </div>
   </div>
 
@@ -147,7 +150,7 @@
 <strong>Más herramientas gratuitas de Meta Workbench:</strong> <a href="../prisma-flow-diagram-generator/">Generador de diagrama de flujo PRISMA</a> &#183; <a href="../rob-traffic-light-generator/">Generador de gráfico de semáforo RoB 2</a> &#183; <a href="../sample-size-calculator/">Calculadora de tamaño muestral</a> &#183; <a href="../index.html">Todas las herramientas</a>
 </div>
 
-  <footer>Meta Workbench — creado por R. Dong, médico y revisor sistemático. <a href="../index.html">Volver a todas las herramientas</a>. Las herramientas se ofrecen para uso en investigación; verifique siempre las cifras con su propio análisis antes del envío. · Como Afiliado de Amazon, gano comisiones por las compras que cumplan los requisitos.</footer>
+  <footer>Meta Workbench — creado por R. Dong, médico y revisor sistemático. <a href="../index.html">Volver a todas las herramientas</a> · <a href="../validation.html">Validación</a>. Las herramientas se ofrecen para uso en investigación; verifique siempre las cifras con su propio análisis antes del envío. · Como Afiliado de Amazon, gano comisiones por las compras que cumplan los requisitos.</footer>
 </div>
 
 <script>
@@ -245,6 +248,8 @@
   };
 
   var body = document.getElementById("studyBody");
+  var lastResult = null; // último análisis representado, para la exportación de métodos/registro
+  
 
   function addRow(name, eff, lo, hi) {
     var tr = document.createElement("tr");
@@ -327,9 +332,11 @@
     var plotEl = document.getElementById("plot"), statsEl = document.getElementById("statsBox");
     if (data.studies.length === 0) {
       plotEl.innerHTML = '<p class="note">Añada al menos un estudio para dibujar el gráfico.</p>';
-      statsEl.innerHTML = ""; return;
+      statsEl.innerHTML = ""; lastResult = null; return;
     }
     var R = analyse(data.studies, M.log);
+    lastResult = { measure: mKey, measureLong: M.long, measureShort: M.short,
+                   logScale: M.log, model: model, result: R };
     var showF = model === "both" || model === "fixed";
     var showR = model === "both" || model === "random";
     var useRandomWeights = model !== "fixed";
@@ -432,6 +439,111 @@
     statsEl.innerHTML = html;
   }
 
+
+  // ---- methods paragraph + analysis log export (read-only view of lastResult) ----
+  // The methods paragraph stays in English: it is a manuscript artifact.
+  var MEASURE_LONG_EN = { OR: "Odds Ratio", RR: "Risk Ratio", MD: "Mean Difference", SMD: "Std. Mean Difference" };
+  function fmtPlain(x, d) {
+    if (!isFinite(x)) return "—";
+    return x.toFixed(d == null ? 2 : d);
+  }
+  function pEq(p) { // "p < 0.001" or "p = 0.012" — plain text, no HTML entities
+    if (!isFinite(p)) return "p —";
+    if (p < 0.001) return "p < 0.001";
+    return "p = " + p.toFixed(3);
+  }
+  function buildMethodsParagraph() {
+    if (!lastResult || !lastResult.result || lastResult.result.k < 1) return null;
+    var L = lastResult, R = L.result;
+    var dateStr = new Date().toISOString().slice(0, 10);
+    function pooledText(pack, label) {
+      return "The pooled " + L.measureShort + " under the " + label + " was " +
+        fmtPlain(pack.est, 3) + " (95% CI " + fmtPlain(pack.lo, 3) + " to " + fmtPlain(pack.hi, 3) +
+        "; z = " + fmtPlain(pack.z, 2) + ", " + pEq(pack.p) + ").";
+    }
+    var pooled;
+    if (L.model === "fixed") pooled = pooledText(R.fixed, "fixed-effect model");
+    else if (L.model === "random") pooled = pooledText(R.random, "random-effects model");
+    else pooled = pooledText(R.fixed, "fixed-effect model") + " Under the random-effects model, the pooled " +
+      L.measureShort + " was " + fmtPlain(R.random.est, 3) + " (95% CI " + fmtPlain(R.random.lo, 3) +
+      " to " + fmtPlain(R.random.hi, 3) + "; z = " + fmtPlain(R.random.z, 2) + ", " + pEq(R.random.p) + ").";
+    return "Study-level " + MEASURE_LONG_EN[L.measure].toLowerCase() + " estimates with 95% confidence intervals from " +
+      R.k + " studies were pooled by inverse-variance weighting" + (L.logScale ? " on the log scale" : "") +
+      ". " + pooled + " Heterogeneity was assessed with Cochran's Q (Q = " + fmtPlain(R.Q, 2) +
+      ", df = " + R.df + ", " + pEq(R.pQ) + "), I\u00b2 = " + fmtPlain(R.I2, 1) + "%, and \u03c4\u00b2 = " +
+      fmtPlain(R.tau2, 3) + " (DerSimonian\u2013Laird estimator). Standard errors were recovered from each " +
+      "study's 95% confidence interval as (upper \u2212 lower) / (2 \u00d7 1.96). Analysis performed with the " +
+      "Meta Workbench Forest Plot Generator (https://007-cloud-star.github.io/metaworkbench/forest-plot-generator/) " +
+      "on " + dateStr + "; verify pooled figures against your primary analysis software before submission.";
+  }
+  function buildAnalysisLog() {
+    if (!lastResult || !lastResult.result || lastResult.result.k < 1) return null;
+    var L = lastResult, R = L.result;
+    return {
+      tool: "Meta Workbench Forest Plot Generator",
+      tool_url: "https://007-cloud-star.github.io/metaworkbench/forest-plot-generator/",
+      tool_version: "web build (no versioned release)",
+      generated_at: new Date().toISOString(),
+      effect_measure: L.measure,
+      effect_measure_long: L.measureLong,
+      pooled_on_log_scale: L.logScale,
+      model_shown_in_plot: L.model,
+      studies: R.studies.map(function (s) {
+        return { name: s.name, effect: s.eff, lower_95_ci: s.lo, upper_95_ci: s.hi,
+                 standard_error: s.se, weight_fixed_pct: s.wPctF, weight_random_pct: s.wPctR };
+      }),
+      fixed_effect: { estimate: R.fixed.est, lower_95_ci: R.fixed.lo, upper_95_ci: R.fixed.hi,
+                      z: R.fixed.z, p: R.fixed.p },
+      random_effects: { estimator: "DerSimonian-Laird", estimate: R.random.est,
+                        lower_95_ci: R.random.lo, upper_95_ci: R.random.hi,
+                        z: R.random.z, p: R.random.p },
+      heterogeneity: { Q: R.Q, df: R.df, p: R.pQ, I2_pct: R.I2, tau2: R.tau2 },
+      notes: [
+        "Standard errors recovered from each study's 95% CI as (upper - lower) / (2 x 1.96).",
+        "Verify pooled figures against your primary analysis software before submission."
+      ]
+    };
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); },
+        function () { fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta); done(ok);
+  }
+  function downloadJson(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  document.getElementById("methodsBtn").addEventListener("click", function () {
+    var note = document.getElementById("exportNote");
+    var para = buildMethodsParagraph();
+    if (!para) { note.textContent = "Añada al menos un estudio primero: todavía no hay nada que describir."; return; }
+    copyText(para, function (ok) {
+      note.textContent = ok ? "Párrafo de métodos copiado al portapapeles." :
+        "No se pudo copiar en este navegador: use «Descargar registro de análisis».";
+    });
+  });
+  document.getElementById("logBtn").addEventListener("click", function () {
+    var note = document.getElementById("exportNote");
+    var log = buildAnalysisLog();
+    if (!log) { note.textContent = "Añada al menos un estudio primero: todavía no hay nada que registrar."; return; }
+    downloadJson(log, "forest-plot-analysis-log-" + new Date().toISOString().slice(0, 10) + ".json");
+    note.textContent = "Registro de análisis descargado (JSON).";
+  });
+
   document.getElementById("addRowBtn").addEventListener("click", function () { addRow("", "", "", ""); });
   document.getElementById("demoBtn").addEventListener("click", loadDemo);
   document.getElementById("measure").addEventListener("change", render);
@@ -477,7 +589,14 @@
       canvas.width = 1000 * scale; canvas.height = (H + 32) * scale;
       var ctx = canvas.getContext("2d");
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, H * scale); ctx.fillStyle = "#f2f2f2"; ctx.fillRect(0, H * scale, canvas.width, 32 * scale); ctx.fillStyle = "#555"; ctx.font = (14 * scale) + "px sans-serif"; ctx.textAlign = "center"; ctx.fillText("Made with Meta Workbench — 007-cloud-star.github.io/metaworkbench", canvas.width / 2, H * scale + 21 * scale);
+            ctx.drawImage(img, 0, 0, canvas.width, H * scale);
+      ctx.fillStyle = "#f2f2f2";
+      ctx.fillRect(0, H * scale, canvas.width, 32 * scale);
+      ctx.fillStyle = "#555555";
+      ctx.font = (14 * scale) + "px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Made with Meta Workbench \u2014 007-cloud-star.github.io/metaworkbench", canvas.width / 2, H * scale + 16 * scale);
       var a = document.createElement("a");
       a.download = "forest-plot.png";
       a.href = canvas.toDataURL("image/png");
