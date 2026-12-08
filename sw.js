@@ -15,6 +15,7 @@ var PRECACHE_URLS = [
   './sample-size-calculator/',
   './funnel-plot.html',
   './grade-sof-table.html',
+   './validation.html',
   './forest-plot-generator-es/',
   './forest-plot-generator-pt/',
   './prisma-flow-diagram-generator-es/',
