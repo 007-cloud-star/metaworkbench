@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egger's Test Calculator — Free Online, No Sign-Up | Meta Workbench</title>
+<meta name="description" content="Free Egger's test calculator for funnel-plot asymmetry in meta-analysis. Enter each study's effect size and standard error to get Egger's regression intercept, t statistic and p-value, plus Begg's rank correlation. No sign-up, runs entirely in your browser.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/eggers-test-calculator.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0b5394">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="Egger's Test Calculator — Free Online, No Sign-Up">
+<meta property="og:description" content="Enter effect sizes and standard errors, get Egger's regression intercept test and Begg's rank correlation for funnel-plot asymmetry. Free, no sign-up.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/eggers-test-calculator.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Egger's Test Calculator","url":"https://007-cloud-star.github.io/metaworkbench/eggers-test-calculator.html","description":"Free Egger's test calculator for funnel-plot asymmetry in meta-analysis."},{"@type":"SoftwareApplication","name":"Egger's Test Calculator","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://007-cloud-star.github.io/metaworkbench/eggers-test-calculator.html"}]}
+</script>
+<style>
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1a1a1a;background:#fafafa}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:28px;margin:8px 0 6px} h2{font-size:20px;margin:32px 0 8px}
+  p.lead{color:#444;font-size:16px;line-height:1.55}
+  .grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .panel{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px 18px;width:452px;box-sizing:border-box}
+  table.data{width:100%;border-collapse:collapse;margin-top:6px}
+  table.data th{font-size:12px;color:#555;text-align:left;padding:2px 3px}
+  table.data td{padding:2px 3px}
+  table.data input{width:100%;padding:5px 6px;font-size:13px;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}
+  table.data input.num{text-align:right}
+  .del{background:none;border:0;color:#b03a2e;font-size:16px;cursor:pointer;padding:2px 4px}
+  .preview{flex:1;min-width:340px;background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;box-sizing:border-box}
+  .preview svg{width:100%;height:auto}
+  button{background:#0b5394;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer;margin-top:12px}
+  button.secondary{background:#eef4fb;color:#0b5394;border:1px solid #0b5394;padding:7px 12px;font-size:13px;margin-top:8px}
+  .stats{background:#f7fafd;border:1px solid #d7e5f2;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14px;line-height:1.65}
+  .stats strong{color:#0b5394}
+  .cta{background:#fff8ec;border:1px solid #ecd9ae;border-radius:10px;padding:16px 18px;margin-top:24px;line-height:1.6}
+  .faq p,.howto li{line-height:1.6;color:#333}
+  .note{font-size:13px;color:#666}.warn{font-size:13px;color:#b03a2e}
+  footer{margin-top:48px;font-size:13px;color:#777;border-top:1px solid #e2e2e2;padding-top:12px}
+  .topnav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 0 12px;margin-bottom:14px;border-bottom:1px solid #e2e2e2;font-size:14px}
+  .topnav a{color:#0b5394;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav">
+  <a href="./index.html">Meta Workbench</a>
+  <a href="./free-forest-plot-generator.html">Free Forest Plot</a>
+  <a href="./funnel-plot.html">Funnel Plot</a>
+  <a href="./validation.html">Validation</a>
+  <a href="./template-pack.html">Template Pack</a>
+</nav>
+
+<h1>Egger's Test Calculator</h1>
+<p class="lead">Test your meta-analysis for funnel-plot asymmetry. Enter each study's effect size and standard error to get Egger's regression intercept with its t statistic and p-value, plus Begg's rank correlation — with the regression line plotted so you can see what the test is doing. Free, no sign-up, nothing leaves your browser.</p>
+
+<div class="grid">
+  <div class="panel">
+    <table class="data" id="tbl">
+      <thead><tr><th>Study</th><th>Effect (e.g. ln OR)</th><th>SE</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button class="secondary" id="add" type="button">+ Add study</button>
+    <button class="secondary" id="example" type="button">Load example</button>
+    <br>
+    <button id="run" type="button">Run Egger's test</button>
+    <p class="warn" id="err"></p>
+    <p class="note">Working from odds ratios and CIs? Convert first: effect = ln(OR), SE = (ln upper − ln lower) / (2 × 1.96). Or plot the same studies with the <a href="./free-forest-plot-generator.html">free forest plot generator</a>.</p>
+  </div>
+  <div class="preview">
+    <div id="plot"><p class="note">The Egger regression plot (standardised effect vs precision) will appear here. Example data is pre-loaded — press “Run Egger's test”.</p></div>
+    <div class="stats" id="stats" style="display:none"></div>
+  </div>
+</div>
+
+<div class="cta">
+  <strong>Reporting this in a manuscript?</strong> The Meta-Analysis Template Pack includes PRISMA-aligned methods and results wording for publication-bias assessment, so the test, the funnel plot and the text agree with each other. <a href="https://www.checkout.dodopayments.com/buy/pdt_0NskkBy3Wu4yJMvrDrE93" rel="sponsored nofollow">Get the Basic pack — $29</a> · <a href="./template-pack.html">See what's inside</a>
+</div>
+
+<h2>How Egger's test works</h2>
+<ol class="howto">
+  <li>For each study, compute the standardised effect (effect / SE) and precision (1 / SE).</li>
+  <li>Regress standardised effect on precision. Under no asymmetry the line passes through the origin, so the test is on the <strong>intercept</strong>: intercept ≠ 0 suggests small-study effects.</li>
+  <li>The intercept is tested with a t statistic on k − 2 degrees of freedom (k = number of studies).</li>
+  <li>Begg's test, shown alongside, is a rank correlation between effect size and its variance — less powerful, but assumption-light.</li>
+</ol>
+<p class="note">Interpretation cautions: with fewer than about 10 studies the test is underpowered and a non-significant p-value proves little. Asymmetry can also come from heterogeneity or chance, not only publication bias. Report the intercept and p-value together with the funnel plot (see the <a href="./funnel-plot.html">funnel plot tool</a>), not the p-value alone.</p>
+
+<h2>FAQ</h2>
+<div class="faq">
+  <p><strong>What effect scale should I enter?</strong> The scale you pooled on — ln OR, ln RR, mean difference or SMD — with its standard error on the same scale.</p>
+  <p><strong>Is a significant Egger test proof of publication bias?</strong> No. It detects small-study effects; publication bias is one possible cause among several.</p>
+  <p><strong>Can I check the maths?</strong> Yes — worked examples are on the <a href="./validation.html">validation page</a>.</p>
+</div>
+
+<footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. Tools are provided for research use; always verify figures against your own analysis before submission. · <a href="./validation.html">Validation</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="https://store.dodopayments.com/rdong-research-tools">Store</a> · Contact: drb123@163.com · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+
+<script>
+"use strict";
+// Example: ln OR and SE derived from OR [95% CI] values
+const EXAMPLE=[["Study A",-0.329,0.178],["Study B",-0.163,0.155],["Study C",-0.446,0.227],["Study D",-0.094,0.163],["Study E",-0.248,0.179],["Study F",-0.371,0.218],["Study G",-0.211,0.141],["Study H",-0.301,0.196],["Study I",-0.128,0.122],["Study J",-0.386,0.244]];
+const tbody=document.querySelector("#tbl tbody");
+function addRow(name,eff,se){
+  const tr=document.createElement("tr");
+  tr.innerHTML='<td><input value="'+(name||"")+'"></td><td><input class="num" type="number" step="any" value="'+(eff??"")+'"></td><td><input class="num" type="number" step="any" value="'+(se??"")+'"></td><td><button class="del" type="button" title="Remove">×</button></td>';
+  tr.querySelector(".del").onclick=()=>tr.remove();
+  tbody.appendChild(tr);
+}
+function loadExample(){tbody.innerHTML="";EXAMPLE.forEach(r=>addRow(...r));}
+loadExample();
+document.getElementById("add").onclick=()=>addRow("","","");
+document.getElementById("example").onclick=loadExample;
+
+// t-distribution two-sided p-value via regularised incomplete beta
+function betacf(a,b,x){
+  const MAXIT=200,EPS=3e-12,FPMIN=1e-300;
+  let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;
+  if(Math.abs(d)<FPMIN)d=FPMIN; d=1/d; let h=d;
+  for(let m=1;m<=MAXIT;m++){
+    const m2=2*m;
+    let aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d; if(Math.abs(d)<FPMIN)d=FPMIN;
+    c=1+aa/c; if(Math.abs(c)<FPMIN)c=FPMIN;
+    d=1/d; h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d; if(Math.abs(d)<FPMIN)d=FPMIN;
+    c=1+aa/c; if(Math.abs(c)<FPMIN)c=FPMIN;
+    d=1/d; const del=d*c; h*=del;
+    if(Math.abs(del-1)<EPS)break;
+  }
+  return h;
+}
+function betainc(a,b,x){
+  if(x<=0)return 0; if(x>=1)return 1;
+  const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  if(x<(a+1)/(a+b+2))return bt*betacf(a,b,x)/a;
+  return 1-bt*betacf(b,a,1-x)/b;
+}
+function lgamma(x){
+  const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.001208650973866179,-0.000005395239384953];
+  let y=x,tmp=x+5.5; tmp-=(x+0.5)*Math.log(tmp);
+  let ser=1.000000000190015;
+  for(let j=0;j<6;j++){y+=1;ser+=c[j]/y;}
+  return -tmp+Math.log(2.5066282746310005*ser/x);
+}
+function tPValue(t,df){
+  const x=df/(df+t*t);
+  return betainc(df/2,0.5,x);
+}
+function egger(ys,ses){
+  const k=ys.length;
+  const x=ses.map(s=>1/s), z=ys.map((y,i)=>y/ses[i]);
+  const mx=x.reduce((a,b)=>a+b,0)/k, mz=z.reduce((a,b)=>a+b,0)/k;
+  const sxx=x.reduce((a,xi)=>a+(xi-mx)**2,0);
+  const b=x.reduce((a,xi,i)=>a+(xi-mx)*(z[i]-mz),0)/sxx;
+  const a=mz-b*mx;
+  const s2=z.reduce((s,zi,i)=>s+(zi-(a+b*x[i]))**2,0)/(k-2);
+  const sea=Math.sqrt(s2*(1/k+mx*mx/sxx));
+  const t=a/sea;
+  return {a,b,sea,t,df:k-2,p:tPValue(Math.abs(t),k-2),x,z};
+}
+function begg(ys,ses){
+  const k=ys.length; let conc=0,disc=0;
+  for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){
+    const s=Math.sign(ys[i]-ys[j])*Math.sign(ses[i]*ses[i]-ses[j]*ses[j]);
+    if(s>0)conc++; else if(s<0)disc++;
+  }
+  const S=conc-disc, n=k*(k-1)/2, tau=S/n;
+  const varS=k*(k-1)*(2*k+5)/18;
+  const zc=S===0?0:(Math.abs(S)-1)/Math.sqrt(varS)*Math.sign(S);
+  const p=2*(1-normCdf(Math.abs(zc)));
+  return {tau,z:zc,p};
+}
+function normCdf(x){
+  const t=1/(1+0.2316419*Math.abs(x));
+  const d=0.3989422804014327*Math.exp(-x*x/2);
+  const pr=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  return x>0?1-pr:pr;
+}
+document.getElementById("run").onclick=()=>{
+  const err=document.getElementById("err"); err.textContent="";
+  const rows=[...tbody.querySelectorAll("tr")].map(tr=>{
+    const v=[...tr.querySelectorAll("input")].map(i=>i.value.trim());
+    return {name:v[0]||"Study",eff:parseFloat(v[1]),se:parseFloat(v[2])};
+  }).filter(r=>isFinite(r.eff)&&isFinite(r.se));
+  if(rows.length<3){err.textContent="Enter at least three studies (Egger's test needs k − 2 ≥ 1 degrees of freedom; about 10+ studies is recommended).";return;}
+  if(rows.some(r=>r.se<=0)){err.textContent="Standard errors must be positive.";return;}
+  const ys=rows.map(r=>r.eff), ses=rows.map(r=>r.se);
+  const e=egger(ys,ses), bg=begg(ys,ses);
+  const W=640,H=380,padL=56,padR=16,padT=18,padB=44;
+  const xmin=0,xmax=Math.max(...e.x)*1.08;
+  const zmin=Math.min(0,...e.z,e.a),zmax=Math.max(0,...e.z,e.a+e.b*xmax);
+  const X=v=>padL+(v-xmin)/(xmax-xmin)*(W-padL-padR);
+  const Y=v=>H-padB-(v-zmin)/(zmax-zmin)*(H-padT-padB);
+  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" font-family="sans-serif" font-size="13">';
+  s+='<line x1="'+padL+'" y1="'+Y(0)+'" x2="'+(W-padR)+'" y2="'+Y(0)+'" stroke="#ccc"/>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(e.a)+'" x2="'+X(xmax)+'" y2="'+Y(e.a+e.b*xmax)+'" stroke="#b03a2e" stroke-width="2"/>';
+  e.x.forEach((xi,i)=>{s+='<circle cx="'+X(xi)+'" cy="'+Y(e.z[i])+'" r="5" fill="#0b5394" fill-opacity="0.75"><title>'+rows[i].name.replace(/</g,"&lt;")+'</title></circle>';});
+  s+='<text x="'+(W/2-70)+'" y="'+(H-10)+'">Precision (1/SE)</text>';
+  s+='<text x="14" y="'+(H/2)+'" transform="rotate(-90 14 '+(H/2)+')" text-anchor="middle">Standardised effect</text>';
+  s+='<text x="'+(padL+6)+'" y="'+(padT+12)+'" fill="#b03a2e">Intercept = '+e.a.toFixed(2)+'</text>';
+  s+='</svg>';
+  document.getElementById("plot").innerHTML=s;
+  const st=document.getElementById("stats"); st.style.display="block";
+  const pfmt=p=>p<0.001?"&lt; 0.001":p.toFixed(3);
+  st.innerHTML="<strong>Egger's test:</strong> intercept = "+e.a.toFixed(3)+" (SE "+e.sea.toFixed(3)+"), t = "+e.t.toFixed(2)+", df = "+e.df+", p = "+pfmt(e.p)+"<br>"+
+    "<strong>Begg's test:</strong> Kendall's τ = "+bg.tau.toFixed(3)+", z = "+bg.z.toFixed(2)+", p = "+pfmt(bg.p)+"<br>"+
+    "<span class='note'>"+(rows.length<10?"Only "+rows.length+" studies — the test is underpowered; treat a non-significant result with caution.":"")+"</span>";
+};
+</script>
+</body>
+</html>
