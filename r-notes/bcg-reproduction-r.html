@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>When the pooled number reproduces but the story doesn&#x27;t: a BCG meta-analysis in R — Meta, in Practice</title></head>
+<body><article><h1>When the pooled number reproduces but the story doesn&#x27;t: a BCG meta-analysis in R</h1><p>Most reproduction checks I run end the same way: the arithmetic is fine, and the interpretation is where the trouble lives. A classic public dataset makes the point cleanly — the 13 BCG vaccine trials pooled by Colditz and colleagues in 1994, shipped with the <code>metafor</code> package as <code>dat.bcg</code>.</p>
+<p>Recomputing from the raw 2x2 counts takes four lines:</p>
+<pre><code>library(metafor)
+data(dat.bcg)
+dat &lt;- escalc(measure = "RR", ai = tpos, bi = tneg,
+              ci = cpos, di = cneg, data = dat.bcg)
+res &lt;- rma(yi, vi, data = dat, method = "DL")
+summary(res)</code></pre>
+<p>The pooled risk ratio comes back at <strong>0.49 (95% CI 0.35-0.70)</strong> — the published direction and magnitude reproduce exactly. If the check stopped there, the verdict would be "all good". It should not stop there.</p>
+<p>Look at the heterogeneity line instead: Q = 152.2 on 12 degrees of freedom, <strong>I-squared = 92.1%</strong>, tau-squared = 0.309. The trials do not estimate one common effect; they estimate effects that vary enormously, and a single pooled number quoted without that context is misleading even though it is arithmetically correct. The original authors knew this — latitude was their explanatory variable — but secondary citations of "RR 0.49" routinely drop the caveat.</p>
+<p>One more standard check, leave-one-out:</p>
+<pre><code>leave1out(res)   # pooled RR range 0.45-0.54</code></pre>
+<p>No single trial drives the conclusion; the pooled estimate stays between 0.45 and 0.54 whichever study is removed. So the fragility is not in any one trial, and not in the arithmetic. It is in quoting a mean of widely dispersed effects as if it were the effect.</p>
+<p>My audit verdict on this one, in one line: <strong>arithmetically reproducible; interpretation requires heterogeneity work-up.</strong> That pattern — numbers right, story incomplete — is the most common finding in published meta-analyses I check, and it is exactly what a pre-submission statistical review should catch.</p>
+<hr><p><em>By R. Dong, a physician working on evidence-synthesis auditing. Free meta-analysis tools: <a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a>. Need a second pair of eyes before submission? Statistical Review from $149 · Reproduction Audit $450 / $850 / $1,400 — <a href="https://contra.com/rdongmeta">contra.com/rdongmeta</a>.</em></p>
+<p><small>This post is syndicated to <a href="https://www.r-bloggers.com/">R-bloggers</a>.</small></p></article>
+<footer><p><a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a> · <a href="https://www.r-bloggers.com/">R-bloggers</a></p></footer></body></html>
