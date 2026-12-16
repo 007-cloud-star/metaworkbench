@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
+<title>Meta, in Practice — R notes</title>
+<link>https://007-cloud-star.github.io/metaworkbench/r-notes/</link>
+<description>Meta-analysis reproduction and statistical checking in R, by R. Dong.</description>
+<language>en</language>
+<item><title>When the pooled number reproduces but the story doesn&#x27;t: a BCG meta-analysis in R</title><link>https://007-cloud-star.github.io/metaworkbench/r-notes/bcg-reproduction-r.html</link><guid>https://007-cloud-star.github.io/metaworkbench/r-notes/bcg-reproduction-r.html</guid><pubDate>Wed, 17 Dec 2026 09:00:00 +0800</pubDate><description>When the pooled number reproduces but the story doesn&#x27;t: a BCG meta-analysis in R</description><content:encoded><![CDATA[<p>Most reproduction checks I run end the same way: the arithmetic is fine, and the interpretation is where the trouble lives. A classic public dataset makes the point cleanly — the 13 BCG vaccine trials pooled by Colditz and colleagues in 1994, shipped with the <code>metafor</code> package as <code>dat.bcg</code>.</p>
+<p>Recomputing from the raw 2x2 counts takes four lines:</p>
+<pre><code>library(metafor)
+data(dat.bcg)
+dat &lt;- escalc(measure = "RR", ai = tpos, bi = tneg,
+              ci = cpos, di = cneg, data = dat.bcg)
+res &lt;- rma(yi, vi, data = dat, method = "DL")
+summary(res)</code></pre>
+<p>The pooled risk ratio comes back at <strong>0.49 (95% CI 0.35-0.70)</strong> — the published direction and magnitude reproduce exactly. If the check stopped there, the verdict would be "all good". It should not stop there.</p>
+<p>Look at the heterogeneity line instead: Q = 152.2 on 12 degrees of freedom, <strong>I-squared = 92.1%</strong>, tau-squared = 0.309. The trials do not estimate one common effect; they estimate effects that vary enormously, and a single pooled number quoted without that context is misleading even though it is arithmetically correct. The original authors knew this — latitude was their explanatory variable — but secondary citations of "RR 0.49" routinely drop the caveat.</p>
+<p>One more standard check, leave-one-out:</p>
+<pre><code>leave1out(res)   # pooled RR range 0.45-0.54</code></pre>
+<p>No single trial drives the conclusion; the pooled estimate stays between 0.45 and 0.54 whichever study is removed. So the fragility is not in any one trial, and not in the arithmetic. It is in quoting a mean of widely dispersed effects as if it were the effect.</p>
+<p>My audit verdict on this one, in one line: <strong>arithmetically reproducible; interpretation requires heterogeneity work-up.</strong> That pattern — numbers right, story incomplete — is the most common finding in published meta-analyses I check, and it is exactly what a pre-submission statistical review should catch.</p>
+<hr><p><em>By R. Dong, a physician working on evidence-synthesis auditing. Free meta-analysis tools: <a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a>. Need a second pair of eyes before submission? Statistical Review from $149 · Reproduction Audit $450 / $850 / $1,400 — <a href="https://contra.com/rdongmeta">contra.com/rdongmeta</a>.</em></p>
+<p><small>This post is syndicated to <a href="https://www.r-bloggers.com/">R-bloggers</a>.</small></p>]]></content:encoded></item>
+<item><title>Reading a forest plot beyond the diamond: heterogeneity checks in R</title><link>https://007-cloud-star.github.io/metaworkbench/r-notes/forest-plot-heterogeneity-r.html</link><guid>https://007-cloud-star.github.io/metaworkbench/r-notes/forest-plot-heterogeneity-r.html</guid><pubDate>Thu, 18 Dec 2026 09:00:00 +0800</pubDate><description>Reading a forest plot beyond the diamond: heterogeneity checks in R</description><content:encoded><![CDATA[<p>A forest plot invites one lazy habit: read the diamond, quote the pooled estimate, move on. The diamond is the least informative part of the plot. Here is the order I read one in, using the same public BCG dataset (13 trials, Colditz et al. 1994) so every number below is reproducible.</p>
+<pre><code>library(metafor)
+data(dat.bcg)
+dat &lt;- escalc(measure = "RR", ai = tpos, bi = tneg,
+              ci = cpos, di = cneg, data = dat.bcg)
+res &lt;- rma(yi, vi, data = dat, method = "DL")
+forest(res)</code></pre>
+<p><strong>1. Spread before centre.</strong> Do the trial confidence intervals overlap a common value, or do they scatter? In the BCG plot they scatter widely, which the numbers confirm: Q = 152.2 (df 12), I-squared = 92.1%, tau-squared = 0.309. When I-squared is above roughly 75%, the pooled mean describes an average of genuinely different effects — report it, but never alone.</p>
+<p><strong>2. Prediction interval, not just confidence interval.</strong> The 95% CI (0.35-0.70 here) locates the mean effect. A prediction interval asks where the effect in a new, comparable study might land, and with tau-squared this large it is far wider:</p>
+<pre><code>library(metafor)
+data(dat.bcg)
+dat &lt;- escalc(measure = "RR", ai = tpos, bi = tneg,
+              ci = cpos, di = cneg, data = dat.bcg)
+res &lt;- rma(yi, vi, data = dat, method = "DL")
+forest(res)</code></pre>
+<p><strong>1. Spread before centre.</strong> Do the trial confidence intervals overlap a common value, or do they scatter? In the BCG plot they scatter widely, which the numbers confirm: Q = 152.2 (df 12), I-squared = 92.1%, tau-squared = 0.309. When I-squared is above roughly 75%, the pooled mean describes an average of genuinely different effects — report it, but never alone.</p>
+<p><strong>2. Prediction interval, not just confidence interval.</strong> The 95% CI (0.35-0.70 here) locates the mean effect. A prediction interval asks where the effect in a new, comparable study might land, and with tau-squared this large it is far wider:</p>
+<pre><code>predict(res, transf = exp)</code></pre>
+<p>If the prediction interval crosses the null while the CI does not, your conclusion sentence needs to say so.</p>
+<p><strong>3. Influence, not just significance.</strong> Leave-one-out shows whether one trial carries the result:</p>
+<pre><code>leave1out(res)   # pooled RR range 0.45-0.54</code></pre>
+<p>Here the range 0.45-0.54 is tight, so no single trial is the story. When the range is wide, name the influential trial and check its extraction first — in my audits, extraction slips hide there more often than anywhere else.</p>
+<p><strong>4. Small-study effects last.</strong> Funnel-plot asymmetry is uninterpretable until heterogeneity is accounted for; with I-squared at 92%, asymmetry mostly reflects real dispersion. Order matters: heterogeneity work-up first, publication-bias tests after.</p>
+<p>The pooled RR of 0.49 reproduces perfectly. Whether it should headline the abstract is a different question, and the forest plot already contains the answer — if you read past the diamond.</p>
+<hr><p><em>By R. Dong, a physician working on evidence-synthesis auditing. Free meta-analysis tools: <a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a>. Need a second pair of eyes before submission? Statistical Review from $149 · Reproduction Audit $450 / $850 / $1,400 — <a href="https://contra.com/rdongmeta">contra.com/rdongmeta</a>.</em></p>
+<p><small>This post is syndicated to <a href="https://www.r-bloggers.com/">R-bloggers</a>.</small></p>]]></content:encoded></item>
+</channel></rss>
