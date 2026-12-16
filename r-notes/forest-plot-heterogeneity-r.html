@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reading a forest plot beyond the diamond: heterogeneity checks in R — Meta, in Practice</title></head>
+<body><article><h1>Reading a forest plot beyond the diamond: heterogeneity checks in R</h1><p>A forest plot invites one lazy habit: read the diamond, quote the pooled estimate, move on. The diamond is the least informative part of the plot. Here is the order I read one in, using the same public BCG dataset (13 trials, Colditz et al. 1994) so every number below is reproducible.</p>
+<pre><code>library(metafor)
+data(dat.bcg)
+dat &lt;- escalc(measure = "RR", ai = tpos, bi = tneg,
+              ci = cpos, di = cneg, data = dat.bcg)
+res &lt;- rma(yi, vi, data = dat, method = "DL")
+forest(res)</code></pre>
+<p><strong>1. Spread before centre.</strong> Do the trial confidence intervals overlap a common value, or do they scatter? In the BCG plot they scatter widely, which the numbers confirm: Q = 152.2 (df 12), I-squared = 92.1%, tau-squared = 0.309. When I-squared is above roughly 75%, the pooled mean describes an average of genuinely different effects — report it, but never alone.</p>
+<p><strong>2. Prediction interval, not just confidence interval.</strong> The 95% CI (0.35-0.70 here) locates the mean effect. A prediction interval asks where the effect in a new, comparable study might land, and with tau-squared this large it is far wider:</p>
+<pre><code>predict(res, transf = exp)</code></pre>
+<p>If the prediction interval crosses the null while the CI does not, your conclusion sentence needs to say so.</p>
+<p><strong>3. Influence, not just significance.</strong> Leave-one-out shows whether one trial carries the result:</p>
+<pre><code>leave1out(res)   # pooled RR range 0.45-0.54</code></pre>
+<p>Here the range 0.45-0.54 is tight, so no single trial is the story. When the range is wide, name the influential trial and check its extraction first — in my audits, extraction slips hide there more often than anywhere else.</p>
+<p><strong>4. Small-study effects last.</strong> Funnel-plot asymmetry is uninterpretable until heterogeneity is accounted for; with I-squared at 92%, asymmetry mostly reflects real dispersion. Order matters: heterogeneity work-up first, publication-bias tests after.</p>
+<p>The pooled RR of 0.49 reproduces perfectly. Whether it should headline the abstract is a different question, and the forest plot already contains the answer — if you read past the diamond.</p>
+<hr><p><em>By R. Dong, a physician working on evidence-synthesis auditing. Free meta-analysis tools: <a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a>. Need a second pair of eyes before submission? Statistical Review from $149 · Reproduction Audit $450 / $850 / $1,400 — <a href="https://contra.com/rdongmeta">contra.com/rdongmeta</a>.</em></p>
+<p><small>This post is syndicated to <a href="https://www.r-bloggers.com/">R-bloggers</a>.</small></p></article>
+<footer><p><a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a> · <a href="https://www.r-bloggers.com/">R-bloggers</a></p></footer></body></html>
