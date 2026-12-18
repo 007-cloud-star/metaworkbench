@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/metaworkbench/favicon.svg">
+<title>Sample Reproduction Audit — BCG Vaccine Meta-Analysis (Colditz 1994) | Meta Workbench</title>
+<meta name="description" content="A public-data sample reproduction audit: independent recomputation of the Colditz 1994 BCG vaccine meta-analysis. Pooled RR 0.49, I² 92.1% — numbers right, story incomplete.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/reproduction-audit-sample.html">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; color: #1a1a1a; line-height: 1.55; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.2em; }
+  h2 { font-size: 1.15rem; margin-top: 1.6em; border-bottom: 2px solid #e5e7eb; padding-bottom: 4px; }
+  .sub { color: #555; margin-top: 0; }
+  .cta { background: #f0f7ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 14px 16px; margin-top: 2em; }
+  .cta a { font-weight: 600; }
+  footer { margin-top: 3em; font-size: 0.85rem; color: #666; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+  a { color: #2563eb; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e5e7eb; font-size: 0.95rem; }
+  .topnav a { color: #2563eb; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main">
+  <a href="https://007-cloud-star.github.io/metaworkbench/">Tools</a>
+  <a href="https://007-cloud-star.github.io/metaworkbench/template-pack.html">Template Pack</a>
+  <a href="https://007-cloud-star.github.io/metaworkbench/meta-analysis-submission-checklist.html">Checklist</a>
+  <a href="https://007-cloud-star.github.io/metaworkbench/verification-service.html">Verification</a>
+  <a href="https://metainpractice.substack.com/">Newsletter</a>
+</nav>
+
+<h1>Sample Reproduction Audit — BCG Vaccine Meta-Analysis (Colditz et al., 1994)</h1>
+<p class="sub"><em>Public-data sample. No unpublished data. Prepared by R. Dong, a physician — evidence-synthesis audit.</em></p>
+
+<h2>What was checked</h2>
+<p>13 randomised trials of BCG vaccine vs control for tuberculosis (2×2 counts as published in the metafor <code>dat.bcg</code> dataset, traceable to Colditz GA et al. JAMA 1994;271:698–702). Independent recomputation from raw counts: log risk ratio per trial, DerSimonian–Laird random-effects pooling, heterogeneity (Q, I², τ²), leave-one-out sensitivity.</p>
+
+<h2>What was found</h2>
+<ul>
+  <li>Pooled RR = <strong>0.49 (95% CI 0.35–0.70)</strong> — matches the published direction and magnitude.</li>
+  <li>Heterogeneity is extreme: Q = 152.2 (df 12), <strong>I² = 92.1%</strong>, τ² = 0.309. A single pooled number without subgroup/meta-regression context (latitude, in the original) is misleading — the audit flags this as the main interpretive risk, not arithmetic error.</li>
+  <li>Leave-one-out pooled RR range <strong>0.45–0.54</strong>: no single trial drives the conclusion.</li>
+  <li>Verdict: <strong>arithmetically reproducible; interpretation requires heterogeneity work-up.</strong> This is the most common pattern in published meta-analyses — numbers right, story incomplete.</li>
+</ul>
+
+<h2>What an audit of your meta-analysis includes</h2>
+<ol>
+  <li>Recompute every pooled estimate from your extraction sheet (effect sizes, CIs, p-values).</li>
+  <li>Heterogeneity audit: I²/τ², prediction interval, subgroup &amp; sensitivity completeness.</li>
+  <li>Risk-of-bias and GRADE consistency check against your conclusions.</li>
+  <li>A short report: what reproduces, what doesn't, what to fix before submission — with corrected numbers ready to paste.</li>
+</ol>
+
+<div class="cta">
+  <p><strong>Pricing:</strong> Statistical Review from $149 · Reproduction Audit $450 / $850 / $1,400 by scope.<br>
+  Book via Contra: <a href="https://contra.com/rdongmeta">contra.com/rdongmeta</a> · Free tools: <a href="https://007-cloud-star.github.io/metaworkbench/">Meta Workbench</a></p>
+</div>
+
+<footer>
+  <p>By R. Dong, a physician. This sample uses only public data (Colditz 1994, 13 BCG trials); no unpublished data.</p>
+</footer>
+
+</body>
+</html>
