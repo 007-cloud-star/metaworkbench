@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Build a GRADE Summary of Findings Table — Absolute Effects Worked Out Step by Step</title>
+<meta name="description" content="How to build a GRADE summary of findings (SoF) table: what goes in each column, the five downgrading domains with footnote examples, and how to calculate absolute effects per 1,000 from a relative effect and a baseline risk — worked examples for RR, OR and mean difference.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/guides/grade-summary-of-findings-table.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta name="theme-color" content="#0b5394">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="How to Build a GRADE Summary of Findings Table">
+<meta property="og:description" content="Each column explained, the five downgrading domains with footnote examples, and absolute effects per 1,000 worked out step by step for RR, OR and mean difference.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/guides/grade-summary-of-findings-table.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; line-height: 1.25; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: #0b5394; }
+  p, li { line-height: 1.65; color: #262626; font-size: 15.5px; }
+  p.lead { color: #444; font-size: 16.5px; line-height: 1.55; }
+  .quick { background: #eef4fb; border: 1px solid #b9d2ea; border-left: 5px solid #0b5394; border-radius: 8px; padding: 12px 16px; margin: 18px 0; }
+  .quick p { margin: 4px 0; }
+  .formula { background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 16px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-x: auto; white-space: nowrap; }
+  table.example { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  table.example th, table.example td { border: 1px solid #ccc; padding: 5px 10px; text-align: left; }
+  table.example th { background: #f0f4f8; }
+  .cta { background: #fff; border: 1px solid #0b5394; border-radius: 10px; padding: 16px 18px; margin: 28px 0 8px; }
+  .cta a.btn { display: inline-block; background: #0b5394; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; margin-top: 6px; }
+  .note { font-size: 13px; color: #666; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="../verification-service.html">Verification</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
+
+  <h1>How to Build a GRADE Summary of Findings Table</h1>
+  <p class="lead">A summary of findings (SoF) table compresses your review's main comparison into one page: for each important outcome, the relative effect, the absolute effect per 1,000 people, and how certain the evidence is. The part authors get wrong most often is the absolute-effect arithmetic. This page walks through the whole table — and does that arithmetic slowly, with the same example data as the SoF tool on this site.</p>
+
+  <div class="quick">
+    <p><strong>Quick answer.</strong> One SoF table per comparison, at most about seven outcomes. Absolute effect for a binary outcome = <strong>assumed control risk × relative effect</strong>, applied to the point estimate and to both ends of its confidence interval. Certainty starts at <strong>high</strong> for randomised trials and <strong>low</strong> for observational studies, then moves down (rarely up) across five domains: risk of bias, inconsistency, indirectness, imprecision, publication bias. Every downgrade gets a footnote saying exactly why.</p>
+  </div>
+
+  <h2>What each column is for</h2>
+  <ul>
+    <li><strong>Outcome</strong> (with time frame): patient-important outcomes first, surrogates last and labelled as such.</li>
+    <li><strong>Participants and studies</strong>: the totals behind that outcome's meta-analysis — they differ per outcome, which is normal.</li>
+    <li><strong>Relative effect</strong>: the pooled RR, OR or HR with its 95% CI, from your analysis.</li>
+    <li><strong>Anticipated absolute effects</strong>: the risk with the control (your assumed baseline risk), the risk with the intervention (derived), and the difference — each per 1,000.</li>
+    <li><strong>Certainty</strong>: ⊕⊕⊕⊕ high, ⊕⊕⊕◯ moderate, ⊕⊕◯◯ low, ⊕◯◯◯ very low, plus lettered footnotes.</li>
+    <li><strong>What happens</strong> (plain-language column): one sentence a non-statistician can act on, e.g. "Treatment probably reduces deaths."</li>
+  </ul>
+
+  <h2>Step 1: choose the baseline risk — and be able to defend it</h2>
+  <p>The assumed control risk should represent the population your readers treat. Common defensible sources, in rough order of preference: the pooled event rate in the control arms of the included studies; a large representative cohort or registry for the target population; or the median control-group risk across studies. State the source in a footnote. If risk varies a lot across settings, present two baseline risks (low and high) rather than one misleading average.</p>
+
+  <h2>Step 2: convert relative to absolute — worked examples</h2>
+  <h3>Risk ratio (the straightforward case)</h3>
+  <p>Teaching example (the first row of the SoF tool's built-in demo): all-cause death at 12 months, pooled <strong>RR 0.75 (95% CI 0.60 to 0.90)</strong>, from 6 trials, 2,450 participants. Assumed control risk: <strong>100 per 1,000</strong>.</p>
+  <p class="formula">risk with intervention = 100 × 0.75 = 75 per 1,000&nbsp;&nbsp;·&nbsp;&nbsp;CI: 100 × 0.60 = 60 to 100 × 0.90 = 90</p>
+  <p>Difference: 75 − 100 = <strong>25 fewer per 1,000</strong>, and the CI converts the same way: from 100 − 60 = <strong>40 fewer</strong> to 100 − 90 = <strong>10 fewer</strong>. So the table cell reads: <em>25 fewer per 1,000 (from 40 fewer to 10 fewer)</em>. Apply the relative effect to the CI limits directly — never convert the CI of the difference, because there isn't one until you do this.</p>
+  <h3>Odds ratio (needs one extra step)</h3>
+  <p>You cannot multiply a risk by an OR. Convert via odds (second demo row: symptomatic intracranial haemorrhage, OR 0.50 (0.35 to 0.72), control risk 200 per 1,000, i.e. p<sub>0</sub> = 0.20):</p>
+  <p class="formula">risk with intervention = (OR × p<sub>0</sub>) ÷ (1 − p<sub>0</sub> + OR × p<sub>0</sub>) = (0.50 × 0.20) ÷ (0.80 + 0.10) = 0.111 → 111 per 1,000</p>
+  <p>Repeating for the CI limits (0.35 → 80 per 1,000; 0.72 → 153 per 1,000) gives <strong>89 fewer per 1,000 (from 120 fewer to 47 fewer)</strong>. Note how much the answer would be distorted by treating the OR as an RR here: 0.50 × 200 = 100 per 1,000 instead of 111 — the higher the baseline risk, the bigger that error.</p>
+  <h3>Continuous outcomes</h3>
+  <p>For a mean difference, the absolute effect <em>is</em> the pooled MD with its CI (demo row: NIHSS at 90 days, MD −2.98 points, 95% CI −3.55 to −2.41). There is no baseline-risk multiplication; instead, anchor interpretation against the scale's minimal important difference if one is established, and say so in a footnote. For standardised mean differences, consider re-expressing in a familiar unit or as a probability of benefit — an SMD of −0.4 communicates little on its own.</p>
+
+  <h2>Step 3: rate the certainty, domain by domain</h2>
+  <p>Start at high (RCTs) or low (observational). Then examine the five downgrading domains and move down one level for a serious concern, two for a very serious one. Each decision gets a footnote in plain words — "downgraded for imprecision" alone is not a footnote; the footnote must carry the fact:</p>
+  <table class="example">
+    <tr><th>Domain</th><th>What you are judging</th><th>Example footnote wording</th></tr>
+    <tr><td>Risk of bias</td><td>Do the contributing studies' limitations plausibly distort this outcome?</td><td>"a. Most weight from trials at high risk of bias from unconcealed allocation."</td></tr>
+    <tr><td>Inconsistency</td><td>Do effects point the same way? I², overlap of CIs, prediction interval.</td><td>"b. Substantial heterogeneity (I² = 78%) not explained by subgroup analyses."</td></tr>
+    <tr><td>Indirectness</td><td>Different population, intervention, comparator — or a surrogate outcome.</td><td>"c. Outcome is a surrogate (biomarker) rather than a patient-important endpoint."</td></tr>
+    <tr><td>Imprecision</td><td>Does the CI cross a decision threshold? Was the optimal information size met?</td><td>"d. 95% CI includes both appreciable benefit and harm; total events below the optimal information size."</td></tr>
+    <tr><td>Publication bias</td><td>Missing-results risk for this outcome (funnel asymmetry, registry gaps).</td><td>"e. Funnel plot asymmetry with several completed but unpublished trials identified in registries."</td></tr>
+  </table>
+  <p>Observational evidence can occasionally be rated <em>up</em> (large effect, dose–response, or plausible confounding that would only shrink the effect) — but in a treatment-effects SoF table this is rare, and each upgrade needs the same explicit justification. In the demo table, death is rated <strong>moderate</strong> (⊕⊕⊕◯), downgraded once for risk of bias; the haemorrhage outcome stays <strong>high</strong>; recurrent stroke is <strong>low</strong> (risk of bias + imprecision); the NIHSS outcome is <strong>very low</strong> (inconsistency, imprecision, publication bias).</p>
+
+  <h2>When do you actually need GRADEpro?</h2>
+  <p>Honestly: for a guideline panel producing many tables with formal evidence profiles and decision frameworks, GRADEpro GDT is the standard environment and worth its learning curve. For a single review with one or two comparisons, the bottleneck is almost never the software — it is choosing defensible baseline risks and writing honest footnotes. Get those right in any tool; move to GRADEpro when the project's scale demands it.</p>
+
+  <h2>Common mistakes</h2>
+  <ol>
+    <li><strong>Multiplying a baseline risk by an odds ratio</strong> as if it were a risk ratio (see the worked example — the error grows with baseline risk).</li>
+    <li><strong>A baseline risk with no stated source.</strong> Reviewers ask "where did 100 per 1,000 come from?" — have the footnote ready.</li>
+    <li><strong>Footnotes that name the domain but not the fact</strong> ("downgraded for risk of bias" with no indication of what the bias was).</li>
+    <li><strong>Double-counting one problem in two domains</strong> — e.g. penalising the same wide CI under both imprecision and inconsistency.</li>
+    <li><strong>More than ~7 outcomes</strong>, or surrogate outcomes presented without being labelled as surrogates.</li>
+    <li><strong>Certainty language drifting in the abstract</strong> — "reduces mortality" for moderate certainty should be "probably reduces mortality"; keep the wording consistent with the table.</li>
+  </ol>
+
+  <div class="cta">
+    <h3 style="margin-top:0;">Do it now</h3>
+    <p>The GRADE SoF tool on this site takes your pooled relative effects and an assumed baseline risk and produces the table — anticipated absolute effects per 1,000, certainty symbols, automatically lettered downgrade footnotes and the plain-language column — as a self-contained HTML table for your manuscript. The demo data above is preloaded, so you can check the arithmetic on this page against it. Your data stays in your browser.</p>
+    <a class="btn" href="../grade-sof-table.html">Open the GRADE summary of findings tool</a>
+    <p class="note" style="margin-top:12px;">Pair it with the <a href="../meta-analysis-submission-checklist.html">submission checklist</a> before you send the review out, and see the <a href="../template-pack.html">template pack</a> for the full set of reporting documents. Judging inconsistency for a downgrade? See <a href="./i2-heterogeneity-explained.html">I² and heterogeneity, explained</a>.</p>
+  </div>
+
+  <h2>References</h2>
+  <ol>
+    <li>Guyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. <em>BMJ</em>. 2008;336:924–926.</li>
+    <li>Schünemann H, Brożek J, Guyatt G, Oxman A (eds). <em>GRADE Handbook</em>. GRADE Working Group, 2013 (updated online).</li>
+    <li>Schünemann HJ, Higgins JPT, Vist GE, et al. Chapter 14: Completing 'Summary of findings' tables and grading the certainty of the evidence. In: <em>Cochrane Handbook for Systematic Reviews of Interventions</em> (current version).</li>
+    <li>Guyatt GH, Oxman AD, Schünemann HJ, Tugwell P, Knottnerus A. GRADE guidelines: a new series of articles in the Journal of Clinical Epidemiology. <em>J Clin Epidemiol</em>. 2011;64:380–382.</li>
+  </ol>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="../index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+<!--
+REVIEWER NOTES for LEI — please check these method statements before this page goes live:
+1. The OR-to-risk conversion formula and the claim "the higher the baseline risk, the bigger the error" when treating an OR as an RR — arithmetic verified on the tool's demo rows (OR 0.50, baseline 200/1,000 → 111/1,000; CI 80–153), but confirm the presentation matches how you teach it.
+2. Baseline-risk source ordering ("pooled control-arm rate > representative cohort > median control risk") is presented as "rough order of preference" — GRADE guidance lists acceptable sources without a strict hierarchy; check you are comfortable with this framing.
+3. The demo rows' certainty ratings and downgrade reasons are taken from the tool's built-in demo data (death moderate for risk of bias; stroke low for RoB + imprecision; NIHSS very low for inconsistency + imprecision + publication bias) — confirm these demo judgements are ones you would defend as teaching examples.
+-->
+</body>
+</html>

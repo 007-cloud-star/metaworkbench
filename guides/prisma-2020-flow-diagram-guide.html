@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Fill In the PRISMA 2020 Flow Diagram, Box by Box — With a Worked Example That Adds Up</title>
+<meta name="description" content="How to fill in the PRISMA 2020 flow diagram box by box: records vs reports vs studies, where every number comes from, eight arithmetic self-checks, and a complete worked example (1,418 records to 23 included studies) in which every box balances.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/guides/prisma-2020-flow-diagram-guide.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta name="theme-color" content="#0b5394">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="How to Fill In the PRISMA 2020 Flow Diagram, Box by Box">
+<meta property="og:description" content="Records vs reports vs studies, where every number comes from, eight arithmetic self-checks, and a worked example in which every box balances.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/guides/prisma-2020-flow-diagram-guide.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; line-height: 1.25; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: #0b5394; }
+  p, li { line-height: 1.65; color: #262626; font-size: 15.5px; }
+  p.lead { color: #444; font-size: 16.5px; line-height: 1.55; }
+  .quick { background: #eef4fb; border: 1px solid #b9d2ea; border-left: 5px solid #0b5394; border-radius: 8px; padding: 12px 16px; margin: 18px 0; }
+  .quick p { margin: 4px 0; }
+  table.example { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  table.example th, table.example td { border: 1px solid #ccc; padding: 5px 10px; text-align: right; }
+  table.example th { background: #f0f4f8; }
+  table.example td:first-child, table.example th:first-child { text-align: left; }
+  .cta { background: #fff; border: 1px solid #0b5394; border-radius: 10px; padding: 16px 18px; margin: 28px 0 8px; }
+  .cta a.btn { display: inline-block; background: #0b5394; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; margin-top: 6px; }
+  .note { font-size: 13px; color: #666; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="../verification-service.html">Verification</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
+
+  <h1>How to Fill In the PRISMA 2020 Flow Diagram, Box by Box</h1>
+  <p class="lead">The PRISMA flow diagram is the most-checked figure in any systematic review — and the one most often sent back because the numbers do not add up. This guide goes box by box: which of the official templates to use, what <em>records</em>, <em>reports</em> and <em>studies</em> actually mean, where each number comes from, and a complete worked example in which every box balances.</p>
+
+  <div class="quick">
+    <p><strong>Quick answer.</strong> Work down the diagram in order and treat it as bookkeeping: every record that enters a stage either leaves it or is counted as removed, with the reason named. The three identities that must always hold are: <em>identified − removed before screening = screened</em>; <em>screened − excluded = reports sought</em>; and <em>reports assessed − reports excluded (all reasons summed) = reports of included studies</em>. If any of these fails, a number somewhere is wrong — find it before a reviewer does.</p>
+  </div>
+
+  <h2>Step 0: pick the right template</h2>
+  <p>PRISMA 2020 publishes several versions of the diagram. The two that matter for most reviews are the <strong>databases and registers</strong> version (your searches came from bibliographic databases and trial registries) and the version that also includes an <strong>"other methods"</strong> arm (citation searching, websites, experts). There are also versions for updated reviews and for reviews that only used databases. Download the template from the official PRISMA site and use it unmodified — journals compare your figure against it. The worked example below uses the databases and registers version.</p>
+
+  <h2>Records, reports, studies: the distinction the whole diagram hangs on</h2>
+  <ul>
+    <li>A <strong>record</strong> is a database entry — a title and abstract as indexed. One published paper can generate several records (one per database).</li>
+    <li>A <strong>report</strong> is a document: the journal article, preprint, thesis or registry entry you actually read at full-text stage. One study can have several reports (a protocol paper, a 6-month results paper, a 2-year follow-up paper).</li>
+    <li>A <strong>study</strong> is the investigation itself — the unit your meta-analysis counts.</li>
+  </ul>
+  <p>The top half of the diagram counts <em>records</em>; the middle counts <em>reports</em>; the bottom box counts <em>studies</em> (and, alongside, the reports of those studies). Most "numbers don't add up" errors are really unit errors: records silently becoming studies halfway down.</p>
+
+  <h2>Box by box: where each number comes from</h2>
+  <h3>Identification</h3>
+  <p><strong>Records identified from databases</strong> — the hit count of each database search, exactly as exported, per database. Take it from your search log on the day the search ran, not from memory. <strong>Records identified from registers</strong> — trial registry and other register hits, counted separately. <strong>Records removed before screening</strong> has three sub-boxes: duplicate records removed (your reference manager's or screening tool's deduplication count), records marked as ineligible by automation tools (only if you actually used one — otherwise enter 0 or delete the row per the template's instructions), and records removed for other reasons (e.g. clearly out-of-scope items removed before screening begins — use sparingly and be able to explain).</p>
+  <h3>Screening</h3>
+  <p><strong>Records screened</strong> — what your two reviewers actually looked at at title/abstract stage; it is an output of the arithmetic above, not a number you type independently. <strong>Records excluded</strong> — those rejected at title/abstract. <strong>Reports sought for retrieval</strong> — again arithmetic: screened minus excluded. <strong>Reports not retrieved</strong> — full texts you could not obtain despite library requests and author contact; this box exists precisely so that number is visible. <strong>Reports assessed for eligibility</strong> — full texts actually read. <strong>Reports excluded, with reasons</strong> — every exclusion at this stage gets a reason category, and the categories must sum to the total excluded. Reasons should mirror your eligibility criteria (wrong population, wrong intervention, wrong study design…), not "not relevant".</p>
+  <h3>Included</h3>
+  <p><strong>Studies included in review</strong> and <strong>reports of included studies</strong>. If a study has two reports, it contributes 1 to the first count and 2 to the second — this is the one place where the two final numbers legitimately differ.</p>
+
+  <h2>Eight arithmetic self-checks</h2>
+  <ol>
+    <li>Database records + register records = total records identified.</li>
+    <li>Total identified − duplicates − automation-ineligible − other removals = records screened.</li>
+    <li>Records screened − records excluded = reports sought for retrieval.</li>
+    <li>Reports sought − reports not retrieved = reports assessed for eligibility.</li>
+    <li>The exclusion-reason categories sum exactly to total reports excluded.</li>
+    <li>Reports assessed − reports excluded = reports of included studies.</li>
+    <li>Studies included ≤ reports of included studies.</li>
+    <li>The numbers in your abstract, Results text and diagram all agree with each other.</li>
+  </ol>
+
+  <h2>Worked example (teaching data — every box balances)</h2>
+  <p>A fictional review of a drug intervention searched four databases and one register:</p>
+  <table class="example">
+    <tr><th>Stage / box</th><th>n</th><th>Check</th></tr>
+    <tr><td>Records identified — MEDLINE (PubMed)</td><td>512</td><td></td></tr>
+    <tr><td>Records identified — Embase</td><td>438</td><td></td></tr>
+    <tr><td>Records identified — CENTRAL</td><td>296</td><td></td></tr>
+    <tr><td>Records identified — Web of Science</td><td>146</td><td>512 + 438 + 296 + 146 = 1,392</td></tr>
+    <tr><td>Records identified — ClinicalTrials.gov</td><td>26</td><td>Total identified = 1,392 + 26 = <strong>1,418</strong></td></tr>
+    <tr><td>Duplicate records removed</td><td>371</td><td></td></tr>
+    <tr><td>Records removed for other reasons</td><td>15</td><td>1,418 − 371 − 15 = <strong>1,032 screened</strong></td></tr>
+    <tr><td>Records excluded (title/abstract)</td><td>941</td><td>1,032 − 941 = <strong>91 reports sought</strong></td></tr>
+    <tr><td>Reports not retrieved</td><td>4</td><td>91 − 4 = <strong>87 assessed</strong></td></tr>
+    <tr><td>Excluded: wrong population</td><td>21</td><td></td></tr>
+    <tr><td>Excluded: wrong intervention</td><td>15</td><td></td></tr>
+    <tr><td>Excluded: wrong study design</td><td>13</td><td></td></tr>
+    <tr><td>Excluded: abstract only, no full report</td><td>9</td><td></td></tr>
+    <tr><td>Excluded: wrong comparator</td><td>6</td><td>Reasons sum: 21 + 15 + 13 + 9 + 6 = 64</td></tr>
+    <tr><td><strong>Studies included</strong></td><td><strong>23</strong></td><td>87 − 64 = 23 ✓ (23 reports of included studies)</td></tr>
+  </table>
+  <p>Notice that nothing in the right-hand column is decorative: each line is one of the eight self-checks, and the diagram is only finished when all of them pass. If your screening tool exports stage counts, reconcile them against this table before drawing anything — redrawing a wrong diagram neatly is still a wrong diagram.</p>
+
+  <h2>The four errors reviewers flag most</h2>
+  <ol>
+    <li><strong>Exclusion reasons that do not sum to the excluded total.</strong> The single most common defect; check #5 catches it.</li>
+    <li><strong>"Records" and "studies" used interchangeably</strong> — e.g. the abstract says "1,418 studies were screened".</li>
+    <li><strong>Reports not retrieved silently dropped</strong> — the sought count minus the assessed count must equal the not-retrieved box, not vanish.</li>
+    <li><strong>Diagram numbers disagreeing with the text.</strong> The abstract, the Results paragraph and the figure are three separate transcriptions of the same numbers; update all three from one source table.</li>
+  </ol>
+
+  <div class="cta">
+    <h3 style="margin-top:0;">Do it now</h3>
+    <p>The PRISMA diagram tool on this site takes your stage counts and draws the 2020 diagram — and it <strong>cross-checks the arithmetic for you</strong>, flagging any box that does not balance before you download the PNG. Your data stays in your browser.</p>
+    <a class="btn" href="../prisma-flow-diagram-generator/index.html">Open the PRISMA flow diagram tool</a>
+    <p class="note" style="margin-top:12px;">Before submission, run the <a href="../meta-analysis-submission-checklist.html">submission checklist</a> — figure–text consistency is one of its items — and see the <a href="../template-pack.html">template pack</a> for the surrounding reporting documents. Official templates: <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">prisma-statement.org</a>.</p>
+  </div>
+
+  <h2>References</h2>
+  <ol>
+    <li>Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <em>BMJ</em>. 2021;372:n71.</li>
+    <li>Page MJ, Moher D, Bossuyt PM, et al. PRISMA 2020 explanation and elaboration: updated guidance and exemplars for reporting systematic reviews. <em>BMJ</em>. 2021;372:n160.</li>
+    <li>PRISMA 2020 flow diagram templates. prisma-statement.org.</li>
+  </ol>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="../index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+<!--
+REVIEWER NOTES for LEI — please check these method statements before this page goes live:
+1. The handling of the "records marked as ineligible by automation tools" box: the page says enter 0 or delete the row "per the template's instructions" — confirm you are comfortable with that phrasing, as template guidance on unused boxes varies by version.
+2. "Abstract only, no full report" is listed as a full-text exclusion reason in the worked example; some reviewers prefer such items under "reports not retrieved" or as a separate ineligible-report category — the example's arithmetic is closed either way, but check the categorisation matches how you would defend it.
+3. The claim that the diagram tool "cross-checks the arithmetic" is based on the tool's advertised behaviour (automatic checks that counts add up) — verify against the live tool once before publication.
+-->
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Make a Forest Plot, Step by Step — With a Fully Reproducible Worked Example</title>
+<meta name="description" content="How to make a forest plot step by step: choose the effect measure and null line, recover standard errors from confidence intervals, pick fixed-effect or random-effects, and read the diamond — with a complete six-study worked example you can reproduce exactly in the free online tool.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/guides/how-to-make-a-forest-plot.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta name="theme-color" content="#0b5394">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="How to Make a Forest Plot, Step by Step">
+<meta property="og:description" content="Effect measure, null line, SEs from CIs, fixed vs random effects, and how to read the diamond — with a fully reproducible worked example.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/guides/how-to-make-a-forest-plot.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; line-height: 1.25; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: #0b5394; }
+  p, li { line-height: 1.65; color: #262626; font-size: 15.5px; }
+  p.lead { color: #444; font-size: 16.5px; line-height: 1.55; }
+  .quick { background: #eef4fb; border: 1px solid #b9d2ea; border-left: 5px solid #0b5394; border-radius: 8px; padding: 12px 16px; margin: 18px 0; }
+  .quick p { margin: 4px 0; }
+  .formula { background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 16px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-x: auto; white-space: nowrap; }
+  table.example { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  table.example th, table.example td { border: 1px solid #ccc; padding: 5px 10px; text-align: right; }
+  table.example th { background: #f0f4f8; }
+  table.example td:first-child, table.example th:first-child { text-align: left; }
+  .cta { background: #fff; border: 1px solid #0b5394; border-radius: 10px; padding: 16px 18px; margin: 28px 0 8px; }
+  .cta a.btn { display: inline-block; background: #0b5394; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; margin-top: 6px; }
+  .report { background: #f7fafd; border: 1px dashed #9dbfdd; border-radius: 8px; padding: 10px 16px; font-style: italic; }
+  .note { font-size: 13px; color: #666; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="../verification-service.html">Verification</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
+
+  <h1>How to Make a Forest Plot, Step by Step</h1>
+  <p class="lead">A forest plot is one table and five decisions: the effect measure, the scale, the pooling model, the weights, and the figure legend. This page makes each decision explicitly and then builds a complete plot from a six-study example — the same data preloaded in the tool on this site, so you can reproduce every number and every weight yourself.</p>
+
+  <div class="quick">
+    <p><strong>Quick answer.</strong> For each study you need an effect estimate and its 95% CI (or a standard error). Ratio measures (OR, RR, HR) are pooled on the <strong>log scale</strong> with the line of no effect at 1; differences (MD, SMD) are pooled on the raw scale with the null at 0. Each study is weighted by the inverse of its variance, w = 1/SE². If you only have the CI, recover the SE first: SE = (upper − lower) ÷ (2 × 1.96) on the analysis scale — for ratios, take logs of the limits before subtracting.</p>
+  </div>
+
+  <h2>Anatomy: what you are looking at</h2>
+  <p>Each study is one row: a square centred on its effect estimate, sized in proportion to its weight, with a horizontal line through it spanning the 95% CI. The vertical line is the <strong>line of no effect</strong> (1 for ratios, 0 for differences). At the bottom, the <strong>diamond</strong> is the pooled result: its centre is the pooled estimate and its left and right points are the pooled 95% CI. If the diamond crosses the line of no effect, the pooled result is not statistically significant at the 5% level — and if it touches the line exactly, expect an argument in review.</p>
+
+  <h2>Step 1: choose the effect measure and the scale</h2>
+  <p>Use the measure your protocol pre-specified and your studies report. The mechanical point that trips people up: odds ratios, risk ratios and hazard ratios are pooled as <em>logarithms</em>, because the log scale is symmetric (an OR of 0.5 and an OR of 2.0 are equal distances from 1) and approximately normal. Mean differences and standardised mean differences are pooled as they are. Mixing scales — entering raw ORs into a tool that expects log ORs — is the single most common data-entry error in this whole workflow; check what your software expects before pasting anything.</p>
+
+  <h2>Step 2: get every study onto the analysis scale, with an SE</h2>
+  <p>For each study you need the effect on the analysis scale and its standard error. From a reported 95% CI:</p>
+  <p class="formula">ratio measures: SE = (ln upper − ln lower) ÷ 3.92&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;differences: SE = (upper − lower) ÷ 3.92</p>
+  <p>(3.92 = 2 × 1.96. If a study reports a 90% or 99% CI, or a p-value instead, the conversion differs — use the formulas in Chapter 6 of the Cochrane Handbook rather than improvising.) If a study reports raw counts (events/total per arm) or means with SDs, compute the effect and SE from those directly; do not reverse-engineer them from a rounded CI if the raw data are available.</p>
+
+  <h2>Step 3: choose fixed-effect or random-effects — before you look</h2>
+  <p>A <strong>fixed-effect</strong> model assumes one true effect and that all scatter is sampling error; weights are 1/SE². A <strong>random-effects</strong> model allows the true effect to vary between studies; weights become 1/(SE² + τ²), which evens the weights out — small studies count for more, relative to fixed-effect. The choice is a design decision about what you believe and what question you are answering, pre-specified in the protocol. It is not a response to the I² you happen to get. Most clinical topics with varied populations and protocols are analysed random-effects (DerSimonian–Laird is the classic estimator; REML and Hartung–Knapp adjustments are common alternatives worth knowing). The companion guide, <a href="./i2-heterogeneity-explained.html">I² and heterogeneity, explained</a>, covers how to quantify and report the variation itself.</p>
+
+  <h2>Step 4: the worked example (teaching data)</h2>
+  <p>Six fictional trials, binary outcome, odds ratios. Every figure below is reproducible in the forest plot tool, where this dataset is the built-in demo:</p>
+  <table class="example">
+    <tr><th>Study</th><th>OR (95% CI)</th><th>log OR</th><th>SE</th><th>Weight, fixed</th><th>Weight, random (DL)</th></tr>
+    <tr><td>Alvarez 2019</td><td>0.55 (0.38–0.80)</td><td>−0.598</td><td>0.190</td><td>10.7%</td><td>13.4%</td></tr>
+    <tr><td>Chen 2020</td><td>0.92 (0.68–1.24)</td><td>−0.083</td><td>0.153</td><td>16.4%</td><td>17.2%</td></tr>
+    <tr><td>Okafor 2021</td><td>0.64 (0.41–0.99)</td><td>−0.446</td><td>0.225</td><td>7.6%</td><td>10.7%</td></tr>
+    <tr><td>Novak 2018</td><td>1.08 (0.79–1.48)</td><td>0.077</td><td>0.160</td><td>15.0%</td><td>16.4%</td></tr>
+    <tr><td>Singh 2022</td><td>0.78 (0.60–1.01)</td><td>−0.248</td><td>0.133</td><td>21.8%</td><td>19.9%</td></tr>
+    <tr><td>Meyer 2023</td><td>0.83 (0.66–1.04)</td><td>−0.186</td><td>0.116</td><td>28.6%</td><td>22.3%</td></tr>
+    <tr><td><strong>Pooled, fixed-effect</strong></td><td><strong>0.81 (0.72–0.92)</strong></td><td>−0.207</td><td>0.062</td><td colspan="2">z = −3.34, p &lt; 0.001</td></tr>
+    <tr><td><strong>Pooled, random-effects (DL)</strong></td><td><strong>0.80 (0.68–0.95)</strong></td><td>−0.221</td><td>0.087</td><td colspan="2">z = −2.53, p = 0.011</td></tr>
+  </table>
+  <p>Three things to notice. First, the two models agree closely here because heterogeneity is moderate (Q = 9.29, df = 5; I² = 46%; τ² = 0.021) — when they disagree sharply, that gap is itself a finding to discuss, not a problem to hide. Second, watch the weights flatten under random-effects: Okafor, the smallest study, rises from 7.6% to 10.7%, and Meyer falls from 28.6% to 22.3%. Third, the pooled SE under random-effects (0.087) is larger than under fixed-effect (0.062) — the wider diamond is the price of admitting the effects vary, and it is usually the honest price.</p>
+
+  <h2>Step 5: export and write the figure legend</h2>
+  <p>Export at the size and format your journal asks for (a PNG is accepted for initial submission almost everywhere; some production offices later request vector files). Keep the study table that generated the figure — regenerating an identical plot after a revision request should take minutes, not archaeology. The legend must name the effect measure, the model, the heterogeneity statistics and what the squares and diamond mean:</p>
+  <p class="report">"Figure 2. Forest plot of the effect of treatment on the primary outcome (odds ratio, random-effects DerSimonian–Laird model). Squares are study-specific estimates, sized by inverse-variance weight; horizontal lines are 95% CIs. The diamond is the pooled estimate with its 95% CI. Heterogeneity: I² = 46%, τ² = 0.021."</p>
+
+  <h2>An honest word on the alternatives</h2>
+  <p><strong>R (meta, metafor)</strong> is the most capable and the most citable route, and the right choice for a large review with subgroups and meta-regression — if you or a co-author can code. <strong>RevMan</strong> is free for Cochrane authors and produces the house style, but is limited in estimators and plot customisation. <strong>Stata</strong> is excellent if your institution already licenses it. <strong>Excel</strong> can draw a passable forest plot with error-bar workarounds, but the pooling arithmetic lives in hand-built formulas that nobody can audit — the format in which errors go to hide. A dedicated web tool is the pragmatic middle: the statistics are standard, the figure is immediate, and — the condition that matters — the numbers can be checked against a worked example, like the one above.</p>
+
+  <h2>Common mistakes</h2>
+  <ol>
+    <li><strong>Entering raw ratios where log ratios are expected</strong> (or the reverse) — check the tool's expected scale first.</li>
+    <li><strong>Recovering SEs from rounded CIs when raw data exist</strong> — rounding in published CIs can shift the third digit of your pooled estimate.</li>
+    <li><strong>Choosing the model after seeing both results.</strong> Pre-specify; report the other as sensitivity if you show it at all.</li>
+    <li><strong>A legend that omits the model and heterogeneity statistics</strong> — reviewers will ask, and the revision cycle costs you weeks.</li>
+    <li><strong>Square sizes that do not reflect weights</strong>, usually from a plotting default — check one study's square against its weight percentage.</li>
+    <li><strong>Losing the source table.</strong> Archive the exact effect/CI table with the manuscript files, every time.</li>
+  </ol>
+
+  <div class="cta">
+    <h3 style="margin-top:0;">Do it now</h3>
+    <p>Paste your studies (effect + 95% CI, or CSV) into the forest plot tool: it pools on the correct scale, shows fixed-effect and DerSimonian–Laird random-effects results with Q, I² and τ², and downloads a publication-ready PNG. The worked example on this page is its preloaded demo — open it and compare. Your data stays in your browser.</p>
+    <a class="btn" href="../forest-plot-generator/index.html">Open the forest plot tool</a>
+    <p class="note" style="margin-top:12px;">Next steps in the same workflow: <a href="./i2-heterogeneity-explained.html">interpreting I² and τ²</a>, checking <a href="./egger-test-explained.html">funnel plot asymmetry</a>, and the <a href="../meta-analysis-submission-checklist.html">submission checklist</a> before you send the manuscript. The <a href="../template-pack.html">template pack</a> bundles the reporting documents around the figure.</p>
+  </div>
+
+  <h2>References</h2>
+  <ol>
+    <li>DerSimonian R, Laird N. Meta-analysis in clinical trials. <em>Control Clin Trials</em>. 1986;7:177–188.</li>
+    <li>Deeks JJ, Higgins JPT, Altman DG. Chapter 10: Analysing data and undertaking meta-analyses. In: <em>Cochrane Handbook for Systematic Reviews of Interventions</em> (current version).</li>
+    <li>Higgins JPT, Thomas J, Chandler J, et al. Chapter 6: Choosing effect measures and computing estimates of effect. In: <em>Cochrane Handbook for Systematic Reviews of Interventions</em> (current version).</li>
+    <li>Lewis S, Clarke M. Forest plots: trying to see the wood and the trees. <em>BMJ</em>. 2001;322:1479–1480.</li>
+  </ol>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="../index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+<!--
+REVIEWER NOTES for LEI — please check these method statements before this page goes live:
+1. The fixed-effect pooled p-value is reported as p < 0.001 (computed z = -3.34, p = 0.0008) and the random-effects as p = 0.011 — both computed from the tool's demo data with the tool's formulas and cross-checked in Python; confirm you are happy reporting exact p for the random-effects result.
+2. The statement that RevMan "is free for Cochrane authors" and its customisation limits — a product characterisation rather than a statistic; check it matches current RevMan availability/policy at review time.
+3. The claim that REML and Hartung–Knapp are "common alternatives worth knowing" alongside DL — the page deliberately does not recommend one estimator; confirm you do not want a firmer position (e.g. preferring REML) stated.
+-->
+</body>
+</html>

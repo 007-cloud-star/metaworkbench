@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egger's Test Explained — Funnel Plot Asymmetry, the p &lt; 0.10 Rule, and Which Test to Use</title>
+<meta name="description" content="Egger's test explained for systematic reviewers: what funnel plot asymmetry does and does not mean, how the regression intercept is calculated (worked example), the k ≥ 10 and p < 0.10 conventions, and how to choose between Egger, Begg, Peters and Harbord tests.">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/guides/egger-test-explained.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta name="theme-color" content="#0b5394">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="Egger's Test Explained — Funnel Plot Asymmetry and Which Test to Use">
+<meta property="og:description" content="What funnel plot asymmetry does and does not mean, how Egger's regression intercept is calculated, and how to choose between Egger, Begg, Peters and Harbord tests.">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/guides/egger-test-explained.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; line-height: 1.25; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: #0b5394; }
+  p, li { line-height: 1.65; color: #262626; font-size: 15.5px; }
+  p.lead { color: #444; font-size: 16.5px; line-height: 1.55; }
+  .quick { background: #eef4fb; border: 1px solid #b9d2ea; border-left: 5px solid #0b5394; border-radius: 8px; padding: 12px 16px; margin: 18px 0; }
+  .quick p { margin: 4px 0; }
+  .formula { background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 16px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-x: auto; white-space: nowrap; }
+  table.example { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  table.example th, table.example td { border: 1px solid #ccc; padding: 5px 10px; text-align: right; }
+  table.example th { background: #f0f4f8; }
+  table.example td:first-child, table.example th:first-child { text-align: left; }
+  .cta { background: #fff; border: 1px solid #0b5394; border-radius: 10px; padding: 16px 18px; margin: 28px 0 8px; }
+  .cta a.btn { display: inline-block; background: #0b5394; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; margin-top: 6px; }
+  .report { background: #f7fafd; border: 1px dashed #9dbfdd; border-radius: 8px; padding: 10px 16px; font-style: italic; }
+  .note { font-size: 13px; color: #666; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="../verification-service.html">Verification</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
+
+  <h1>Egger's Test and Funnel Plot Asymmetry, Explained</h1>
+  <p class="lead">Egger's test is a regression test for funnel plot asymmetry. A "positive" result tells you that small studies give different results from large ones — it does <strong>not</strong>, on its own, prove publication bias. This page explains what the test actually computes, works through a complete numerical example, and shows how to choose between Egger's, Begg's, Peters' and Harbord's tests.</p>
+
+  <div class="quick">
+    <p><strong>Quick answer.</strong> Egger's test regresses each study's standardised effect (effect ÷ SE) on its precision (1 ÷ SE) and tests whether the intercept differs from zero. Intercept ≈ 0 means a symmetric funnel; a significant intercept means small-study effects are present. Convention: only interpret the test with <strong>10 or more studies</strong>, and many reviewers use <strong>p &lt; 0.10</strong> (not 0.05) as the significance threshold because the test has low power. For odds ratios, Peters' or Harbord's test is usually preferred over Egger's.</p>
+  </div>
+
+  <h2>What a funnel plot is actually showing</h2>
+  <p>A funnel plot scatters each study's effect estimate (x-axis) against its precision — usually the standard error, plotted on a reversed y-axis so that large, precise studies sit at the top. If every study estimates the same underlying effect and nothing is missing, the points form a symmetric inverted funnel around the pooled estimate, widening as SE grows. The diagonal "pseudo 95% confidence limits" (pooled effect ± 1.96 × SE) mark where about 95% of studies should fall in the absence of both bias and heterogeneity.</p>
+  <p>Asymmetry — typically a gap in a bottom corner, where small negative or null studies should be — is a <em>pattern</em>, not a diagnosis. Egger's test simply attaches a p-value to that pattern.</p>
+
+  <h2>How Egger's test works</h2>
+  <p>For each study, compute two quantities:</p>
+  <p class="formula">standard normal deviate (SND) = effect ÷ SE&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;precision = 1 ÷ SE</p>
+  <p>Then fit an ordinary least-squares regression of SND on precision:</p>
+  <p class="formula">SND = a + b × precision</p>
+  <p>If small and large studies agree, the line passes through the origin: as precision grows, SND grows in direct proportion to the true effect, and the <strong>intercept a ≈ 0</strong>. If small studies systematically report larger effects, the line is shifted and the intercept moves away from zero. The test is a t-test of the intercept, on k − 2 degrees of freedom. The slope b is an estimate of the underlying effect size, adjusted in a particular way for small-study effects — interesting, but the intercept is what gets reported.</p>
+
+  <h3>Worked example (teaching data)</h3>
+  <p>The table below is a <em>fictional teaching dataset</em> — the same ten studies preloaded in the <a href="../funnel-plot.html">funnel plot tool</a> on this site, so you can reproduce every number. Effects are on a difference scale (negative = favours treatment), pooled with a fixed-effect inverse-variance model.</p>
+  <table class="example">
+    <tr><th>Study</th><th>Effect</th><th>SE</th><th>SND = effect ÷ SE</th><th>Precision = 1 ÷ SE</th></tr>
+    <tr><td>Alvarez 2019</td><td>−0.24</td><td>0.10</td><td>−2.40</td><td>10.00</td></tr>
+    <tr><td>Chen 2020</td><td>−0.36</td><td>0.14</td><td>−2.57</td><td>7.14</td></tr>
+    <tr><td>Okafor 2021</td><td>−0.27</td><td>0.18</td><td>−1.50</td><td>5.56</td></tr>
+    <tr><td>Novak 2018</td><td>−0.33</td><td>0.22</td><td>−1.50</td><td>4.55</td></tr>
+    <tr><td>Singh 2022</td><td>−0.29</td><td>0.26</td><td>−1.12</td><td>3.85</td></tr>
+    <tr><td>Meyer 2023</td><td>−0.31</td><td>0.30</td><td>−1.03</td><td>3.33</td></tr>
+    <tr><td>Rossi 2020</td><td>−0.26</td><td>0.34</td><td>−0.76</td><td>2.94</td></tr>
+    <tr><td>Kim 2021</td><td>−0.35</td><td>0.38</td><td>−0.92</td><td>2.63</td></tr>
+    <tr><td>Haddad 2022</td><td>−0.28</td><td>0.42</td><td>−0.67</td><td>2.38</td></tr>
+    <tr><td>Novak 2024</td><td>−0.32</td><td>0.46</td><td>−0.70</td><td>2.17</td></tr>
+  </table>
+  <p>The fixed-effect pooled effect is <strong>−0.29</strong> (95% CI −0.41 to −0.16). Regressing SND on precision gives an <strong>intercept of −0.17</strong> (SE 0.17), so t = −0.17 ÷ 0.17 ≈ <strong>−1.01 on 8 df, p = 0.34</strong>. Begg's rank-correlation test on the same data gives Kendall's τ = −0.11, p = 0.73. Both tests agree: <strong>no statistical evidence of funnel plot asymmetry</strong> — which is what you would expect, because this teaching dataset was constructed to be symmetric. Note what the tests did <em>not</em> say: they did not prove that no publication bias exists. With k = 10 they have modest power at best.</p>
+
+  <h2>The two conventions reviewers will check</h2>
+  <p><strong>The k ≥ 10 rule.</strong> The Cochrane Handbook advises against using tests for funnel plot asymmetry when there are fewer than 10 studies: with fewer studies the tests cannot distinguish real asymmetry from chance, and the plot itself has too few points to read. If you report an Egger p-value for k = 6, expect a reviewer to flag it.</p>
+  <p><strong>The p &lt; 0.10 threshold.</strong> Because these tests are underpowered, a significance level of 0.10 is conventional in this specific context (it dates to Egger's original paper and is repeated in the Handbook). Whatever threshold you use, state it in the Methods — and pre-specify the test in your protocol, not after seeing the plot.</p>
+
+  <h2>Which test for which effect measure?</h2>
+  <table class="example">
+    <tr><th>Your effect measure</th><th>Preferred test</th><th>Why</th></tr>
+    <tr><td>Mean difference / SMD</td><td>Egger</td><td>The original setting; no structural correlation between effect and SE</td></tr>
+    <tr><td>Odds ratio (log OR)</td><td>Peters, or Harbord</td><td>The log OR and its SE are mathematically coupled, which inflates Egger's false-positive rate, especially with large effects or few events</td></tr>
+    <tr><td>Risk ratio (log RR)</td><td>Peters (adapted) / Harbord with care</td><td>Same coupling concern as the OR, usually milder</td></tr>
+    <tr><td>Any measure, want a non-parametric check</td><td>Begg (secondary)</td><td>Rank-based and assumption-light, but the least powerful — fine as a sensitivity check, rarely as the primary test</td></tr>
+  </table>
+  <p>Peters' test regresses the effect on the inverse of the total sample size (for the OR, this breaks the effect–SE coupling). Harbord's test is a modified score-based test designed for binary outcomes. If your review's primary outcome is binary and a reviewer asks "why Egger?", "we pre-specified Peters because the outcome is an odds ratio" is the answer they want to hear.</p>
+
+  <h2>Five causes of asymmetry that are not publication bias</h2>
+  <ol>
+    <li><strong>True heterogeneity.</strong> If the intervention genuinely works better in the small studies' populations (e.g. higher-risk patients), the funnel tilts without anything being suppressed.</li>
+    <li><strong>Lower methodological quality in small studies.</strong> Small trials with poor allocation concealment tend to exaggerate effects — a quality gradient, not a reporting one.</li>
+    <li><strong>Artefacts of the effect measure.</strong> With ratio measures and rare events, the effect and its SE are correlated by construction (see the table above).</li>
+    <li><strong>Selective outcome reporting within published studies.</strong> The studies are all there; the null outcomes inside them are not.</li>
+    <li><strong>Chance.</strong> Especially with k close to 10, an apparently lopsided funnel can be noise — one reason the tests exist at all.</li>
+  </ol>
+  <p>This is why the current terminology is "small-study effects" and why the Handbook discourages writing "publication bias was detected" on the basis of a test alone.</p>
+
+  <h2>How to report it</h2>
+  <p class="report">"Funnel plot asymmetry was assessed visually and with Peters' test (pre-specified because the primary outcome is binary). With 14 studies, there was no statistical evidence of asymmetry (intercept −0.17, p = 0.34); we therefore found no clear evidence of small-study effects, although the power of the test is limited."</p>
+  <p>Report the test you used, the number of studies, the statistic and the exact p-value, and the interpretation in "small-study effects" language.</p>
+
+  <h2>Common mistakes</h2>
+  <ol>
+    <li><strong>Running the test with fewer than 10 studies</strong> and reporting the p-value as if it meant something.</li>
+    <li><strong>Writing "publication bias was present/absent"</strong> — the test detects asymmetry, and a non-significant test does not exclude bias.</li>
+    <li><strong>Using Egger's test for odds ratios</strong> when Peters' or Harbord's test is the defensible choice.</li>
+    <li><strong>Centring the funnel on the wrong estimate</strong> — the plot should be centred on the pooled effect you actually report (if your headline result is random-effects, centre on that).</li>
+    <li><strong>Testing after looking.</strong> Choosing the test, the threshold or the outcome to test <em>after</em> inspecting the funnel converts a pre-specified safeguard into data dredging. Register it in the protocol.</li>
+  </ol>
+
+  <div class="cta">
+    <h3 style="margin-top:0;">Do it now</h3>
+    <p>Paste your studies' effect estimates and standard errors into the funnel plot tool — it draws the plot with pseudo 95% confidence limits and computes Egger's and Begg's tests. Your data stays in your browser.</p>
+    <a class="btn" href="../funnel-plot.html">Open the funnel plot &amp; Egger test tool</a>
+    <p class="note" style="margin-top:12px;">Working through a full review? The <a href="../template-pack.html">Meta Workbench template pack</a> and the <a href="../meta-analysis-submission-checklist.html">submission checklist</a> cover the reporting steps around this one. Related guide: <a href="./i2-heterogeneity-explained.html">I² and heterogeneity, explained</a> — asymmetry and heterogeneity are easily confused, and the distinction matters.</p>
+  </div>
+
+  <h2>References</h2>
+  <ol>
+    <li>Egger M, Davey Smith G, Schneider M, Minder C. Bias in meta-analysis detected by a simple, graphical test. <em>BMJ</em>. 1997;315:629–634.</li>
+    <li>Sterne JAC, Sutton AJ, Ioannidis JPA, et al. Recommendations for examining and interpreting funnel plot asymmetry in meta-analyses of randomised controlled trials. <em>BMJ</em>. 2011;343:d4002.</li>
+    <li>Page MJ, Higgins JPT, Sterne JAC. Chapter 13: Assessing risk of bias due to missing results in a synthesis. In: <em>Cochrane Handbook for Systematic Reviews of Interventions</em> (current version).</li>
+    <li>Peters JL, Sutton AJ, Jones DR, Abrams KR, Rushton L. Comparison of two methods to detect publication bias in meta-analysis. <em>JAMA</em>. 2006;295:676–680.</li>
+    <li>Begg CB, Mazumdar M. Operating characteristics of a rank correlation test for publication bias. <em>Biometrics</em>. 1994;50:1088–1101.</li>
+  </ol>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="../index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+<!--
+REVIEWER NOTES for LEI — please check these method statements before this page goes live:
+1. The claim that Peters' test "regresses the effect on the inverse of the total sample size" and is preferred for log OR, and the Harbord description as a "modified score-based test" — wording follows Cochrane Handbook Ch.13, but confirm you are happy with the strength of "usually preferred".
+2. The p < 0.10 convention is attributed to Egger 1997 / Handbook practice; confirm you want it stated as a convention rather than a recommendation.
+3. Worked example: intercept −0.17 (SE 0.17), t(8) = −1.01, p = 0.34 and Begg τ = −0.11, p = 0.73 were computed with the tool's own formulas (OLS Egger; Kendall tau of effect vs variance) and cross-checked in Python/scipy on the tool's preloaded demo data — spot-check one SND/precision row if you want extra assurance.
+-->
+</body>
+</html>

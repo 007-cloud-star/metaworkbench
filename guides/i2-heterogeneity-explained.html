@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I² and Heterogeneity Explained — What I² = 50% Really Means, and How I² Differs From τ²</title>
+<meta name="description" content="I² and heterogeneity explained for meta-analysts: how I² is calculated from Cochran's Q (hand-worked example), where the 25/50/75 bands came from and why Cochrane uses overlapping ranges, the difference between I² and τ², prediction intervals, and the three classic misreadings of I².">
+<link rel="canonical" href="https://007-cloud-star.github.io/metaworkbench/guides/i2-heterogeneity-explained.html">
+<link rel="icon" type="image/svg+xml" href="/metaworkbench/favicon.svg">
+<meta name="theme-color" content="#0b5394">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Meta Workbench">
+<meta property="og:title" content="I² and Heterogeneity Explained — What I² = 50% Really Means">
+<meta property="og:description" content="How I² is calculated from Q, where 25/50/75 came from, I² vs τ², prediction intervals, and the three classic misreadings of I².">
+<meta property="og:url" content="https://007-cloud-star.github.io/metaworkbench/guides/i2-heterogeneity-explained.html">
+<meta property="og:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://007-cloud-star.github.io/metaworkbench/og-image.png">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 6px; line-height: 1.25; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: #0b5394; }
+  p, li { line-height: 1.65; color: #262626; font-size: 15.5px; }
+  p.lead { color: #444; font-size: 16.5px; line-height: 1.55; }
+  .quick { background: #eef4fb; border: 1px solid #b9d2ea; border-left: 5px solid #0b5394; border-radius: 8px; padding: 12px 16px; margin: 18px 0; }
+  .quick p { margin: 4px 0; }
+  .formula { background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 16px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-x: auto; white-space: nowrap; }
+  table.example { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  table.example th, table.example td { border: 1px solid #ccc; padding: 5px 10px; text-align: right; }
+  table.example th { background: #f0f4f8; }
+  table.example td:first-child, table.example th:first-child { text-align: left; }
+  .cta { background: #fff; border: 1px solid #0b5394; border-radius: 10px; padding: 16px 18px; margin: 28px 0 8px; }
+  .cta a.btn { display: inline-block; background: #0b5394; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 18px; font-size: 15px; margin-top: 6px; }
+  .report { background: #f7fafd; border: 1px dashed #9dbfdd; border-radius: 8px; padding: 10px 16px; font-style: italic; }
+  .note { font-size: 13px; color: #666; }
+  footer { margin-top: 48px; font-size: 13px; color: #777; border-top: 1px solid #e2e2e2; padding-top: 12px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e2e2; font-size: 14px; }
+  .topnav a { color: #0b5394; text-decoration: none; font-weight: 600; }
+  .topnav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Tools</a>
+    <a href="../template-pack.html">Template Pack</a>
+    <a href="../meta-analysis-submission-checklist.html">Checklist</a>
+    <a href="../verification-service.html">Verification</a>
+    <a href="https://metainpractice.substack.com/">Newsletter</a>
+  </nav>
+
+  <h1>I² and Heterogeneity, Explained</h1>
+  <p class="lead">"I² = 46%" is one of the most-quoted and least-understood numbers in a meta-analysis. This page shows exactly how I² is calculated — by hand, on a small example — where the familiar 25/50/75 bands came from, why Cochrane refuses to treat them as cut-offs, and why I² alone can mislead you unless τ² and a prediction interval stand next to it.</p>
+
+  <div class="quick">
+    <p><strong>Quick answer.</strong> I² is the <em>proportion</em> of the variability among study results that is due to real differences between studies rather than sampling error: I² = max(0, (Q − df) ÷ Q) × 100%. It is <strong>not</strong> an absolute measure of how much effects differ — that is τ² (in the units of the effect). I² = 50% does not mean "half the studies disagree"; it means about half of the observed scatter is more than chance alone would produce. Because I² grows when studies are large and precise, the same τ² can give I² = 30% in one review and 95% in another.</p>
+  </div>
+
+  <h2>Three kinds of heterogeneity — only one is a statistic</h2>
+  <p><strong>Clinical heterogeneity</strong>: the studies enrolled different patients, doses, co-interventions or follow-up lengths. <strong>Methodological heterogeneity</strong>: different designs, bias risks, outcome definitions. <strong>Statistical heterogeneity</strong>: the effect estimates differ by more than their standard errors can explain. The statistics below (Q, I², τ²) only detect the third kind — but when they fire, the first two are where you go looking for the explanation.</p>
+
+  <h2>The three statistics and how they connect</h2>
+  <p><strong>Cochran's Q</strong> is the weighted sum of squared distances between each study's effect and the fixed-effect pooled effect, with weights w = 1/SE². If all studies estimated one true effect, Q would follow a χ² distribution with k − 1 degrees of freedom — so Q ≈ df is "nothing to see here".</p>
+  <p><strong>I²</strong> rescales the excess of Q over its degrees of freedom:</p>
+  <p class="formula">I² = max(0, (Q − df) ÷ Q) × 100%</p>
+  <p><strong>τ²</strong> is the estimated variance of the <em>true</em> effects across studies, on the effect scale itself (for a log odds ratio, τ is in log-OR units). The DerSimonian–Laird estimator is τ² = max(0, (Q − df) ÷ C), where C is a constant built from the weights. Q is the raw material; I² expresses it as a percentage; τ² expresses it as a variance. Same signal, different units — which is why they answer different questions.</p>
+
+  <h3>Hand-worked example (teaching data)</h3>
+  <p>Six fictional trials of a treatment versus control, outcome an odds ratio — the same dataset preloaded in the <a href="../forest-plot-generator/index.html">forest plot tool</a>, so every step can be reproduced. Pooling is on the log scale; each study's SE comes from its CI, SE = (ln upper − ln lower) ÷ (2 × 1.96).</p>
+  <table class="example">
+    <tr><th>Study</th><th>OR (95% CI)</th><th>log OR</th><th>SE</th><th>w = 1/SE²</th><th>w × (log OR − pooled)²</th></tr>
+    <tr><td>Alvarez 2019</td><td>0.55 (0.38–0.80)</td><td>−0.598</td><td>0.190</td><td>27.7</td><td>4.23</td></tr>
+    <tr><td>Chen 2020</td><td>0.92 (0.68–1.24)</td><td>−0.083</td><td>0.153</td><td>42.6</td><td>0.65</td></tr>
+    <tr><td>Okafor 2021</td><td>0.64 (0.41–0.99)</td><td>−0.446</td><td>0.225</td><td>19.8</td><td>1.13</td></tr>
+    <tr><td>Novak 2018</td><td>1.08 (0.79–1.48)</td><td>0.077</td><td>0.160</td><td>39.0</td><td>3.15</td></tr>
+    <tr><td>Singh 2022</td><td>0.78 (0.60–1.01)</td><td>−0.248</td><td>0.133</td><td>56.7</td><td>0.10</td></tr>
+    <tr><td>Meyer 2023</td><td>0.83 (0.66–1.04)</td><td>−0.186</td><td>0.116</td><td>74.3</td><td>0.03</td></tr>
+  </table>
+  <p>The fixed-effect pooled log OR is −0.207 (OR 0.81). Summing the last column gives <strong>Q = 9.29</strong> on df = 5 (p = 0.098). Then:</p>
+  <p class="formula">I² = (9.29 − 5) ÷ 9.29 × 100% = 46%&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;τ² = (9.29 − 5) ÷ 209.2 = 0.021&nbsp; (τ = 0.14)</p>
+  <p>Read those two numbers together: about 46% of the scatter is beyond chance (I²), and the standard deviation of true effects is 0.14 on the log-OR scale (τ) — a modest spread. The DerSimonian–Laird pooled estimate is OR 0.80 (95% CI 0.68 to 0.95), and the 95% <strong>prediction interval</strong> (t-distribution, k − 2 df) is OR 0.50 to 1.28: in a new, similar setting the true effect could plausibly range from a halving of the odds to a modest increase. That interval, not I², is what a clinician actually needs.</p>
+
+  <h2>Where 25/50/75 came from — and why Cochrane uses overlapping bands</h2>
+  <p>Higgins and colleagues proposed 25%, 50% and 75% as tentative benchmarks for "low", "moderate" and "high" in 2003, and the numbers escaped into the wild as if they were diagnostic cut-offs. The Cochrane Handbook instead gives deliberately <em>overlapping</em> ranges — 0–40% "might not be important", 30–60% "may represent moderate", 50–90% "may represent substantial", 75–100% "considerable" — precisely because the importance of any I² depends on the size of the effects, the strength of evidence, and whether effects disagree in <em>direction</em> or only in magnitude. An I² of 46% with all six studies on the same side of no effect (as in the example) is a very different situation from 46% with studies on both sides.</p>
+
+  <h2>The three classic misreadings</h2>
+  <ol>
+    <li><strong>"I² is how much the effects differ."</strong> No — I² is a proportion, and it inflates with study precision. Take the example dataset and quadruple every sample size (SEs halve, τ² unchanged): Q roughly quadruples while df stays 5, and I² jumps above 85% — yet the true effects differ by exactly as much as before. Report τ² for "how much".</li>
+    <li><strong>"I² = 0% means the studies are homogeneous."</strong> With few, small studies the test for heterogeneity has almost no power; I² = 0% often means "we cannot tell", and its confidence interval may stretch past 80%. Absence of evidence, again.</li>
+    <li><strong>"Just report I²."</strong> I² without τ² and a prediction interval hides the clinically relevant part. It also has its own uncertainty — with k = 6 the CI around I² is wide, and some software reports it; use it.</li>
+  </ol>
+
+  <h2>What to do when heterogeneity is substantial</h2>
+  <p>Pre-specify the response in your protocol, in this order: (1) check the data — one miscopied CI can manufacture heterogeneity; (2) look for clinical or methodological explanations with pre-specified subgroup analyses or meta-regression (with the usual warning about few studies and many covariates); (3) run sensitivity analyses (leave-one-out, excluding high risk-of-bias studies); (4) if the variation is real and unexplained, present the random-effects estimate <em>with its prediction interval</em> and temper the conclusion — or, if effects genuinely conflict in direction, consider not pooling at all and describe the distribution instead. What not to do: switch between fixed-effect and random-effects models because one gives a prettier p-value.</p>
+
+  <h2>How to report it</h2>
+  <p class="report">"Heterogeneity was quantified with Cochran's Q, I² and τ² (DerSimonian–Laird). There was moderate statistical heterogeneity (Q = 9.29, df = 5, p = 0.098; I² = 46%; τ² = 0.021); the 95% prediction interval for the effect in a new setting was OR 0.50 to 1.28, so the direction of benefit was not consistent across all plausible settings."</p>
+
+  <div class="cta">
+    <h3 style="margin-top:0;">Do it now</h3>
+    <p>Enter your studies in the forest plot tool and it reports Q, I² and τ² alongside both fixed-effect and DerSimonian–Laird random-effects pooled estimates — the example above is its preloaded demo, so you can verify this page's arithmetic in one click. Your data stays in your browser.</p>
+    <a class="btn" href="../forest-plot-generator/index.html">Open the forest plot tool</a>
+    <p class="note" style="margin-top:12px;">Companion guides: <a href="./how-to-make-a-forest-plot.html">how to make a forest plot, step by step</a> and <a href="./egger-test-explained.html">Egger's test and funnel plot asymmetry</a> — heterogeneity is also one of the main non-bias causes of an asymmetric funnel. For the full pre-submission pass, use the <a href="../meta-analysis-submission-checklist.html">submission checklist</a> and the <a href="../template-pack.html">template pack</a>.</p>
+  </div>
+
+  <h2>References</h2>
+  <ol>
+    <li>Higgins JPT, Thompson SG. Quantifying heterogeneity in a meta-analysis. <em>Stat Med</em>. 2002;21:1539–1558.</li>
+    <li>Higgins JPT, Thompson SG, Deeks JJ, Altman DG. Measuring inconsistency in meta-analyses. <em>BMJ</em>. 2003;327:557–560.</li>
+    <li>Deeks JJ, Higgins JPT, Altman DG. Chapter 10: Analysing data and undertaking meta-analyses. In: <em>Cochrane Handbook for Systematic Reviews of Interventions</em> (current version).</li>
+    <li>Borenstein M, Higgins JPT, Hedges LV, Rothstein HR. Basics of meta-analysis: I² is not an absolute measure of heterogeneity. <em>Res Synth Methods</em>. 2017;8:5–18.</li>
+    <li>IntHout J, Ioannidis JPA, Rovers MM, Goeman JJ. Plea for routinely presenting prediction intervals in meta-analysis. <em>BMJ Open</em>. 2016;6:e010247.</li>
+  </ol>
+
+  <footer>Meta Workbench — built by R. Dong, a physician &amp; systematic reviewer. <a href="../index.html">Back to all tools</a>. Tools are provided for research use; always verify figures against your own analysis before submission. · As an Amazon Associate I earn from qualifying purchases.</footer>
+</div>
+<!--
+REVIEWER NOTES for LEI — please check these method statements before this page goes live:
+1. The "quadruple every sample size → I² jumps above 85%" illustration: direction and rough magnitude were reasoned from the Q formula (Q scales with weights when τ² is fixed), not computed study-by-study for this dataset — confirm you accept it as an illustration, or ask for the exact recomputation.
+2. The prediction interval (OR 0.50–1.28) uses a t-distribution on k − 2 = 4 df around the DL estimate, following Higgins–Thompson–Spiegelhalter; some software uses a different df or normal quantiles and gives a slightly different interval — check whether you want the df choice stated in the main text (it currently is).
+3. Cochrane's overlapping I² bands are quoted from Handbook Ch.10 ("might not be important" 0–40%, etc.) — verify the wording against the current Handbook version at review time.
+-->
+</body>
+</html>
